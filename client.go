@@ -45,8 +45,7 @@ type ServiceDef struct {
 	Method         string
 	JSON           bool
 	Binary         bool
-	// Auto 는 응답에 따라 파일 또는 JSON 을 돌려주는 서비스다.
-	Auto           bool
+	Auto           bool // 응답에 따라 파일 또는 JSON
 	TimeoutSeconds float64
 }
 
