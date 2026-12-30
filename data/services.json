@@ -2168,5 +2168,5115 @@
   "output": "json",
   "timeoutMs": 200000,
   "filename": null
+ },
+ {
+  "name": "court_auction_appraisal",
+  "jsName": "courtAuctionAppraisal",
+  "endpoint": "/rest/court_auction_appraisal",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 30000,
+  "filename": null
+ },
+ {
+  "name": "court_auction_appraisal_status",
+  "jsName": "courtAuctionAppraisalStatus",
+  "endpoint": "/rest/court_auction_appraisal/status",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 20000,
+  "filename": null
+ },
+ {
+  "name": "registry_pdf_parse",
+  "jsName": "registryPdfParse",
+  "endpoint": "/rest/registry_pdf_parse",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 65000,
+  "filename": null
+ },
+ {
+  "name": "building_use_check",
+  "jsName": "buildingUseCheck",
+  "endpoint": "/rest/building_use_check",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 40000,
+  "filename": null
+ },
+ {
+  "name": "registry_owner_match",
+  "jsName": "registryOwnerMatch",
+  "endpoint": "/rest/registry_owner_match",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 30000,
+  "filename": null
+ },
+ {
+  "name": "registry_secured_rights",
+  "jsName": "registrySecuredRights",
+  "endpoint": "/rest/registry_secured_rights",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 30000,
+  "filename": null
+ },
+ {
+  "name": "registry_restrictions",
+  "jsName": "registryRestrictions",
+  "endpoint": "/rest/registry_restrictions",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 30000,
+  "filename": null
+ },
+ {
+  "name": "jeonse_registry_check",
+  "jsName": "jeonseRegistryCheck",
+  "endpoint": "/rest/pkg_jeonse_registry_check",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 45000,
+  "filename": null
+ },
+ {
+  "name": "debarred_check",
+  "jsName": "debarredCheck",
+  "endpoint": "/rest/debarred_check",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 30000,
+  "filename": null
+ },
+ {
+  "name": "vehicle_flood_check",
+  "jsName": "vehicleFloodCheck",
+  "endpoint": "/rest/vehicle_flood_check",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 45000,
+  "filename": null
+ },
+ {
+  "name": "vehicle_recall_check",
+  "jsName": "vehicleRecallCheck",
+  "endpoint": "/rest/vehicle_recall_check",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 60000,
+  "filename": null
+ },
+ {
+  "name": "used_car_check",
+  "jsName": "usedCarCheck",
+  "endpoint": "/rest/pkg_used_car_check",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 60000,
+  "filename": null
+ },
+ {
+  "name": "registry_trust_check",
+  "jsName": "registryTrustCheck",
+  "endpoint": "/rest/registry_trust_check",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 30000,
+  "filename": null
+ },
+ {
+  "name": "registry_shared_ownership",
+  "jsName": "registrySharedOwnership",
+  "endpoint": "/rest/registry_shared_ownership",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 30000,
+  "filename": null
+ },
+ {
+  "name": "building_age_check",
+  "jsName": "buildingAgeCheck",
+  "endpoint": "/rest/building_age_check",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 40000,
+  "filename": null
+ },
+ {
+  "name": "biz_active_check",
+  "jsName": "bizActiveCheck",
+  "endpoint": "/rest/biz_active_check",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 40000,
+  "filename": null
+ },
+ {
+  "name": "biz_ceo_match",
+  "jsName": "bizCeoMatch",
+  "endpoint": "/rest/biz_ceo_match",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 40000,
+  "filename": null
+ },
+ {
+  "name": "partner_onboarding_check",
+  "jsName": "partnerOnboardingCheck",
+  "endpoint": "/rest/pkg_partner_onboarding",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 45000,
+  "filename": null
+ },
+ {
+  "name": "sale_registry_check",
+  "jsName": "saleRegistryCheck",
+  "endpoint": "/rest/pkg_sale_registry_check",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 45000,
+  "filename": null
+ },
+ {
+  "name": "request_driving_license_valid",
+  "jsName": "requestDrivingLicenseValid",
+  "endpoint": "/rest/req_driving_license_valid",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "public_price",
+  "jsName": "publicPrice",
+  "endpoint": "/rest/public_price",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 63000,
+  "filename": null
+ },
+ {
+  "name": "court_auction_address",
+  "jsName": "courtAuctionAddress",
+  "endpoint": "/rest/court_auction_address",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 30000,
+  "filename": null
+ },
+ {
+  "name": "court_auction_estimate",
+  "jsName": "courtAuctionEstimate",
+  "endpoint": "/rest/court_auction_estimate",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 30000,
+  "filename": null
+ },
+ {
+  "name": "court_auction_stats",
+  "jsName": "courtAuctionStats",
+  "endpoint": "/rest/court_auction_stats",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 30000,
+  "filename": null
+ },
+ {
+  "name": "court_auction_market",
+  "jsName": "courtAuctionMarket",
+  "endpoint": "/rest/court_auction_market",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 40000,
+  "filename": null
+ },
+ {
+  "name": "court_auction_rights",
+  "jsName": "courtAuctionRights",
+  "endpoint": "/rest/court_auction_rights",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 63000,
+  "filename": null
+ },
+ {
+  "name": "court_auction_report",
+  "jsName": "courtAuctionReport",
+  "endpoint": "/rest/court_auction_report",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 70000,
+  "filename": null
+ },
+ {
+  "name": "court_auction_ai",
+  "jsName": "courtAuctionAi",
+  "endpoint": "/rest/court_auction_ai",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 78000,
+  "filename": null
+ },
+ {
+  "name": "court_auction_bid_calc",
+  "jsName": "courtAuctionBidCalc",
+  "endpoint": "/rest/court_auction_bid_calc",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 30000,
+  "filename": null
+ },
+ {
+  "name": "court_auction_batch",
+  "jsName": "courtAuctionBatch",
+  "endpoint": "/rest/court_auction_batch",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 130000,
+  "filename": null
+ },
+ {
+  "name": "court_auction_brief",
+  "jsName": "courtAuctionBrief",
+  "endpoint": "/rest/court_auction_brief",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 70000,
+  "filename": null
+ },
+ {
+  "name": "court_auction_recommend",
+  "jsName": "courtAuctionRecommend",
+  "endpoint": "/rest/court_auction_recommend",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 78000,
+  "filename": null
+ },
+ {
+  "name": "court_auction_compare",
+  "jsName": "courtAuctionCompare",
+  "endpoint": "/rest/court_auction_compare",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 100000,
+  "filename": null
+ },
+ {
+  "name": "court_auction_investment",
+  "jsName": "courtAuctionInvestment",
+  "endpoint": "/rest/court_auction_investment",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 30000,
+  "filename": null
+ },
+ {
+  "name": "court_auction_market_report",
+  "jsName": "courtAuctionMarketReport",
+  "endpoint": "/rest/court_auction_market_report",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 85000,
+  "filename": null
+ },
+ {
+  "name": "geocode",
+  "jsName": "geocode",
+  "endpoint": "/rest/geocode",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 55000,
+  "filename": null
+ },
+ {
+  "name": "biz_search_marketing",
+  "jsName": "bizSearchMarketing",
+  "endpoint": "/rest/biz_search_marketing",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_search_mobile",
+  "jsName": "bizSearchMobile",
+  "endpoint": "/rest/biz_search_mobile",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_search_email",
+  "jsName": "bizSearchEmail",
+  "endpoint": "/rest/biz_search_email",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_search_seller",
+  "jsName": "bizSearchSeller",
+  "endpoint": "/rest/biz_search_seller",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_search_fresh",
+  "jsName": "bizSearchFresh",
+  "endpoint": "/rest/biz_search_fresh",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_search_closed",
+  "jsName": "bizSearchClosed",
+  "endpoint": "/rest/biz_search_closed",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_search_food",
+  "jsName": "bizSearchFood",
+  "endpoint": "/rest/biz_search_food",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_search_cafe",
+  "jsName": "bizSearchCafe",
+  "endpoint": "/rest/biz_search_cafe",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_search_medical",
+  "jsName": "bizSearchMedical",
+  "endpoint": "/rest/biz_search_medical",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_search_beauty",
+  "jsName": "bizSearchBeauty",
+  "endpoint": "/rest/biz_search_beauty",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_search_academy",
+  "jsName": "bizSearchAcademy",
+  "endpoint": "/rest/biz_search_academy",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_search_factory",
+  "jsName": "bizSearchFactory",
+  "endpoint": "/rest/biz_search_factory",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_search_it",
+  "jsName": "bizSearchIt",
+  "endpoint": "/rest/biz_search_it",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_search_construction",
+  "jsName": "bizSearchConstruction",
+  "endpoint": "/rest/biz_search_construction",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_search_realty",
+  "jsName": "bizSearchRealty",
+  "endpoint": "/rest/biz_search_realty",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_search_region",
+  "jsName": "bizSearchRegion",
+  "endpoint": "/rest/biz_search_region",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_search_nearby",
+  "jsName": "bizSearchNearby",
+  "endpoint": "/rest/biz_search_nearby",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_search_scale",
+  "jsName": "bizSearchScale",
+  "endpoint": "/rest/biz_search_scale",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_search_finance",
+  "jsName": "bizSearchFinance",
+  "endpoint": "/rest/biz_search_finance",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_search_venture",
+  "jsName": "bizSearchVenture",
+  "endpoint": "/rest/biz_search_venture",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_search_procurement",
+  "jsName": "bizSearchProcurement",
+  "endpoint": "/rest/biz_search_procurement",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_search_stats",
+  "jsName": "bizSearchStats",
+  "endpoint": "/rest/biz_search_stats",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_package_lead",
+  "jsName": "bizPackageLead",
+  "endpoint": "/rest/biz_package_lead",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_package_company",
+  "jsName": "bizPackageCompany",
+  "endpoint": "/rest/biz_package_company",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_package_region",
+  "jsName": "bizPackageRegion",
+  "endpoint": "/rest/biz_package_region",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 33000,
+  "filename": null
+ },
+ {
+  "name": "biz_bulk_match",
+  "jsName": "bizBulkMatch",
+  "endpoint": "/rest/biz_bulk_match",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_address_history",
+  "jsName": "bizAddressHistory",
+  "endpoint": "/rest/biz_address_history",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_workforce",
+  "jsName": "bizWorkforce",
+  "endpoint": "/rest/biz_workforce",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_bid_profile",
+  "jsName": "bizBidProfile",
+  "endpoint": "/rest/biz_bid_profile",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_change_feed",
+  "jsName": "bizChangeFeed",
+  "endpoint": "/rest/biz_change_feed",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_data_file",
+  "jsName": "bizDataFile",
+  "endpoint": "/rest/biz_data_file",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "vehicle_vin",
+  "jsName": "vehicleVin",
+  "endpoint": "/rest/vehicle_vin",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 30000,
+  "filename": null
+ },
+ {
+  "name": "vehicle_maintenance_kit",
+  "jsName": "vehicleMaintenanceKit",
+  "endpoint": "/rest/vehicle_maintenance_kit",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 30000,
+  "filename": null
+ },
+ {
+  "name": "ip_intel",
+  "jsName": "ipIntel",
+  "endpoint": "/rest/ip_intel",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 40000,
+  "filename": null
+ },
+ {
+  "name": "request_family_cert_basic",
+  "jsName": "requestFamilyCertBasic",
+  "endpoint": "/rest/req_family_cert_basic",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_family_cert_family",
+  "jsName": "requestFamilyCertFamily",
+  "endpoint": "/rest/req_family_cert_family",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_family_cert_marriage",
+  "jsName": "requestFamilyCertMarriage",
+  "endpoint": "/rest/req_family_cert_marriage",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_family_cert_basic_detail",
+  "jsName": "requestFamilyCertBasicDetail",
+  "endpoint": "/rest/req_family_cert_basic_detail",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_family_cert_family_detail",
+  "jsName": "requestFamilyCertFamilyDetail",
+  "endpoint": "/rest/req_family_cert_family_detail",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_family_cert_marriage_detail",
+  "jsName": "requestFamilyCertMarriageDetail",
+  "endpoint": "/rest/req_family_cert_marriage_detail",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_family_cert_adoption",
+  "jsName": "requestFamilyCertAdoption",
+  "endpoint": "/rest/req_family_cert_adoption",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_family_cert_adoption_detail",
+  "jsName": "requestFamilyCertAdoptionDetail",
+  "endpoint": "/rest/req_family_cert_adoption_detail",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_family_cert_full_adoption",
+  "jsName": "requestFamilyCertFullAdoption",
+  "endpoint": "/rest/req_family_cert_full_adoption",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_family_cert_full_adoption_detail",
+  "jsName": "requestFamilyCertFullAdoptionDetail",
+  "endpoint": "/rest/req_family_cert_full_adoption_detail",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nhis_payment_certificate",
+  "jsName": "requestNhisPaymentCertificate",
+  "endpoint": "/rest/req_nhis_payment_certificate",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_withholding_submit_history",
+  "jsName": "requestWithholdingSubmitHistory",
+  "endpoint": "/rest/req_withholding_submit_history",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_wage_income_statement",
+  "jsName": "requestWageIncomeStatement",
+  "endpoint": "/rest/req_wage_income_statement",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_vehicle_owner_verify",
+  "jsName": "requestVehicleOwnerVerify",
+  "endpoint": "/rest/req_vehicle_owner_verify",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_immigration_fact_cert",
+  "jsName": "requestImmigrationFactCert",
+  "endpoint": "/rest/req_immigration_fact_cert",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nhis_bundle",
+  "jsName": "requestNhisBundle",
+  "endpoint": "/rest/req_nhis_bundle",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_family_cert_bundle",
+  "jsName": "requestFamilyCertBundle",
+  "endpoint": "/rest/req_family_cert_bundle",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nps_cert_bundle",
+  "jsName": "requestNpsCertBundle",
+  "endpoint": "/rest/req_nps_cert_bundle",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nps_insolvency_bundle",
+  "jsName": "requestNpsInsolvencyBundle",
+  "endpoint": "/rest/req_nps_insolvency_bundle",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_pkg_driver_hiring_check",
+  "jsName": "requestPkgDriverHiringCheck",
+  "endpoint": "/rest/req_pkg_driver_hiring_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_pkg_career_verification",
+  "jsName": "requestPkgCareerVerification",
+  "endpoint": "/rest/req_pkg_career_verification",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_pkg_year_end_tax_check",
+  "jsName": "requestPkgYearEndTaxCheck",
+  "endpoint": "/rest/req_pkg_year_end_tax_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_pkg_personal_rehabilitation_check",
+  "jsName": "requestPkgPersonalRehabilitationCheck",
+  "endpoint": "/rest/req_pkg_personal_rehabilitation_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_pkg_business_loan_check",
+  "jsName": "requestPkgBusinessLoanCheck",
+  "endpoint": "/rest/req_pkg_business_loan_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_pkg_business_closure_check",
+  "jsName": "requestPkgBusinessClosureCheck",
+  "endpoint": "/rest/req_pkg_business_closure_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_pkg_rental_eligibility_check",
+  "jsName": "requestPkgRentalEligibilityCheck",
+  "endpoint": "/rest/req_pkg_rental_eligibility_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_pkg_traffic_accident_check",
+  "jsName": "requestPkgTrafficAccidentCheck",
+  "endpoint": "/rest/req_pkg_traffic_accident_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_pkg_healthcare_check",
+  "jsName": "requestPkgHealthcareCheck",
+  "endpoint": "/rest/req_pkg_healthcare_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_pkg_vat_filing_check",
+  "jsName": "requestPkgVatFilingCheck",
+  "endpoint": "/rest/req_pkg_vat_filing_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_pkg_franchise_sales_check",
+  "jsName": "requestPkgFranchiseSalesCheck",
+  "endpoint": "/rest/req_pkg_franchise_sales_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_pkg_counterparty_docs_check",
+  "jsName": "requestPkgCounterpartyDocsCheck",
+  "endpoint": "/rest/req_pkg_counterparty_docs_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "vehicle_total_check",
+  "jsName": "vehicleTotalCheck",
+  "endpoint": "/rest/pkg_vehicle_total_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 90000,
+  "filename": null
+ },
+ {
+  "name": "realestate_total_check",
+  "jsName": "realestateTotalCheck",
+  "endpoint": "/rest/pkg_realestate_total_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 90000,
+  "filename": null
+ },
+ {
+  "name": "threat_ip_check",
+  "jsName": "threatIpCheck",
+  "endpoint": "/rest/threat_ip_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "threat_wallet_check",
+  "jsName": "threatWalletCheck",
+  "endpoint": "/rest/threat_wallet_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "threat_phone_check",
+  "jsName": "threatPhoneCheck",
+  "endpoint": "/rest/threat_phone_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "threat_ip_list",
+  "jsName": "threatIpList",
+  "endpoint": "/rest/threat_ip_list",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "ip_threat",
+  "jsName": "ipThreat",
+  "endpoint": "/rest/ip_threat",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "ip_threat_bulk",
+  "jsName": "ipThreatBulk",
+  "endpoint": "/rest/ip_threat/bulk",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "ip_threat_feed",
+  "jsName": "ipThreatFeed",
+  "endpoint": "/rest/ip_threat/feed",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 60000,
+  "filename": null
+ },
+ {
+  "name": "registry_ai_analysis",
+  "jsName": "registryAiAnalysis",
+  "endpoint": "/rest/registry_ai_analysis",
+  "method": "POST",
+  "json": true,
+  "output": "auto",
+  "timeoutMs": 145000,
+  "filename": "registry_ai_report.pdf"
+ },
+ {
+  "name": "registry_realestate_ai",
+  "jsName": "registryRealestateAi",
+  "endpoint": "/rest/registry_realestate_ai",
+  "method": "POST",
+  "json": true,
+  "output": "auto",
+  "timeoutMs": 240000,
+  "filename": "registry_ai_report.pdf"
+ },
+ {
+  "name": "court_auction_rights_ai_request",
+  "jsName": "courtAuctionRightsAiRequest",
+  "endpoint": "/rest/court_auction_rights_ai/request",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 60000,
+  "filename": null
+ },
+ {
+  "name": "court_auction_rights_ai_result",
+  "jsName": "courtAuctionRightsAiResult",
+  "endpoint": "/rest/court_auction_rights_ai/result",
+  "method": "POST",
+  "json": true,
+  "output": "auto",
+  "timeoutMs": 120000,
+  "filename": "court_auction_rights_ai.pdf"
+ },
+ {
+  "name": "court_auction_rights_ai",
+  "jsName": "courtAuctionRightsAi",
+  "endpoint": "/rest/court_auction_rights_ai",
+  "method": "POST",
+  "json": true,
+  "output": "auto",
+  "timeoutMs": 600000,
+  "filename": "court_auction_rights_ai.pdf"
+ },
+ {
+  "name": "court_auction_total_ai_request",
+  "jsName": "courtAuctionTotalAiRequest",
+  "endpoint": "/rest/court_auction_total_ai/request",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 60000,
+  "filename": null
+ },
+ {
+  "name": "court_auction_total_ai_result",
+  "jsName": "courtAuctionTotalAiResult",
+  "endpoint": "/rest/court_auction_total_ai/result",
+  "method": "POST",
+  "json": true,
+  "output": "auto",
+  "timeoutMs": 120000,
+  "filename": "court_auction_total_ai.pdf"
+ },
+ {
+  "name": "court_auction_total_ai",
+  "jsName": "courtAuctionTotalAi",
+  "endpoint": "/rest/court_auction_total_ai",
+  "method": "POST",
+  "json": true,
+  "output": "auto",
+  "timeoutMs": 600000,
+  "filename": "court_auction_total_ai.pdf"
+ },
+ {
+  "name": "dart_financial_trend",
+  "jsName": "dartFinancialTrend",
+  "endpoint": "/rest/dart_financial_trend",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 45000,
+  "filename": null
+ },
+ {
+  "name": "dart_ownership",
+  "jsName": "dartOwnership",
+  "endpoint": "/rest/dart_ownership",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 45000,
+  "filename": null
+ },
+ {
+  "name": "dart_company_report",
+  "jsName": "dartCompanyReport",
+  "endpoint": "/rest/dart_company_report",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 45000,
+  "filename": null
+ },
+ {
+  "name": "registry_risk",
+  "jsName": "registryRisk",
+  "endpoint": "/rest/registry_risk",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 30000,
+  "filename": null
+ },
+ {
+  "name": "lease_safety_check",
+  "jsName": "leaseSafetyCheck",
+  "endpoint": "/rest/lease_safety_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 190000,
+  "filename": null
+ },
+ {
+  "name": "counterparty_compliance_report",
+  "jsName": "counterpartyComplianceReport",
+  "endpoint": "/rest/counterparty_compliance_report",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 190000,
+  "filename": null
+ },
+ {
+  "name": "naver_rank",
+  "jsName": "naverRank",
+  "endpoint": "/rest/naver_rank",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 100000,
+  "filename": null
+ },
+ {
+  "name": "job_postings",
+  "jsName": "jobPostings",
+  "endpoint": "/rest/job_postings",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 100000,
+  "filename": null
+ },
+ {
+  "name": "hiring_signal",
+  "jsName": "hiringSignal",
+  "endpoint": "/rest/hiring_signal",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 115000,
+  "filename": null
+ },
+ {
+  "name": "used_car_price",
+  "jsName": "usedCarPrice",
+  "endpoint": "/rest/used_car_price",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 115000,
+  "filename": null
+ },
+ {
+  "name": "car_market_trend",
+  "jsName": "carMarketTrend",
+  "endpoint": "/rest/car_market_trend",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 115000,
+  "filename": null
+ },
+ {
+  "name": "apt_school",
+  "jsName": "aptSchool",
+  "endpoint": "/rest/apt_school",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 100000,
+  "filename": null
+ },
+ {
+  "name": "commercial_zone",
+  "jsName": "commercialZone",
+  "endpoint": "/rest/commercial_zone",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 130000,
+  "filename": null
+ },
+ {
+  "name": "auction_insight",
+  "jsName": "auctionInsight",
+  "endpoint": "/rest/auction_insight",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 130000,
+  "filename": null
+ },
+ {
+  "name": "request_nhis_premium_arrears_check",
+  "jsName": "requestNhisPremiumArrearsCheck",
+  "endpoint": "/rest/req_nhis_premium_arrears_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_vehicle_status_check",
+  "jsName": "requestVehicleStatusCheck",
+  "endpoint": "/rest/req_vehicle_status_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_vehicle_commercial_check",
+  "jsName": "requestVehicleCommercialCheck",
+  "endpoint": "/rest/req_vehicle_commercial_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_vehicle_vin_match",
+  "jsName": "requestVehicleVinMatch",
+  "endpoint": "/rest/req_vehicle_vin_match",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_vehicle_inspection_due",
+  "jsName": "requestVehicleInspectionDue",
+  "endpoint": "/rest/req_vehicle_inspection_due",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_vehicle_lien_check",
+  "jsName": "requestVehicleLienCheck",
+  "endpoint": "/rest/req_vehicle_lien_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_vehicle_tax_check",
+  "jsName": "requestVehicleTaxCheck",
+  "endpoint": "/rest/req_vehicle_tax_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_vehicle_insurance_check",
+  "jsName": "requestVehicleInsuranceCheck",
+  "endpoint": "/rest/req_vehicle_insurance_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_vehicle_tuning_check",
+  "jsName": "requestVehicleTuningCheck",
+  "endpoint": "/rest/req_vehicle_tuning_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_vehicle_total_loss_check",
+  "jsName": "requestVehicleTotalLossCheck",
+  "endpoint": "/rest/req_vehicle_total_loss_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_local_tax_arrears_check",
+  "jsName": "requestLocalTaxArrearsCheck",
+  "endpoint": "/rest/req_local_tax_arrears_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_landlord_tax_arrears_check",
+  "jsName": "requestLandlordTaxArrearsCheck",
+  "endpoint": "/rest/req_landlord_tax_arrears_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_building_owner_match",
+  "jsName": "requestBuildingOwnerMatch",
+  "endpoint": "/rest/req_building_owner_match",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "registry_case_status",
+  "jsName": "registryCaseStatus",
+  "endpoint": "/rest/registry_case_status",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 125000,
+  "filename": null
+ },
+ {
+  "name": "sanctions_screening",
+  "jsName": "sanctionsScreening",
+  "endpoint": "/rest/sanctions_screening",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "geo_intel_population",
+  "jsName": "geoIntelPopulation",
+  "endpoint": "/rest/geo_intel_population",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "geo_intel_household",
+  "jsName": "geoIntelHousehold",
+  "endpoint": "/rest/geo_intel_household",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "geo_intel_company",
+  "jsName": "geoIntelCompany",
+  "endpoint": "/rest/geo_intel_company",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "geo_intel_boundary",
+  "jsName": "geoIntelBoundary",
+  "endpoint": "/rest/geo_intel_boundary",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "geo_intel_transcoord",
+  "jsName": "geoIntelTranscoord",
+  "endpoint": "/rest/geo_intel_transcoord",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "geo_intel_reverse",
+  "jsName": "geoIntelReverse",
+  "endpoint": "/rest/geo_intel_reverse",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "geo_intel_living_pop",
+  "jsName": "geoIntelLivingPop",
+  "endpoint": "/rest/geo_intel_living_pop",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "geo_intel_living_pop_district",
+  "jsName": "geoIntelLivingPopDistrict",
+  "endpoint": "/rest/geo_intel_living_pop_district",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "geo_intel_est_sales",
+  "jsName": "geoIntelEstSales",
+  "endpoint": "/rest/geo_intel_est_sales",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "geo_intel_subway_flow",
+  "jsName": "geoIntelSubwayFlow",
+  "endpoint": "/rest/geo_intel_subway_flow",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_density",
+  "jsName": "bizDensity",
+  "endpoint": "/rest/biz_density",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_industry_mix",
+  "jsName": "bizIndustryMix",
+  "endpoint": "/rest/biz_industry_mix",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_open_close",
+  "jsName": "bizOpenClose",
+  "endpoint": "/rest/biz_open_close",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_competitors",
+  "jsName": "bizCompetitors",
+  "endpoint": "/rest/biz_competitors",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_vacancy_scan",
+  "jsName": "bizVacancyScan",
+  "endpoint": "/rest/biz_vacancy_scan",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_status_lookup",
+  "jsName": "bizStatusLookup",
+  "endpoint": "/rest/biz_status_lookup",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_survival_stats",
+  "jsName": "bizSurvivalStats",
+  "endpoint": "/rest/biz_survival_stats",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_compare",
+  "jsName": "bizCompare",
+  "endpoint": "/rest/biz_compare",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 40000,
+  "filename": null
+ },
+ {
+  "name": "biz_heat_grid",
+  "jsName": "bizHeatGrid",
+  "endpoint": "/rest/biz_heat_grid",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_new_stores",
+  "jsName": "bizNewStores",
+  "endpoint": "/rest/biz_new_stores",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "auction_location_brief",
+  "jsName": "auctionLocationBrief",
+  "endpoint": "/rest/auction_location_brief",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 45000,
+  "filename": null
+ },
+ {
+  "name": "building_area_check",
+  "jsName": "buildingAreaCheck",
+  "endpoint": "/rest/building_area_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "land_zoning_check",
+  "jsName": "landZoningCheck",
+  "endpoint": "/rest/land_zoning_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "building_seismic_check",
+  "jsName": "buildingSeismicCheck",
+  "endpoint": "/rest/building_seismic_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "building_parking_elevator_check",
+  "jsName": "buildingParkingElevatorCheck",
+  "endpoint": "/rest/building_parking_elevator_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "account_holder_match",
+  "jsName": "accountHolderMatch",
+  "endpoint": "/rest/account_holder_match",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "building_profile_autofill",
+  "jsName": "buildingProfileAutofill",
+  "endpoint": "/rest/building_profile_autofill",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_invoice_ready",
+  "jsName": "bizInvoiceReady",
+  "endpoint": "/rest/biz_invoice_ready",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_registry_summary",
+  "jsName": "bizRegistrySummary",
+  "endpoint": "/rest/biz_registry_summary",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_monthly_sales_estimate",
+  "jsName": "bizMonthlySalesEstimate",
+  "endpoint": "/rest/biz_monthly_sales_estimate",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "web_page_diff_check",
+  "jsName": "webPageDiffCheck",
+  "endpoint": "/rest/web_page_diff_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "jeonse_ratio_check",
+  "jsName": "jeonseRatioCheck",
+  "endpoint": "/rest/jeonse_ratio_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_density_check",
+  "jsName": "bizDensityCheck",
+  "endpoint": "/rest/biz_density_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "vin_decode_check",
+  "jsName": "vinDecodeCheck",
+  "endpoint": "/rest/vin_decode_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "tire_size_match",
+  "jsName": "tireSizeMatch",
+  "endpoint": "/rest/tire_size_match",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "webhook_signature_verify",
+  "jsName": "webhookSignatureVerify",
+  "endpoint": "/rest/webhook_signature_verify",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "business_doc_valid",
+  "jsName": "businessDocValid",
+  "endpoint": "/rest/business_doc_valid",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "doc_struct_ready",
+  "jsName": "docStructReady",
+  "endpoint": "/rest/doc_struct_ready",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "doc_schema_extract",
+  "jsName": "docSchemaExtract",
+  "endpoint": "/rest/doc_schema_extract",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "contract_clause_extract",
+  "jsName": "contractClauseExtract",
+  "endpoint": "/rest/contract_clause_extract",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "text_translate",
+  "jsName": "textTranslate",
+  "endpoint": "/rest/text_translate",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "text_embedding",
+  "jsName": "textEmbedding",
+  "endpoint": "/rest/text_embedding",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "apt_price_trend",
+  "jsName": "aptPriceTrend",
+  "endpoint": "/rest/apt_price_trend",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "seoul_poptime_report",
+  "jsName": "seoulPoptimeReport",
+  "endpoint": "/rest/seoul_poptime_report",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "seoul_pop_compare",
+  "jsName": "seoulPopCompare",
+  "endpoint": "/rest/seoul_pop_compare",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "seoul_pop_trend",
+  "jsName": "seoulPopTrend",
+  "endpoint": "/rest/seoul_pop_trend",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "geo_age_structure",
+  "jsName": "geoAgeStructure",
+  "endpoint": "/rest/geo_age_structure",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "geo_extinction_index",
+  "jsName": "geoExtinctionIndex",
+  "endpoint": "/rest/geo_extinction_index",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "seoul_subway_crowd_check",
+  "jsName": "seoulSubwayCrowdCheck",
+  "endpoint": "/rest/seoul_subway_crowd_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "seoul_pop_evening_check",
+  "jsName": "seoulPopEveningCheck",
+  "endpoint": "/rest/seoul_pop_evening_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_open_close_check",
+  "jsName": "bizOpenCloseCheck",
+  "endpoint": "/rest/biz_open_close_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_survival_check",
+  "jsName": "bizSurvivalCheck",
+  "endpoint": "/rest/biz_survival_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_vacancy_check",
+  "jsName": "bizVacancyCheck",
+  "endpoint": "/rest/biz_vacancy_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_status_check",
+  "jsName": "bizStatusCheck",
+  "endpoint": "/rest/biz_status_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_area_compare",
+  "jsName": "bizAreaCompare",
+  "endpoint": "/rest/biz_area_compare",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_new_stores_check",
+  "jsName": "bizNewStoresCheck",
+  "endpoint": "/rest/biz_new_stores_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "toll_fare",
+  "jsName": "tollFare",
+  "endpoint": "/rest/toll_fare",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "charging_station",
+  "jsName": "chargingStation",
+  "endpoint": "/rest/charging_station",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "fuel_price",
+  "jsName": "fuelPrice",
+  "endpoint": "/rest/fuel_price",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "corp_outline_lookup",
+  "jsName": "corpOutlineLookup",
+  "endpoint": "/rest/corp_outline_lookup",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_license_lookup",
+  "jsName": "bizLicenseLookup",
+  "endpoint": "/rest/biz_license_lookup",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "bid_contract_lookup",
+  "jsName": "bidContractLookup",
+  "endpoint": "/rest/bid_contract_lookup",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "ip_geo_basic",
+  "jsName": "ipGeoBasic",
+  "endpoint": "/rest/ip_geo_basic",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "ip_geo_detail",
+  "jsName": "ipGeoDetail",
+  "endpoint": "/rest/ip_geo_detail",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "ip_asn",
+  "jsName": "ipAsn",
+  "endpoint": "/rest/ip_asn",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "ip_isp",
+  "jsName": "ipIsp",
+  "endpoint": "/rest/ip_isp",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "ip_domain",
+  "jsName": "ipDomain",
+  "endpoint": "/rest/ip_domain",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "ip_connection_type",
+  "jsName": "ipConnectionType",
+  "endpoint": "/rest/ip_connection_type",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "ip_network",
+  "jsName": "ipNetwork",
+  "endpoint": "/rest/ip_network",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "ip_geo_confidence",
+  "jsName": "ipGeoConfidence",
+  "endpoint": "/rest/ip_geo_confidence",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "ip_eu_check",
+  "jsName": "ipEuCheck",
+  "endpoint": "/rest/ip_eu_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "ip_company",
+  "jsName": "ipCompany",
+  "endpoint": "/rest/ip_company",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "ip_vpn_check",
+  "jsName": "ipVpnCheck",
+  "endpoint": "/rest/ip_vpn_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "ip_proxy_check",
+  "jsName": "ipProxyCheck",
+  "endpoint": "/rest/ip_proxy_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "ip_hosting_check",
+  "jsName": "ipHostingCheck",
+  "endpoint": "/rest/ip_hosting_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "ip_tor_check",
+  "jsName": "ipTorCheck",
+  "endpoint": "/rest/ip_tor_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "ip_anonymous",
+  "jsName": "ipAnonymous",
+  "endpoint": "/rest/ip_anonymous",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "ip_risk_score",
+  "jsName": "ipRiskScore",
+  "endpoint": "/rest/ip_risk_score",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "ip_region_policy",
+  "jsName": "ipRegionPolicy",
+  "endpoint": "/rest/ip_region_policy",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "ip_bot_likelihood",
+  "jsName": "ipBotLikelihood",
+  "endpoint": "/rest/ip_bot_likelihood",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "ip_geo_batch",
+  "jsName": "ipGeoBatch",
+  "endpoint": "/rest/ip_geo_batch",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 65000,
+  "filename": null
+ },
+ {
+  "name": "image_quote",
+  "jsName": "imageQuote",
+  "endpoint": "/rest/image-generation/quote",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "doc_struct",
+  "jsName": "docStruct",
+  "endpoint": "/rest/doc_struct",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 185000,
+  "filename": null
+ },
+ {
+  "name": "transfer1won",
+  "jsName": "transfer1won",
+  "endpoint": "/rest/transfer_1won",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 65000,
+  "filename": null
+ },
+ {
+  "name": "account_realname",
+  "jsName": "accountRealname",
+  "endpoint": "/rest/account_realname",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 65000,
+  "filename": null
+ },
+ {
+  "name": "bank_code",
+  "jsName": "bankCode",
+  "endpoint": "/rest/bank_code",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "crypto_market",
+  "jsName": "cryptoMarket",
+  "endpoint": "/rest/crypto_market",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "loan_interest_rate",
+  "jsName": "loanInterestRate",
+  "endpoint": "/rest/loan_interest_rate",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "intl_interest_rate",
+  "jsName": "intlInterestRate",
+  "endpoint": "/rest/intl_interest_rate",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "identi_card1",
+  "jsName": "identiCard1",
+  "endpoint": "/rest/identi_card/1",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 55000,
+  "filename": null
+ },
+ {
+  "name": "identi_card2",
+  "jsName": "identiCard2",
+  "endpoint": "/rest/identi_card/2",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 55000,
+  "filename": null
+ },
+ {
+  "name": "identi_card3",
+  "jsName": "identiCard3",
+  "endpoint": "/rest/identi_card/3",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 55000,
+  "filename": null
+ },
+ {
+  "name": "identi_card4",
+  "jsName": "identiCard4",
+  "endpoint": "/rest/identi_card/4",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 55000,
+  "filename": null
+ },
+ {
+  "name": "identi_card5",
+  "jsName": "identiCard5",
+  "endpoint": "/rest/identi_card/5",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 55000,
+  "filename": null
+ },
+ {
+  "name": "identi_card_image1",
+  "jsName": "identiCardImage1",
+  "endpoint": "/rest/identi_card_image/1",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 65000,
+  "filename": null
+ },
+ {
+  "name": "identi_card_image2",
+  "jsName": "identiCardImage2",
+  "endpoint": "/rest/identi_card_image/2",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 65000,
+  "filename": null
+ },
+ {
+  "name": "identi_card_image3",
+  "jsName": "identiCardImage3",
+  "endpoint": "/rest/identi_card_image/3",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 65000,
+  "filename": null
+ },
+ {
+  "name": "identi_card_image4",
+  "jsName": "identiCardImage4",
+  "endpoint": "/rest/identi_card_image/4",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 65000,
+  "filename": null
+ },
+ {
+  "name": "identi_card_image5",
+  "jsName": "identiCardImage5",
+  "endpoint": "/rest/identi_card_image/5",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 65000,
+  "filename": null
+ },
+ {
+  "name": "name_rrn_auth",
+  "jsName": "nameRrnAuth",
+  "endpoint": "/rest/name_rrn_auth",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 50000,
+  "filename": null
+ },
+ {
+  "name": "payment_card_ocr",
+  "jsName": "paymentCardOcr",
+  "endpoint": "/rest/payment_card_ocr",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 45000,
+  "filename": null
+ },
+ {
+  "name": "ocr_identi1",
+  "jsName": "ocrIdenti1",
+  "endpoint": "/rest/ocr_identi1",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 40000,
+  "filename": null
+ },
+ {
+  "name": "ocr_identi2",
+  "jsName": "ocrIdenti2",
+  "endpoint": "/rest/ocr_identi2",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 40000,
+  "filename": null
+ },
+ {
+  "name": "ocr_identi3",
+  "jsName": "ocrIdenti3",
+  "endpoint": "/rest/ocr_identi3",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 40000,
+  "filename": null
+ },
+ {
+  "name": "ocr_identi4",
+  "jsName": "ocrIdenti4",
+  "endpoint": "/rest/ocr_identi4",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 40000,
+  "filename": null
+ },
+ {
+  "name": "ocr_identi5",
+  "jsName": "ocrIdenti5",
+  "endpoint": "/rest/ocr_identi5",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 40000,
+  "filename": null
+ },
+ {
+  "name": "land_rt_price",
+  "jsName": "landRtPrice",
+  "endpoint": "/rest/land_rt_price",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 80000,
+  "filename": null
+ },
+ {
+  "name": "request_pccc",
+  "jsName": "requestPccc",
+  "endpoint": "/rest/req_pccc",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "get_car_flooding",
+  "jsName": "getCarFlooding",
+  "endpoint": "/rest/get_car_flooding",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "get_car_scrap",
+  "jsName": "getCarScrap",
+  "endpoint": "/rest/get_car_scrap",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "vehicle_parts",
+  "jsName": "vehicleParts",
+  "endpoint": "/rest/vehicle_parts",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "vehicle_part",
+  "jsName": "vehiclePart",
+  "endpoint": "/rest/vehicle_part",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "vehicle_part_fit",
+  "jsName": "vehiclePartFit",
+  "endpoint": "/rest/vehicle_part_fit",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "email_risk_batch",
+  "jsName": "emailRiskBatch",
+  "endpoint": "/rest/email_risk_batch",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "check_spam_number",
+  "jsName": "checkSpamNumber",
+  "endpoint": "/rest/check_spam_number",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "info",
+  "jsName": "info",
+  "endpoint": "/rest/info",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 55000,
+  "filename": null
+ },
+ {
+  "name": "debarred_company",
+  "jsName": "debarredCompany",
+  "endpoint": "/rest/debarred_company",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "land_info",
+  "jsName": "landInfo",
+  "endpoint": "/rest/land_info",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "tax_cert_verify",
+  "jsName": "taxCertVerify",
+  "endpoint": "/rest/tax_cert_verify",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "tax_invoice_third_party_check",
+  "jsName": "taxInvoiceThirdPartyCheck",
+  "endpoint": "/rest/tax_invoice_third_party_check",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "std_price_commercial",
+  "jsName": "stdPriceCommercial",
+  "endpoint": "/rest/std_price_commercial",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "building_std_value",
+  "jsName": "buildingStdValue",
+  "endpoint": "/rest/building_std_value",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 65000,
+  "filename": null
+ },
+ {
+  "name": "house_market_value",
+  "jsName": "houseMarketValue",
+  "endpoint": "/rest/house_market_value",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "property_trade_cases",
+  "jsName": "propertyTradeCases",
+  "endpoint": "/rest/property_trade_cases",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "geo_site_score",
+  "jsName": "geoSiteScore",
+  "endpoint": "/rest/geo_site_score",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "geo_address_cleanup",
+  "jsName": "geoAddressCleanup",
+  "endpoint": "/rest/geo_address_cleanup",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_building_register",
+  "jsName": "requestBuildingRegister",
+  "endpoint": "/rest/req_building_register",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_cash_receipt_issue",
+  "jsName": "requestCashReceiptIssue",
+  "endpoint": "/rest/req_cash_receipt_issue",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_cash_receipt_cancel",
+  "jsName": "requestCashReceiptCancel",
+  "endpoint": "/rest/req_cash_receipt_cancel",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_cash_receipt_amend",
+  "jsName": "requestCashReceiptAmend",
+  "endpoint": "/rest/req_cash_receipt_amend",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_cash_receipt_list",
+  "jsName": "requestCashReceiptList",
+  "endpoint": "/rest/req_cash_receipt_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_income_by_payer",
+  "jsName": "requestIncomeByPayer",
+  "endpoint": "/rest/req_income_by_payer",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_income_data_check",
+  "jsName": "requestIncomeDataCheck",
+  "endpoint": "/rest/req_income_data_check",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_tax_payment_history",
+  "jsName": "requestTaxPaymentHistory",
+  "endpoint": "/rest/req_tax_payment_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_kb_account_list",
+  "jsName": "requestKbAccountList",
+  "endpoint": "/rest/req_kb_account_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_kb_transaction_history",
+  "jsName": "requestKbTransactionHistory",
+  "endpoint": "/rest/req_kb_transaction_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_kb_biz_account_list",
+  "jsName": "requestKbBizAccountList",
+  "endpoint": "/rest/req_kb_biz_account_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_kb_biz_transaction_history",
+  "jsName": "requestKbBizTransactionHistory",
+  "endpoint": "/rest/req_kb_biz_transaction_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_ibk_account_list",
+  "jsName": "requestIbkAccountList",
+  "endpoint": "/rest/req_ibk_account_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_ibk_transaction_history",
+  "jsName": "requestIbkTransactionHistory",
+  "endpoint": "/rest/req_ibk_transaction_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_ibk_biz_account_list",
+  "jsName": "requestIbkBizAccountList",
+  "endpoint": "/rest/req_ibk_biz_account_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_ibk_biz_transaction_history",
+  "jsName": "requestIbkBizTransactionHistory",
+  "endpoint": "/rest/req_ibk_biz_transaction_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hana_account_list",
+  "jsName": "requestHanaAccountList",
+  "endpoint": "/rest/req_hana_account_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hana_transaction_history",
+  "jsName": "requestHanaTransactionHistory",
+  "endpoint": "/rest/req_hana_transaction_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hana_biz_account_list",
+  "jsName": "requestHanaBizAccountList",
+  "endpoint": "/rest/req_hana_biz_account_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hana_biz_transaction_history",
+  "jsName": "requestHanaBizTransactionHistory",
+  "endpoint": "/rest/req_hana_biz_transaction_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nh_account_list",
+  "jsName": "requestNhAccountList",
+  "endpoint": "/rest/req_nh_account_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nh_transaction_history",
+  "jsName": "requestNhTransactionHistory",
+  "endpoint": "/rest/req_nh_transaction_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_kb_account_detail",
+  "jsName": "requestKbAccountDetail",
+  "endpoint": "/rest/req_kb_account_detail",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_kb_biz_account_detail",
+  "jsName": "requestKbBizAccountDetail",
+  "endpoint": "/rest/req_kb_biz_account_detail",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_ibk_account_detail",
+  "jsName": "requestIbkAccountDetail",
+  "endpoint": "/rest/req_ibk_account_detail",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_ibk_biz_account_detail",
+  "jsName": "requestIbkBizAccountDetail",
+  "endpoint": "/rest/req_ibk_biz_account_detail",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hana_account_detail",
+  "jsName": "requestHanaAccountDetail",
+  "endpoint": "/rest/req_hana_account_detail",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hana_biz_account_detail",
+  "jsName": "requestHanaBizAccountDetail",
+  "endpoint": "/rest/req_hana_biz_account_detail",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nh_account_detail",
+  "jsName": "requestNhAccountDetail",
+  "endpoint": "/rest/req_nh_account_detail",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_kb_transfer_limit",
+  "jsName": "requestKbTransferLimit",
+  "endpoint": "/rest/req_kb_transfer_limit",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_kb_biz_transfer_limit",
+  "jsName": "requestKbBizTransferLimit",
+  "endpoint": "/rest/req_kb_biz_transfer_limit",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_ibk_transfer_limit",
+  "jsName": "requestIbkTransferLimit",
+  "endpoint": "/rest/req_ibk_transfer_limit",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_ibk_biz_transfer_limit",
+  "jsName": "requestIbkBizTransferLimit",
+  "endpoint": "/rest/req_ibk_biz_transfer_limit",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hana_transfer_limit",
+  "jsName": "requestHanaTransferLimit",
+  "endpoint": "/rest/req_hana_transfer_limit",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hana_biz_transfer_limit",
+  "jsName": "requestHanaBizTransferLimit",
+  "endpoint": "/rest/req_hana_biz_transfer_limit",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nh_transfer_limit",
+  "jsName": "requestNhTransferLimit",
+  "endpoint": "/rest/req_nh_transfer_limit",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_kb_passbook_copy",
+  "jsName": "requestKbPassbookCopy",
+  "endpoint": "/rest/req_kb_passbook_copy",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_kb_biz_passbook_copy",
+  "jsName": "requestKbBizPassbookCopy",
+  "endpoint": "/rest/req_kb_biz_passbook_copy",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_ibk_passbook_copy",
+  "jsName": "requestIbkPassbookCopy",
+  "endpoint": "/rest/req_ibk_passbook_copy",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_ibk_biz_passbook_copy",
+  "jsName": "requestIbkBizPassbookCopy",
+  "endpoint": "/rest/req_ibk_biz_passbook_copy",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hana_passbook_copy",
+  "jsName": "requestHanaPassbookCopy",
+  "endpoint": "/rest/req_hana_passbook_copy",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hana_biz_passbook_copy",
+  "jsName": "requestHanaBizPassbookCopy",
+  "endpoint": "/rest/req_hana_biz_passbook_copy",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nh_passbook_copy",
+  "jsName": "requestNhPassbookCopy",
+  "endpoint": "/rest/req_nh_passbook_copy",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_kb_bank_bundle",
+  "jsName": "requestKbBankBundle",
+  "endpoint": "/rest/req_kb_bank_bundle",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_kb_biz_bank_bundle",
+  "jsName": "requestKbBizBankBundle",
+  "endpoint": "/rest/req_kb_biz_bank_bundle",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_ibk_bank_bundle",
+  "jsName": "requestIbkBankBundle",
+  "endpoint": "/rest/req_ibk_bank_bundle",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_ibk_biz_bank_bundle",
+  "jsName": "requestIbkBizBankBundle",
+  "endpoint": "/rest/req_ibk_biz_bank_bundle",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hana_bank_bundle",
+  "jsName": "requestHanaBankBundle",
+  "endpoint": "/rest/req_hana_bank_bundle",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hana_biz_bank_bundle",
+  "jsName": "requestHanaBizBankBundle",
+  "endpoint": "/rest/req_hana_biz_bank_bundle",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_shinhan_biz_account_list",
+  "jsName": "requestShinhanBizAccountList",
+  "endpoint": "/rest/req_shinhan_biz_account_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_shinhan_biz_transaction_history",
+  "jsName": "requestShinhanBizTransactionHistory",
+  "endpoint": "/rest/req_shinhan_biz_transaction_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_shinhan_biz_account_detail",
+  "jsName": "requestShinhanBizAccountDetail",
+  "endpoint": "/rest/req_shinhan_biz_account_detail",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_shinhan_biz_passbook_copy",
+  "jsName": "requestShinhanBizPassbookCopy",
+  "endpoint": "/rest/req_shinhan_biz_passbook_copy",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_shinhan_biz_bank_bundle",
+  "jsName": "requestShinhanBizBankBundle",
+  "endpoint": "/rest/req_shinhan_biz_bank_bundle",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nh_bank_bundle",
+  "jsName": "requestNhBankBundle",
+  "endpoint": "/rest/req_nh_bank_bundle",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_shinhan_biz_transfer_limit",
+  "jsName": "requestShinhanBizTransferLimit",
+  "endpoint": "/rest/req_shinhan_biz_transfer_limit",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_woori_biz_transfer_limit",
+  "jsName": "requestWooriBizTransferLimit",
+  "endpoint": "/rest/req_woori_biz_transfer_limit",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nh_biz_transfer_limit",
+  "jsName": "requestNhBizTransferLimit",
+  "endpoint": "/rest/req_nh_biz_transfer_limit",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_bccard_biz_card_limit",
+  "jsName": "requestBccardBizCardLimit",
+  "endpoint": "/rest/req_bccard_biz_card_limit",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_shinhancard_biz_card_limit",
+  "jsName": "requestShinhancardBizCardLimit",
+  "endpoint": "/rest/req_shinhancard_biz_card_limit",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hanacard_biz_card_limit",
+  "jsName": "requestHanacardBizCardLimit",
+  "endpoint": "/rest/req_hanacard_biz_card_limit",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hana_biz_card_limit",
+  "jsName": "requestHanaBizCardLimit",
+  "endpoint": "/rest/req_hana_biz_card_limit",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_woori_biz_card_limit",
+  "jsName": "requestWooriBizCardLimit",
+  "endpoint": "/rest/req_woori_biz_card_limit",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_shinhan_biz_card_limit",
+  "jsName": "requestShinhanBizCardLimit",
+  "endpoint": "/rest/req_shinhan_biz_card_limit",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_lottecard_biz_card_list",
+  "jsName": "requestLottecardBizCardList",
+  "endpoint": "/rest/req_lottecard_biz_card_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_lottecard_biz_transaction_history",
+  "jsName": "requestLottecardBizTransactionHistory",
+  "endpoint": "/rest/req_lottecard_biz_transaction_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_lottecard_biz_card_limit",
+  "jsName": "requestLottecardBizCardLimit",
+  "endpoint": "/rest/req_lottecard_biz_card_limit",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_wooricard_biz_card_list",
+  "jsName": "requestWooricardBizCardList",
+  "endpoint": "/rest/req_wooricard_biz_card_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_wooricard_biz_transaction_history",
+  "jsName": "requestWooricardBizTransactionHistory",
+  "endpoint": "/rest/req_wooricard_biz_transaction_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_wooricard_biz_card_limit",
+  "jsName": "requestWooricardBizCardLimit",
+  "endpoint": "/rest/req_wooricard_biz_card_limit",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nhcard_biz_card_list",
+  "jsName": "requestNhcardBizCardList",
+  "endpoint": "/rest/req_nhcard_biz_card_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nhcard_biz_transaction_history",
+  "jsName": "requestNhcardBizTransactionHistory",
+  "endpoint": "/rest/req_nhcard_biz_transaction_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nhcard_biz_card_limit",
+  "jsName": "requestNhcardBizCardLimit",
+  "endpoint": "/rest/req_nhcard_biz_card_limit",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_woori_biz_account_list",
+  "jsName": "requestWooriBizAccountList",
+  "endpoint": "/rest/req_woori_biz_account_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_woori_biz_transaction_history",
+  "jsName": "requestWooriBizTransactionHistory",
+  "endpoint": "/rest/req_woori_biz_transaction_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_woori_biz_account_detail",
+  "jsName": "requestWooriBizAccountDetail",
+  "endpoint": "/rest/req_woori_biz_account_detail",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nh_biz_account_list",
+  "jsName": "requestNhBizAccountList",
+  "endpoint": "/rest/req_nh_biz_account_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nh_biz_transaction_history",
+  "jsName": "requestNhBizTransactionHistory",
+  "endpoint": "/rest/req_nh_biz_transaction_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_kbcard_biz_card_list",
+  "jsName": "requestKbcardBizCardList",
+  "endpoint": "/rest/req_kbcard_biz_card_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_kbcard_biz_card_limit",
+  "jsName": "requestKbcardBizCardLimit",
+  "endpoint": "/rest/req_kbcard_biz_card_limit",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_kbcard_biz_card_detail",
+  "jsName": "requestKbcardBizCardDetail",
+  "endpoint": "/rest/req_kbcard_biz_card_detail",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_kbcard_biz_transaction_history",
+  "jsName": "requestKbcardBizTransactionHistory",
+  "endpoint": "/rest/req_kbcard_biz_transaction_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_kbcard_biz_transaction_detail",
+  "jsName": "requestKbcardBizTransactionDetail",
+  "endpoint": "/rest/req_kbcard_biz_transaction_detail",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_kbcard_biz_statement",
+  "jsName": "requestKbcardBizStatement",
+  "endpoint": "/rest/req_kbcard_biz_statement",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_kbcard_biz_next_payment",
+  "jsName": "requestKbcardBizNextPayment",
+  "endpoint": "/rest/req_kbcard_biz_next_payment",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_kbcard_biz_overdue",
+  "jsName": "requestKbcardBizOverdue",
+  "endpoint": "/rest/req_kbcard_biz_overdue",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_kbcard_biz_monthly_usage",
+  "jsName": "requestKbcardBizMonthlyUsage",
+  "endpoint": "/rest/req_kbcard_biz_monthly_usage",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_kbcard_biz_slip_history",
+  "jsName": "requestKbcardBizSlipHistory",
+  "endpoint": "/rest/req_kbcard_biz_slip_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hanacard_biz_statement",
+  "jsName": "requestHanacardBizStatement",
+  "endpoint": "/rest/req_hanacard_biz_statement",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hanacard_biz_next_payment",
+  "jsName": "requestHanacardBizNextPayment",
+  "endpoint": "/rest/req_hanacard_biz_next_payment",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hanacard_biz_overdue",
+  "jsName": "requestHanacardBizOverdue",
+  "endpoint": "/rest/req_hanacard_biz_overdue",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hanacard_biz_monthly_usage",
+  "jsName": "requestHanacardBizMonthlyUsage",
+  "endpoint": "/rest/req_hanacard_biz_monthly_usage",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hanacard_biz_slip_history",
+  "jsName": "requestHanacardBizSlipHistory",
+  "endpoint": "/rest/req_hanacard_biz_slip_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_shinhancard_biz_statement",
+  "jsName": "requestShinhancardBizStatement",
+  "endpoint": "/rest/req_shinhancard_biz_statement",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_shinhancard_biz_next_payment",
+  "jsName": "requestShinhancardBizNextPayment",
+  "endpoint": "/rest/req_shinhancard_biz_next_payment",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_shinhancard_biz_overdue",
+  "jsName": "requestShinhancardBizOverdue",
+  "endpoint": "/rest/req_shinhancard_biz_overdue",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_shinhancard_biz_monthly_usage",
+  "jsName": "requestShinhancardBizMonthlyUsage",
+  "endpoint": "/rest/req_shinhancard_biz_monthly_usage",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_shinhancard_biz_slip_history",
+  "jsName": "requestShinhancardBizSlipHistory",
+  "endpoint": "/rest/req_shinhancard_biz_slip_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_lottecard_biz_statement",
+  "jsName": "requestLottecardBizStatement",
+  "endpoint": "/rest/req_lottecard_biz_statement",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_lottecard_biz_next_payment",
+  "jsName": "requestLottecardBizNextPayment",
+  "endpoint": "/rest/req_lottecard_biz_next_payment",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_lottecard_biz_overdue",
+  "jsName": "requestLottecardBizOverdue",
+  "endpoint": "/rest/req_lottecard_biz_overdue",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_lottecard_biz_monthly_usage",
+  "jsName": "requestLottecardBizMonthlyUsage",
+  "endpoint": "/rest/req_lottecard_biz_monthly_usage",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_lottecard_biz_slip_history",
+  "jsName": "requestLottecardBizSlipHistory",
+  "endpoint": "/rest/req_lottecard_biz_slip_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_wooricard_biz_statement",
+  "jsName": "requestWooricardBizStatement",
+  "endpoint": "/rest/req_wooricard_biz_statement",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_wooricard_biz_next_payment",
+  "jsName": "requestWooricardBizNextPayment",
+  "endpoint": "/rest/req_wooricard_biz_next_payment",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_wooricard_biz_overdue",
+  "jsName": "requestWooricardBizOverdue",
+  "endpoint": "/rest/req_wooricard_biz_overdue",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_wooricard_biz_monthly_usage",
+  "jsName": "requestWooricardBizMonthlyUsage",
+  "endpoint": "/rest/req_wooricard_biz_monthly_usage",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_wooricard_biz_slip_history",
+  "jsName": "requestWooricardBizSlipHistory",
+  "endpoint": "/rest/req_wooricard_biz_slip_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nhcard_biz_statement",
+  "jsName": "requestNhcardBizStatement",
+  "endpoint": "/rest/req_nhcard_biz_statement",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nhcard_biz_next_payment",
+  "jsName": "requestNhcardBizNextPayment",
+  "endpoint": "/rest/req_nhcard_biz_next_payment",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nhcard_biz_overdue",
+  "jsName": "requestNhcardBizOverdue",
+  "endpoint": "/rest/req_nhcard_biz_overdue",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nhcard_biz_monthly_usage",
+  "jsName": "requestNhcardBizMonthlyUsage",
+  "endpoint": "/rest/req_nhcard_biz_monthly_usage",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nhcard_biz_slip_history",
+  "jsName": "requestNhcardBizSlipHistory",
+  "endpoint": "/rest/req_nhcard_biz_slip_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hanacard_biz_transaction_detail",
+  "jsName": "requestHanacardBizTransactionDetail",
+  "endpoint": "/rest/req_hanacard_biz_transaction_detail",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_shinhancard_biz_transaction_detail",
+  "jsName": "requestShinhancardBizTransactionDetail",
+  "endpoint": "/rest/req_shinhancard_biz_transaction_detail",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_lottecard_biz_transaction_detail",
+  "jsName": "requestLottecardBizTransactionDetail",
+  "endpoint": "/rest/req_lottecard_biz_transaction_detail",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_wooricard_biz_transaction_detail",
+  "jsName": "requestWooricardBizTransactionDetail",
+  "endpoint": "/rest/req_wooricard_biz_transaction_detail",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nhcard_biz_transaction_detail",
+  "jsName": "requestNhcardBizTransactionDetail",
+  "endpoint": "/rest/req_nhcard_biz_transaction_detail",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_bccard_biz_transaction_detail",
+  "jsName": "requestBccardBizTransactionDetail",
+  "endpoint": "/rest/req_bccard_biz_transaction_detail",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_wetax_history",
+  "jsName": "requestWetaxHistory",
+  "endpoint": "/rest/req_wetax_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nh_biz_account_detail",
+  "jsName": "requestNhBizAccountDetail",
+  "endpoint": "/rest/req_nh_biz_account_detail",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nh_biz_passbook_copy",
+  "jsName": "requestNhBizPassbookCopy",
+  "endpoint": "/rest/req_nh_biz_passbook_copy",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_woori_biz_passbook_copy",
+  "jsName": "requestWooriBizPassbookCopy",
+  "endpoint": "/rest/req_woori_biz_passbook_copy",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nh_biz_foreign_account_list",
+  "jsName": "requestNhBizForeignAccountList",
+  "endpoint": "/rest/req_nh_biz_foreign_account_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nh_biz_loan_account_list",
+  "jsName": "requestNhBizLoanAccountList",
+  "endpoint": "/rest/req_nh_biz_loan_account_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_woori_biz_foreign_account_list",
+  "jsName": "requestWooriBizForeignAccountList",
+  "endpoint": "/rest/req_woori_biz_foreign_account_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_woori_biz_loan_account_list",
+  "jsName": "requestWooriBizLoanAccountList",
+  "endpoint": "/rest/req_woori_biz_loan_account_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_nh_biz_bank_bundle",
+  "jsName": "requestNhBizBankBundle",
+  "endpoint": "/rest/req_nh_biz_bank_bundle",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_woori_biz_bank_bundle",
+  "jsName": "requestWooriBizBankBundle",
+  "endpoint": "/rest/req_woori_biz_bank_bundle",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_bccard_biz_card_list",
+  "jsName": "requestBccardBizCardList",
+  "endpoint": "/rest/req_bccard_biz_card_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_bccard_biz_transaction_history",
+  "jsName": "requestBccardBizTransactionHistory",
+  "endpoint": "/rest/req_bccard_biz_transaction_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_shinhancard_biz_card_list",
+  "jsName": "requestShinhancardBizCardList",
+  "endpoint": "/rest/req_shinhancard_biz_card_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_shinhancard_biz_transaction_history",
+  "jsName": "requestShinhancardBizTransactionHistory",
+  "endpoint": "/rest/req_shinhancard_biz_transaction_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_pkg_corporate_loan_check",
+  "jsName": "requestPkgCorporateLoanCheck",
+  "endpoint": "/rest/req_pkg_corporate_loan_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_pkg_phone_sale_check",
+  "jsName": "requestPkgPhoneSaleCheck",
+  "endpoint": "/rest/req_pkg_phone_sale_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_pkg_phone_recycle_check",
+  "jsName": "requestPkgPhoneRecycleCheck",
+  "endpoint": "/rest/req_pkg_phone_recycle_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_pkg_rental_customer_check",
+  "jsName": "requestPkgRentalCustomerCheck",
+  "endpoint": "/rest/req_pkg_rental_customer_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_pkg_rental_install_check",
+  "jsName": "requestPkgRentalInstallCheck",
+  "endpoint": "/rest/req_pkg_rental_install_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_pkg_seller_onboarding_check",
+  "jsName": "requestPkgSellerOnboardingCheck",
+  "endpoint": "/rest/req_pkg_seller_onboarding_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_pkg_rental_biz_check",
+  "jsName": "requestPkgRentalBizCheck",
+  "endpoint": "/rest/req_pkg_rental_biz_check",
+  "method": "POST",
+  "json": true,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "scourt_case",
+  "jsName": "scourtCase",
+  "endpoint": "/rest/scourt_case",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 65000,
+  "filename": null
+ },
+ {
+  "name": "request_hana_biz_card_list",
+  "jsName": "requestHanaBizCardList",
+  "endpoint": "/rest/req_hana_biz_card_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hana_biz_card_transaction_history",
+  "jsName": "requestHanaBizCardTransactionHistory",
+  "endpoint": "/rest/req_hana_biz_card_transaction_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hanacard_biz_card_list",
+  "jsName": "requestHanacardBizCardList",
+  "endpoint": "/rest/req_hanacard_biz_card_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_hanacard_biz_transaction_history",
+  "jsName": "requestHanacardBizTransactionHistory",
+  "endpoint": "/rest/req_hanacard_biz_transaction_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_shinhan_biz_card_list",
+  "jsName": "requestShinhanBizCardList",
+  "endpoint": "/rest/req_shinhan_biz_card_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_shinhan_biz_card_transaction_history",
+  "jsName": "requestShinhanBizCardTransactionHistory",
+  "endpoint": "/rest/req_shinhan_biz_card_transaction_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_woori_biz_card_list",
+  "jsName": "requestWooriBizCardList",
+  "endpoint": "/rest/req_woori_biz_card_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_ibk_biz_card_list",
+  "jsName": "requestIbkBizCardList",
+  "endpoint": "/rest/req_ibk_biz_card_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_ibk_biz_card_limit",
+  "jsName": "requestIbkBizCardLimit",
+  "endpoint": "/rest/req_ibk_biz_card_limit",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_ibk_biz_card_transaction_history",
+  "jsName": "requestIbkBizCardTransactionHistory",
+  "endpoint": "/rest/req_ibk_biz_card_transaction_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_ibk_biz_card_transaction_detail",
+  "jsName": "requestIbkBizCardTransactionDetail",
+  "endpoint": "/rest/req_ibk_biz_card_transaction_detail",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_ibk_biz_monthly_usage",
+  "jsName": "requestIbkBizMonthlyUsage",
+  "endpoint": "/rest/req_ibk_biz_monthly_usage",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_ibk_biz_next_payment",
+  "jsName": "requestIbkBizNextPayment",
+  "endpoint": "/rest/req_ibk_biz_next_payment",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_ibk_biz_statement",
+  "jsName": "requestIbkBizStatement",
+  "endpoint": "/rest/req_ibk_biz_statement",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_ibk_biz_overdue",
+  "jsName": "requestIbkBizOverdue",
+  "endpoint": "/rest/req_ibk_biz_overdue",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_ibk_biz_slip_history",
+  "jsName": "requestIbkBizSlipHistory",
+  "endpoint": "/rest/req_ibk_biz_slip_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_ibk_biz_transit_history",
+  "jsName": "requestIbkBizTransitHistory",
+  "endpoint": "/rest/req_ibk_biz_transit_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_local_tax_payment",
+  "jsName": "requestLocalTaxPayment",
+  "endpoint": "/rest/req_local_tax_payment",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_police_penalty",
+  "jsName": "requestPolicePenalty",
+  "endpoint": "/rest/req_police_penalty",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_mortgage_loan",
+  "jsName": "requestMortgageLoan",
+  "endpoint": "/rest/req_mortgage_loan",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_housing_refund_balance",
+  "jsName": "requestHousingRefundBalance",
+  "endpoint": "/rest/req_housing_refund_balance",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_housing_pension_balance",
+  "jsName": "requestHousingPensionBalance",
+  "endpoint": "/rest/req_housing_pension_balance",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_housing_loan_stage",
+  "jsName": "requestHousingLoanStage",
+  "endpoint": "/rest/req_housing_loan_stage",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_mortgage_application",
+  "jsName": "requestMortgageApplication",
+  "endpoint": "/rest/req_mortgage_application",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_parking_fine_target",
+  "jsName": "requestParkingFineTarget",
+  "endpoint": "/rest/req_parking_fine_target",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_confirm_verify",
+  "jsName": "requestConfirmVerify",
+  "endpoint": "/rest/req_confirm_verify",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_power_bill",
+  "jsName": "requestPowerBill",
+  "endpoint": "/rest/req_power_bill",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_military_service_cert",
+  "jsName": "requestMilitaryServiceCert",
+  "endpoint": "/rest/req_military_service_cert",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_driver_career_cert",
+  "jsName": "requestDriverCareerCert",
+  "endpoint": "/rest/req_driver_career_cert",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_local_tax_clearance_cert",
+  "jsName": "requestLocalTaxClearanceCert",
+  "endpoint": "/rest/req_local_tax_clearance_cert",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_building_register_cho",
+  "jsName": "requestBuildingRegisterCho",
+  "endpoint": "/rest/req_building_register_cho",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_land_register",
+  "jsName": "requestLandRegister",
+  "endpoint": "/rest/req_land_register",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_cadastral_map",
+  "jsName": "requestCadastralMap",
+  "endpoint": "/rest/req_cadastral_map",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_forest_map",
+  "jsName": "requestForestMap",
+  "endpoint": "/rest/req_forest_map",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_tax_return_pdf",
+  "jsName": "requestTaxReturnPdf",
+  "endpoint": "/rest/req_tax_return_pdf",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_business_sales",
+  "jsName": "requestBusinessSales",
+  "endpoint": "/rest/req_business_sales",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_business_purchase",
+  "jsName": "requestBusinessPurchase",
+  "endpoint": "/rest/req_business_purchase",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_etax_sales_list",
+  "jsName": "requestEtaxSalesList",
+  "endpoint": "/rest/req_etax_sales_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_etax_purchase_list",
+  "jsName": "requestEtaxPurchaseList",
+  "endpoint": "/rest/req_etax_purchase_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_etax_sales_summary",
+  "jsName": "requestEtaxSalesSummary",
+  "endpoint": "/rest/req_etax_sales_summary",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_etax_purchase_summary",
+  "jsName": "requestEtaxPurchaseSummary",
+  "endpoint": "/rest/req_etax_purchase_summary",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_etax_stats",
+  "jsName": "requestEtaxStats",
+  "endpoint": "/rest/req_etax_stats",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_etax_client_list",
+  "jsName": "requestEtaxClientList",
+  "endpoint": "/rest/req_etax_client_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_etax_item_list",
+  "jsName": "requestEtaxItemList",
+  "endpoint": "/rest/req_etax_item_list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_etax_issue",
+  "jsName": "requestEtaxIssue",
+  "endpoint": "/rest/req_etax_issue",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_etax_amend",
+  "jsName": "requestEtaxAmend",
+  "endpoint": "/rest/req_etax_amend",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_etax_status",
+  "jsName": "requestEtaxStatus",
+  "endpoint": "/rest/req_etax_status",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_vehicle_history",
+  "jsName": "requestVehicleHistory",
+  "endpoint": "/rest/req_vehicle_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_income_bundle",
+  "jsName": "requestIncomeBundle",
+  "endpoint": "/rest/req_income_bundle",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_tax_bundle",
+  "jsName": "requestTaxBundle",
+  "endpoint": "/rest/req_tax_bundle",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_housing_bundle",
+  "jsName": "requestHousingBundle",
+  "endpoint": "/rest/req_housing_bundle",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "request_license_bundle",
+  "jsName": "requestLicenseBundle",
+  "endpoint": "/rest/req_license_bundle",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "kras_report_jobs_create",
+  "jsName": "krasReportJobsCreate",
+  "endpoint": "/rest/kras_report_jobs",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "kras_report_jobs_status",
+  "jsName": "krasReportJobsStatus",
+  "endpoint": "/rest/kras_report_jobs/status",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "kras_report_jobs_pdf",
+  "jsName": "krasReportJobsPdf",
+  "endpoint": "/rest/kras_report_jobs/pdf",
+  "method": "POST",
+  "json": false,
+  "output": "auto",
+  "timeoutMs": 35000,
+  "filename": "kras_report_jobs_pdf"
+ },
+ {
+  "name": "iros_monitor_register",
+  "jsName": "irosMonitorRegister",
+  "endpoint": "/rest/iros_monitor",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 65000,
+  "filename": null
+ },
+ {
+  "name": "iros_monitor_status",
+  "jsName": "irosMonitorStatus",
+  "endpoint": "/rest/iros_monitor/status",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "iros_monitor_changed",
+  "jsName": "irosMonitorChanged",
+  "endpoint": "/rest/iros_monitor/changed",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "iros_monitor_list",
+  "jsName": "irosMonitorList",
+  "endpoint": "/rest/iros_monitor/list",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "biz_search",
+  "jsName": "bizSearch",
+  "endpoint": "/rest/biz_search",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "reverse_ip",
+  "jsName": "reverseIp",
+  "endpoint": "/rest/reverse_ip",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 40000,
+  "filename": null
+ },
+ {
+  "name": "ip_history",
+  "jsName": "ipHistory",
+  "endpoint": "/rest/ip_history",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 40000,
+  "filename": null
+ },
+ {
+  "name": "url_html",
+  "jsName": "urlHtml",
+  "endpoint": "/rest/url_html",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 80000,
+  "filename": null
+ },
+ {
+  "name": "url_similarity",
+  "jsName": "urlSimilarity",
+  "endpoint": "/rest/url_similarity",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 80000,
+  "filename": null
+ },
+ {
+  "name": "google_lens_search",
+  "jsName": "googleLensSearch",
+  "endpoint": "/rest/google_lens_search",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 40000,
+  "filename": null
+ },
+ {
+  "name": "url_to_markdown",
+  "jsName": "urlToMarkdown",
+  "endpoint": "/rest/url_to_markdown",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 90000,
+  "filename": null
+ },
+ {
+  "name": "web_capture_extract",
+  "jsName": "webCaptureExtract",
+  "endpoint": "/rest/web_capture_extract",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 90000,
+  "filename": null
+ },
+ {
+  "name": "stt",
+  "jsName": "stt",
+  "endpoint": "/rest/stt",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 605000,
+  "filename": null
+ },
+ {
+  "name": "voice_change",
+  "jsName": "voiceChange",
+  "endpoint": "/rest/voice_change",
+  "method": "POST",
+  "json": false,
+  "output": "auto",
+  "timeoutMs": 35000,
+  "filename": "voice_change"
+ },
+ {
+  "name": "face_blur",
+  "jsName": "faceBlur",
+  "endpoint": "/rest/face_blur",
+  "method": "POST",
+  "json": false,
+  "output": "auto",
+  "timeoutMs": 40000,
+  "filename": "face_blur"
+ },
+ {
+  "name": "pdf_to_docx",
+  "jsName": "pdfToDocx",
+  "endpoint": "/rest/pdf_to_docx",
+  "method": "POST",
+  "json": false,
+  "output": "auto",
+  "timeoutMs": 65000,
+  "filename": "pdf_to_docx"
+ },
+ {
+  "name": "pdf_to_image",
+  "jsName": "pdfToImage",
+  "endpoint": "/rest/pdf_to_image",
+  "method": "POST",
+  "json": false,
+  "output": "auto",
+  "timeoutMs": 65000,
+  "filename": "pdf_to_image"
+ },
+ {
+  "name": "pdf_merge",
+  "jsName": "pdfMerge",
+  "endpoint": "/rest/pdf_merge",
+  "method": "POST",
+  "json": false,
+  "output": "auto",
+  "timeoutMs": 65000,
+  "filename": "pdf_merge"
+ },
+ {
+  "name": "docx_to_pdf",
+  "jsName": "docxToPdf",
+  "endpoint": "/rest/docx_to_pdf",
+  "method": "POST",
+  "json": false,
+  "output": "auto",
+  "timeoutMs": 125000,
+  "filename": "docx_to_pdf"
+ },
+ {
+  "name": "file_convert",
+  "jsName": "fileConvert",
+  "endpoint": "/rest/file_convert",
+  "method": "POST",
+  "json": false,
+  "output": "auto",
+  "timeoutMs": 125000,
+  "filename": "file_convert"
+ },
+ {
+  "name": "hwp_to_pdf",
+  "jsName": "hwpToPdf",
+  "endpoint": "/rest/hwp_to_pdf",
+  "method": "POST",
+  "json": false,
+  "output": "auto",
+  "timeoutMs": 125000,
+  "filename": "hwp_to_pdf"
+ },
+ {
+  "name": "file_to_markdown",
+  "jsName": "fileToMarkdown",
+  "endpoint": "/rest/file_to_markdown",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 125000,
+  "filename": null
+ },
+ {
+  "name": "file_convert_formats",
+  "jsName": "fileConvertFormats",
+  "endpoint": "/rest/file_convert/formats",
+  "method": "GET",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "base64_to_image",
+  "jsName": "base64ToImage",
+  "endpoint": "/rest/base64_to_image",
+  "method": "POST",
+  "json": false,
+  "output": "auto",
+  "timeoutMs": 35000,
+  "filename": "base64_to_image"
+ },
+ {
+  "name": "set_watermark",
+  "jsName": "setWatermark",
+  "endpoint": "/rest/set_watermark",
+  "method": "POST",
+  "json": false,
+  "output": "auto",
+  "timeoutMs": 35000,
+  "filename": "set_watermark"
+ },
+ {
+  "name": "get_watermark",
+  "jsName": "getWatermark",
+  "endpoint": "/rest/get_watermark",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "draw_watermark_pdf",
+  "jsName": "drawWatermarkPdf",
+  "endpoint": "/rest/draw_watermark_pdf",
+  "method": "POST",
+  "json": false,
+  "output": "auto",
+  "timeoutMs": 35000,
+  "filename": "draw_watermark_pdf"
+ },
+ {
+  "name": "draw_watermark_image",
+  "jsName": "drawWatermarkImage",
+  "endpoint": "/rest/draw_watermark_image",
+  "method": "POST",
+  "json": false,
+  "output": "auto",
+  "timeoutMs": 35000,
+  "filename": "draw_watermark_image"
+ },
+ {
+  "name": "remove_watermark_image",
+  "jsName": "removeWatermarkImage",
+  "endpoint": "/rest/remove_watermark_image",
+  "method": "POST",
+  "json": false,
+  "output": "auto",
+  "timeoutMs": 75000,
+  "filename": "remove_watermark_image"
+ },
+ {
+  "name": "remove_watermark_pdf",
+  "jsName": "removeWatermarkPdf",
+  "endpoint": "/rest/remove_watermark_pdf",
+  "method": "POST",
+  "json": false,
+  "output": "auto",
+  "timeoutMs": 135000,
+  "filename": "remove_watermark_pdf"
+ },
+ {
+  "name": "remove_watermark_video",
+  "jsName": "removeWatermarkVideo",
+  "endpoint": "/rest/remove_watermark_video",
+  "method": "POST",
+  "json": false,
+  "output": "auto",
+  "timeoutMs": 315000,
+  "filename": "remove_watermark_video"
+ },
+ {
+  "name": "nsfw_detection",
+  "jsName": "nsfwDetection",
+  "endpoint": "/rest/nsfw_detection",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 40000,
+  "filename": null
+ },
+ {
+  "name": "image_similarity",
+  "jsName": "imageSimilarity",
+  "endpoint": "/rest/image_similarity",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 40000,
+  "filename": null
+ },
+ {
+  "name": "video_to_mp3",
+  "jsName": "videoToMp3",
+  "endpoint": "/rest/video_to_mp3",
+  "method": "POST",
+  "json": false,
+  "output": "auto",
+  "timeoutMs": 65000,
+  "filename": "video_to_mp3"
+ },
+ {
+  "name": "extract_video_thumbnail",
+  "jsName": "extractVideoThumbnail",
+  "endpoint": "/rest/extract_video_thumbnail",
+  "method": "POST",
+  "json": false,
+  "output": "auto",
+  "timeoutMs": 65000,
+  "filename": "extract_video_thumbnail"
+ },
+ {
+  "name": "word_cloud",
+  "jsName": "wordCloud",
+  "endpoint": "/rest/word_cloud",
+  "method": "POST",
+  "json": false,
+  "output": "auto",
+  "timeoutMs": 80000,
+  "filename": "word_cloud"
+ },
+ {
+  "name": "face_detection",
+  "jsName": "faceDetection",
+  "endpoint": "/rest/face_detection",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 40000,
+  "filename": null
+ },
+ {
+  "name": "kyc_verify",
+  "jsName": "kycVerify",
+  "endpoint": "/rest/kyc_verify",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 95000,
+  "filename": null
+ },
+ {
+  "name": "llm_models",
+  "jsName": "llmModels",
+  "endpoint": "/rest/llm/models",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "llm_chat",
+  "jsName": "llmChat",
+  "endpoint": "/rest/llm/chat",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 620000,
+  "filename": null
+ },
+ {
+  "name": "llm_sessions",
+  "jsName": "llmSessions",
+  "endpoint": "/rest/llm/sessions/create",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "text_pronunciation",
+  "jsName": "textPronunciation",
+  "endpoint": "/rest/llm/text_pronunciation",
+  "method": "POST",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 140000,
+  "filename": null
  }
 ]

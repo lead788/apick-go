@@ -45,6 +45,8 @@ type ServiceDef struct {
 	Method         string
 	JSON           bool
 	Binary         bool
+	// Auto 는 응답에 따라 파일 또는 JSON 을 돌려주는 서비스다.
+	Auto           bool
 	TimeoutSeconds float64
 }
 
@@ -77,6 +79,7 @@ type Option func(*Client) error
 type CallOption func(*callConfig)
 
 type callConfig struct {
+	auto bool
 	idempotencyKey string
 	timeout        time.Duration
 }
@@ -181,6 +184,7 @@ func (c *Client) Call(ctx context.Context, service string, params Params, opts .
 	if cfg.timeout <= 0 {
 		cfg.timeout = time.Duration(def.TimeoutSeconds * float64(time.Second))
 	}
+	cfg.auto = def.Auto
 	return c.execute(ctx, def.Method, def.Endpoint, params, def.JSON, def.Binary, cfg)
 }
 
@@ -260,7 +264,7 @@ func (c *Client) execute(ctx context.Context, method, endpoint string, params Pa
 	if err != nil {
 		return nil, &Error{Message: c.redact(err.Error()), Code: CodeNetworkError}
 	}
-	if binary {
+	if binary || cfg.auto {
 		request.Header.Set("Accept", "*/*")
 	} else {
 		request.Header.Set("Accept", "application/json")
@@ -295,7 +299,7 @@ func (c *Client) execute(ctx context.Context, method, endpoint string, params Pa
 	if err != nil {
 		return nil, &Error{Message: c.redact(err.Error()), Status: response.StatusCode, Code: CodeNetworkError}
 	}
-	return finish(response, raw, binary)
+	return finish(response, raw, binary, cfg.auto)
 }
 
 func numberOf(value any) *float64 {
@@ -388,13 +392,13 @@ func filenameOf(header, fallback string) string {
 	return fallback
 }
 
-func finish(response *http.Response, raw []byte, binary bool) (*Result, error) {
+func finish(response *http.Response, raw []byte, binary, auto bool) (*Result, error) {
 	status := response.StatusCode
 	ok := status >= 200 && status < 300
 	contentType := strings.ToLower(response.Header.Get("Content-Type"))
 	isJSON := strings.Contains(contentType, "application/json") || strings.Contains(contentType, "+json")
 
-	if binary && !isJSON && ok {
+	if (binary || auto) && !isJSON && ok {
 		mediaType := strings.TrimSpace(strings.SplitN(contentType, ";", 2)[0])
 		if mediaType == "" {
 			mediaType = "application/octet-stream"

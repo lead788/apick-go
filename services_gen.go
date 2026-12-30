@@ -224,6 +224,517 @@ var Services = map[string]ServiceDef{
 	"firecrawl_deep_research": {Endpoint: "/rest/v2/deep-research", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 200},
 	"jina_reader_post": {Endpoint: "/rest/r", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 90},
 	"jina_deep_search": {Endpoint: "/rest/deepsearch/v1/chat/completions", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 200},
+	"court_auction_appraisal": {Endpoint: "/rest/court_auction_appraisal", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
+	"court_auction_appraisal_status": {Endpoint: "/rest/court_auction_appraisal/status", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 20},
+	"registry_pdf_parse": {Endpoint: "/rest/registry_pdf_parse", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 65},
+	"building_use_check": {Endpoint: "/rest/building_use_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
+	"registry_owner_match": {Endpoint: "/rest/registry_owner_match", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
+	"registry_secured_rights": {Endpoint: "/rest/registry_secured_rights", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
+	"registry_restrictions": {Endpoint: "/rest/registry_restrictions", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
+	"jeonse_registry_check": {Endpoint: "/rest/pkg_jeonse_registry_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 45},
+	"debarred_check": {Endpoint: "/rest/debarred_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
+	"vehicle_flood_check": {Endpoint: "/rest/vehicle_flood_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 45},
+	"vehicle_recall_check": {Endpoint: "/rest/vehicle_recall_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 60},
+	"used_car_check": {Endpoint: "/rest/pkg_used_car_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 60},
+	"registry_trust_check": {Endpoint: "/rest/registry_trust_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
+	"registry_shared_ownership": {Endpoint: "/rest/registry_shared_ownership", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
+	"building_age_check": {Endpoint: "/rest/building_age_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
+	"biz_active_check": {Endpoint: "/rest/biz_active_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
+	"biz_ceo_match": {Endpoint: "/rest/biz_ceo_match", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
+	"partner_onboarding_check": {Endpoint: "/rest/pkg_partner_onboarding", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 45},
+	"sale_registry_check": {Endpoint: "/rest/pkg_sale_registry_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 45},
+	"request_driving_license_valid": {Endpoint: "/rest/req_driving_license_valid", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"public_price": {Endpoint: "/rest/public_price", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 63},
+	"court_auction_address": {Endpoint: "/rest/court_auction_address", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 30},
+	"court_auction_estimate": {Endpoint: "/rest/court_auction_estimate", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 30},
+	"court_auction_stats": {Endpoint: "/rest/court_auction_stats", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 30},
+	"court_auction_market": {Endpoint: "/rest/court_auction_market", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 40},
+	"court_auction_rights": {Endpoint: "/rest/court_auction_rights", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 63},
+	"court_auction_report": {Endpoint: "/rest/court_auction_report", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 70},
+	"court_auction_ai": {Endpoint: "/rest/court_auction_ai", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 78},
+	"court_auction_bid_calc": {Endpoint: "/rest/court_auction_bid_calc", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 30},
+	"court_auction_batch": {Endpoint: "/rest/court_auction_batch", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 130},
+	"court_auction_brief": {Endpoint: "/rest/court_auction_brief", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 70},
+	"court_auction_recommend": {Endpoint: "/rest/court_auction_recommend", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 78},
+	"court_auction_compare": {Endpoint: "/rest/court_auction_compare", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 100},
+	"court_auction_investment": {Endpoint: "/rest/court_auction_investment", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 30},
+	"court_auction_market_report": {Endpoint: "/rest/court_auction_market_report", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 85},
+	"geocode": {Endpoint: "/rest/geocode", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 55},
+	"biz_search_marketing": {Endpoint: "/rest/biz_search_marketing", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_search_mobile": {Endpoint: "/rest/biz_search_mobile", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_search_email": {Endpoint: "/rest/biz_search_email", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_search_seller": {Endpoint: "/rest/biz_search_seller", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_search_fresh": {Endpoint: "/rest/biz_search_fresh", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_search_closed": {Endpoint: "/rest/biz_search_closed", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_search_food": {Endpoint: "/rest/biz_search_food", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_search_cafe": {Endpoint: "/rest/biz_search_cafe", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_search_medical": {Endpoint: "/rest/biz_search_medical", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_search_beauty": {Endpoint: "/rest/biz_search_beauty", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_search_academy": {Endpoint: "/rest/biz_search_academy", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_search_factory": {Endpoint: "/rest/biz_search_factory", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_search_it": {Endpoint: "/rest/biz_search_it", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_search_construction": {Endpoint: "/rest/biz_search_construction", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_search_realty": {Endpoint: "/rest/biz_search_realty", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_search_region": {Endpoint: "/rest/biz_search_region", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_search_nearby": {Endpoint: "/rest/biz_search_nearby", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_search_scale": {Endpoint: "/rest/biz_search_scale", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_search_finance": {Endpoint: "/rest/biz_search_finance", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_search_venture": {Endpoint: "/rest/biz_search_venture", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_search_procurement": {Endpoint: "/rest/biz_search_procurement", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_search_stats": {Endpoint: "/rest/biz_search_stats", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_package_lead": {Endpoint: "/rest/biz_package_lead", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_package_company": {Endpoint: "/rest/biz_package_company", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_package_region": {Endpoint: "/rest/biz_package_region", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
+	"biz_bulk_match": {Endpoint: "/rest/biz_bulk_match", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_address_history": {Endpoint: "/rest/biz_address_history", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_workforce": {Endpoint: "/rest/biz_workforce", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_bid_profile": {Endpoint: "/rest/biz_bid_profile", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_change_feed": {Endpoint: "/rest/biz_change_feed", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_data_file": {Endpoint: "/rest/biz_data_file", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"vehicle_vin": {Endpoint: "/rest/vehicle_vin", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 30},
+	"vehicle_maintenance_kit": {Endpoint: "/rest/vehicle_maintenance_kit", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 30},
+	"ip_intel": {Endpoint: "/rest/ip_intel", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 40},
+	"request_family_cert_basic": {Endpoint: "/rest/req_family_cert_basic", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_family_cert_family": {Endpoint: "/rest/req_family_cert_family", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_family_cert_marriage": {Endpoint: "/rest/req_family_cert_marriage", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_family_cert_basic_detail": {Endpoint: "/rest/req_family_cert_basic_detail", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_family_cert_family_detail": {Endpoint: "/rest/req_family_cert_family_detail", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_family_cert_marriage_detail": {Endpoint: "/rest/req_family_cert_marriage_detail", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_family_cert_adoption": {Endpoint: "/rest/req_family_cert_adoption", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_family_cert_adoption_detail": {Endpoint: "/rest/req_family_cert_adoption_detail", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_family_cert_full_adoption": {Endpoint: "/rest/req_family_cert_full_adoption", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_family_cert_full_adoption_detail": {Endpoint: "/rest/req_family_cert_full_adoption_detail", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_nhis_payment_certificate": {Endpoint: "/rest/req_nhis_payment_certificate", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_withholding_submit_history": {Endpoint: "/rest/req_withholding_submit_history", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_wage_income_statement": {Endpoint: "/rest/req_wage_income_statement", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_vehicle_owner_verify": {Endpoint: "/rest/req_vehicle_owner_verify", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_immigration_fact_cert": {Endpoint: "/rest/req_immigration_fact_cert", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_nhis_bundle": {Endpoint: "/rest/req_nhis_bundle", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_family_cert_bundle": {Endpoint: "/rest/req_family_cert_bundle", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_nps_cert_bundle": {Endpoint: "/rest/req_nps_cert_bundle", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_nps_insolvency_bundle": {Endpoint: "/rest/req_nps_insolvency_bundle", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_pkg_driver_hiring_check": {Endpoint: "/rest/req_pkg_driver_hiring_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_pkg_career_verification": {Endpoint: "/rest/req_pkg_career_verification", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_pkg_year_end_tax_check": {Endpoint: "/rest/req_pkg_year_end_tax_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_pkg_personal_rehabilitation_check": {Endpoint: "/rest/req_pkg_personal_rehabilitation_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_pkg_business_loan_check": {Endpoint: "/rest/req_pkg_business_loan_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_pkg_business_closure_check": {Endpoint: "/rest/req_pkg_business_closure_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_pkg_rental_eligibility_check": {Endpoint: "/rest/req_pkg_rental_eligibility_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_pkg_traffic_accident_check": {Endpoint: "/rest/req_pkg_traffic_accident_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_pkg_healthcare_check": {Endpoint: "/rest/req_pkg_healthcare_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_pkg_vat_filing_check": {Endpoint: "/rest/req_pkg_vat_filing_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_pkg_franchise_sales_check": {Endpoint: "/rest/req_pkg_franchise_sales_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_pkg_counterparty_docs_check": {Endpoint: "/rest/req_pkg_counterparty_docs_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"vehicle_total_check": {Endpoint: "/rest/pkg_vehicle_total_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 90},
+	"realestate_total_check": {Endpoint: "/rest/pkg_realestate_total_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 90},
+	"threat_ip_check": {Endpoint: "/rest/threat_ip_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"threat_wallet_check": {Endpoint: "/rest/threat_wallet_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"threat_phone_check": {Endpoint: "/rest/threat_phone_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"threat_ip_list": {Endpoint: "/rest/threat_ip_list", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"ip_threat": {Endpoint: "/rest/ip_threat", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"ip_threat_bulk": {Endpoint: "/rest/ip_threat/bulk", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"ip_threat_feed": {Endpoint: "/rest/ip_threat/feed", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 60},
+	"registry_ai_analysis": {Endpoint: "/rest/registry_ai_analysis", Method: "POST", JSON: true, Binary: false, Auto: true, TimeoutSeconds: 145},
+	"registry_realestate_ai": {Endpoint: "/rest/registry_realestate_ai", Method: "POST", JSON: true, Binary: false, Auto: true, TimeoutSeconds: 240},
+	"court_auction_rights_ai_request": {Endpoint: "/rest/court_auction_rights_ai/request", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 60},
+	"court_auction_rights_ai_result": {Endpoint: "/rest/court_auction_rights_ai/result", Method: "POST", JSON: true, Binary: false, Auto: true, TimeoutSeconds: 120},
+	"court_auction_rights_ai": {Endpoint: "/rest/court_auction_rights_ai", Method: "POST", JSON: true, Binary: false, Auto: true, TimeoutSeconds: 600},
+	"court_auction_total_ai_request": {Endpoint: "/rest/court_auction_total_ai/request", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 60},
+	"court_auction_total_ai_result": {Endpoint: "/rest/court_auction_total_ai/result", Method: "POST", JSON: true, Binary: false, Auto: true, TimeoutSeconds: 120},
+	"court_auction_total_ai": {Endpoint: "/rest/court_auction_total_ai", Method: "POST", JSON: true, Binary: false, Auto: true, TimeoutSeconds: 600},
+	"dart_financial_trend": {Endpoint: "/rest/dart_financial_trend", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 45},
+	"dart_ownership": {Endpoint: "/rest/dart_ownership", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 45},
+	"dart_company_report": {Endpoint: "/rest/dart_company_report", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 45},
+	"registry_risk": {Endpoint: "/rest/registry_risk", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 30},
+	"lease_safety_check": {Endpoint: "/rest/lease_safety_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 190},
+	"counterparty_compliance_report": {Endpoint: "/rest/counterparty_compliance_report", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 190},
+	"naver_rank": {Endpoint: "/rest/naver_rank", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 100},
+	"job_postings": {Endpoint: "/rest/job_postings", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 100},
+	"hiring_signal": {Endpoint: "/rest/hiring_signal", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 115},
+	"used_car_price": {Endpoint: "/rest/used_car_price", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 115},
+	"car_market_trend": {Endpoint: "/rest/car_market_trend", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 115},
+	"apt_school": {Endpoint: "/rest/apt_school", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 100},
+	"commercial_zone": {Endpoint: "/rest/commercial_zone", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 130},
+	"auction_insight": {Endpoint: "/rest/auction_insight", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 130},
+	"request_nhis_premium_arrears_check": {Endpoint: "/rest/req_nhis_premium_arrears_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_vehicle_status_check": {Endpoint: "/rest/req_vehicle_status_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_vehicle_commercial_check": {Endpoint: "/rest/req_vehicle_commercial_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_vehicle_vin_match": {Endpoint: "/rest/req_vehicle_vin_match", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_vehicle_inspection_due": {Endpoint: "/rest/req_vehicle_inspection_due", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_vehicle_lien_check": {Endpoint: "/rest/req_vehicle_lien_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_vehicle_tax_check": {Endpoint: "/rest/req_vehicle_tax_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_vehicle_insurance_check": {Endpoint: "/rest/req_vehicle_insurance_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_vehicle_tuning_check": {Endpoint: "/rest/req_vehicle_tuning_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_vehicle_total_loss_check": {Endpoint: "/rest/req_vehicle_total_loss_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_local_tax_arrears_check": {Endpoint: "/rest/req_local_tax_arrears_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_landlord_tax_arrears_check": {Endpoint: "/rest/req_landlord_tax_arrears_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_building_owner_match": {Endpoint: "/rest/req_building_owner_match", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"registry_case_status": {Endpoint: "/rest/registry_case_status", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 125},
+	"sanctions_screening": {Endpoint: "/rest/sanctions_screening", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"geo_intel_population": {Endpoint: "/rest/geo_intel_population", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"geo_intel_household": {Endpoint: "/rest/geo_intel_household", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"geo_intel_company": {Endpoint: "/rest/geo_intel_company", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"geo_intel_boundary": {Endpoint: "/rest/geo_intel_boundary", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"geo_intel_transcoord": {Endpoint: "/rest/geo_intel_transcoord", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"geo_intel_reverse": {Endpoint: "/rest/geo_intel_reverse", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"geo_intel_living_pop": {Endpoint: "/rest/geo_intel_living_pop", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"geo_intel_living_pop_district": {Endpoint: "/rest/geo_intel_living_pop_district", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"geo_intel_est_sales": {Endpoint: "/rest/geo_intel_est_sales", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"geo_intel_subway_flow": {Endpoint: "/rest/geo_intel_subway_flow", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_density": {Endpoint: "/rest/biz_density", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_industry_mix": {Endpoint: "/rest/biz_industry_mix", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_open_close": {Endpoint: "/rest/biz_open_close", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_competitors": {Endpoint: "/rest/biz_competitors", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_vacancy_scan": {Endpoint: "/rest/biz_vacancy_scan", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_status_lookup": {Endpoint: "/rest/biz_status_lookup", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_survival_stats": {Endpoint: "/rest/biz_survival_stats", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_compare": {Endpoint: "/rest/biz_compare", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 40},
+	"biz_heat_grid": {Endpoint: "/rest/biz_heat_grid", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_new_stores": {Endpoint: "/rest/biz_new_stores", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"auction_location_brief": {Endpoint: "/rest/auction_location_brief", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 45},
+	"building_area_check": {Endpoint: "/rest/building_area_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"land_zoning_check": {Endpoint: "/rest/land_zoning_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"building_seismic_check": {Endpoint: "/rest/building_seismic_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"building_parking_elevator_check": {Endpoint: "/rest/building_parking_elevator_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"account_holder_match": {Endpoint: "/rest/account_holder_match", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"building_profile_autofill": {Endpoint: "/rest/building_profile_autofill", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_invoice_ready": {Endpoint: "/rest/biz_invoice_ready", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_registry_summary": {Endpoint: "/rest/biz_registry_summary", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_monthly_sales_estimate": {Endpoint: "/rest/biz_monthly_sales_estimate", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"web_page_diff_check": {Endpoint: "/rest/web_page_diff_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"jeonse_ratio_check": {Endpoint: "/rest/jeonse_ratio_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_density_check": {Endpoint: "/rest/biz_density_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"vin_decode_check": {Endpoint: "/rest/vin_decode_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"tire_size_match": {Endpoint: "/rest/tire_size_match", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"webhook_signature_verify": {Endpoint: "/rest/webhook_signature_verify", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"business_doc_valid": {Endpoint: "/rest/business_doc_valid", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"doc_struct_ready": {Endpoint: "/rest/doc_struct_ready", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"doc_schema_extract": {Endpoint: "/rest/doc_schema_extract", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"contract_clause_extract": {Endpoint: "/rest/contract_clause_extract", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"text_translate": {Endpoint: "/rest/text_translate", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"text_embedding": {Endpoint: "/rest/text_embedding", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"apt_price_trend": {Endpoint: "/rest/apt_price_trend", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"seoul_poptime_report": {Endpoint: "/rest/seoul_poptime_report", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"seoul_pop_compare": {Endpoint: "/rest/seoul_pop_compare", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"seoul_pop_trend": {Endpoint: "/rest/seoul_pop_trend", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"geo_age_structure": {Endpoint: "/rest/geo_age_structure", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"geo_extinction_index": {Endpoint: "/rest/geo_extinction_index", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"seoul_subway_crowd_check": {Endpoint: "/rest/seoul_subway_crowd_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"seoul_pop_evening_check": {Endpoint: "/rest/seoul_pop_evening_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_open_close_check": {Endpoint: "/rest/biz_open_close_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_survival_check": {Endpoint: "/rest/biz_survival_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_vacancy_check": {Endpoint: "/rest/biz_vacancy_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_status_check": {Endpoint: "/rest/biz_status_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_area_compare": {Endpoint: "/rest/biz_area_compare", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_new_stores_check": {Endpoint: "/rest/biz_new_stores_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"toll_fare": {Endpoint: "/rest/toll_fare", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"charging_station": {Endpoint: "/rest/charging_station", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"fuel_price": {Endpoint: "/rest/fuel_price", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"corp_outline_lookup": {Endpoint: "/rest/corp_outline_lookup", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"biz_license_lookup": {Endpoint: "/rest/biz_license_lookup", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"bid_contract_lookup": {Endpoint: "/rest/bid_contract_lookup", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"ip_geo_basic": {Endpoint: "/rest/ip_geo_basic", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"ip_geo_detail": {Endpoint: "/rest/ip_geo_detail", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"ip_asn": {Endpoint: "/rest/ip_asn", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"ip_isp": {Endpoint: "/rest/ip_isp", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"ip_domain": {Endpoint: "/rest/ip_domain", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"ip_connection_type": {Endpoint: "/rest/ip_connection_type", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"ip_network": {Endpoint: "/rest/ip_network", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"ip_geo_confidence": {Endpoint: "/rest/ip_geo_confidence", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"ip_eu_check": {Endpoint: "/rest/ip_eu_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"ip_company": {Endpoint: "/rest/ip_company", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"ip_vpn_check": {Endpoint: "/rest/ip_vpn_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"ip_proxy_check": {Endpoint: "/rest/ip_proxy_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"ip_hosting_check": {Endpoint: "/rest/ip_hosting_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"ip_tor_check": {Endpoint: "/rest/ip_tor_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"ip_anonymous": {Endpoint: "/rest/ip_anonymous", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"ip_risk_score": {Endpoint: "/rest/ip_risk_score", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"ip_region_policy": {Endpoint: "/rest/ip_region_policy", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"ip_bot_likelihood": {Endpoint: "/rest/ip_bot_likelihood", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"ip_geo_batch": {Endpoint: "/rest/ip_geo_batch", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 65},
+	"image_quote": {Endpoint: "/rest/image-generation/quote", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"doc_struct": {Endpoint: "/rest/doc_struct", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 185},
+	"transfer1won": {Endpoint: "/rest/transfer_1won", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 65},
+	"account_realname": {Endpoint: "/rest/account_realname", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 65},
+	"bank_code": {Endpoint: "/rest/bank_code", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"crypto_market": {Endpoint: "/rest/crypto_market", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"loan_interest_rate": {Endpoint: "/rest/loan_interest_rate", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"intl_interest_rate": {Endpoint: "/rest/intl_interest_rate", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"identi_card1": {Endpoint: "/rest/identi_card/1", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 55},
+	"identi_card2": {Endpoint: "/rest/identi_card/2", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 55},
+	"identi_card3": {Endpoint: "/rest/identi_card/3", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 55},
+	"identi_card4": {Endpoint: "/rest/identi_card/4", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 55},
+	"identi_card5": {Endpoint: "/rest/identi_card/5", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 55},
+	"identi_card_image1": {Endpoint: "/rest/identi_card_image/1", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 65},
+	"identi_card_image2": {Endpoint: "/rest/identi_card_image/2", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 65},
+	"identi_card_image3": {Endpoint: "/rest/identi_card_image/3", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 65},
+	"identi_card_image4": {Endpoint: "/rest/identi_card_image/4", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 65},
+	"identi_card_image5": {Endpoint: "/rest/identi_card_image/5", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 65},
+	"name_rrn_auth": {Endpoint: "/rest/name_rrn_auth", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 50},
+	"payment_card_ocr": {Endpoint: "/rest/payment_card_ocr", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 45},
+	"ocr_identi1": {Endpoint: "/rest/ocr_identi1", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
+	"ocr_identi2": {Endpoint: "/rest/ocr_identi2", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
+	"ocr_identi3": {Endpoint: "/rest/ocr_identi3", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
+	"ocr_identi4": {Endpoint: "/rest/ocr_identi4", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
+	"ocr_identi5": {Endpoint: "/rest/ocr_identi5", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
+	"land_rt_price": {Endpoint: "/rest/land_rt_price", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 80},
+	"request_pccc": {Endpoint: "/rest/req_pccc", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"get_car_flooding": {Endpoint: "/rest/get_car_flooding", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"get_car_scrap": {Endpoint: "/rest/get_car_scrap", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"vehicle_parts": {Endpoint: "/rest/vehicle_parts", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"vehicle_part": {Endpoint: "/rest/vehicle_part", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"vehicle_part_fit": {Endpoint: "/rest/vehicle_part_fit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"email_risk_batch": {Endpoint: "/rest/email_risk_batch", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"check_spam_number": {Endpoint: "/rest/check_spam_number", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"info": {Endpoint: "/rest/info", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 55},
+	"debarred_company": {Endpoint: "/rest/debarred_company", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"land_info": {Endpoint: "/rest/land_info", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"tax_cert_verify": {Endpoint: "/rest/tax_cert_verify", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"tax_invoice_third_party_check": {Endpoint: "/rest/tax_invoice_third_party_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"std_price_commercial": {Endpoint: "/rest/std_price_commercial", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"building_std_value": {Endpoint: "/rest/building_std_value", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 65},
+	"house_market_value": {Endpoint: "/rest/house_market_value", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"property_trade_cases": {Endpoint: "/rest/property_trade_cases", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"geo_site_score": {Endpoint: "/rest/geo_site_score", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"geo_address_cleanup": {Endpoint: "/rest/geo_address_cleanup", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_building_register": {Endpoint: "/rest/req_building_register", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_cash_receipt_issue": {Endpoint: "/rest/req_cash_receipt_issue", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_cash_receipt_cancel": {Endpoint: "/rest/req_cash_receipt_cancel", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_cash_receipt_amend": {Endpoint: "/rest/req_cash_receipt_amend", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_cash_receipt_list": {Endpoint: "/rest/req_cash_receipt_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_income_by_payer": {Endpoint: "/rest/req_income_by_payer", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_income_data_check": {Endpoint: "/rest/req_income_data_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_tax_payment_history": {Endpoint: "/rest/req_tax_payment_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_kb_account_list": {Endpoint: "/rest/req_kb_account_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_kb_transaction_history": {Endpoint: "/rest/req_kb_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_kb_biz_account_list": {Endpoint: "/rest/req_kb_biz_account_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_kb_biz_transaction_history": {Endpoint: "/rest/req_kb_biz_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_ibk_account_list": {Endpoint: "/rest/req_ibk_account_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_ibk_transaction_history": {Endpoint: "/rest/req_ibk_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_ibk_biz_account_list": {Endpoint: "/rest/req_ibk_biz_account_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_ibk_biz_transaction_history": {Endpoint: "/rest/req_ibk_biz_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hana_account_list": {Endpoint: "/rest/req_hana_account_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hana_transaction_history": {Endpoint: "/rest/req_hana_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hana_biz_account_list": {Endpoint: "/rest/req_hana_biz_account_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hana_biz_transaction_history": {Endpoint: "/rest/req_hana_biz_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nh_account_list": {Endpoint: "/rest/req_nh_account_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nh_transaction_history": {Endpoint: "/rest/req_nh_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_kb_account_detail": {Endpoint: "/rest/req_kb_account_detail", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_kb_biz_account_detail": {Endpoint: "/rest/req_kb_biz_account_detail", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_ibk_account_detail": {Endpoint: "/rest/req_ibk_account_detail", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_ibk_biz_account_detail": {Endpoint: "/rest/req_ibk_biz_account_detail", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hana_account_detail": {Endpoint: "/rest/req_hana_account_detail", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hana_biz_account_detail": {Endpoint: "/rest/req_hana_biz_account_detail", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nh_account_detail": {Endpoint: "/rest/req_nh_account_detail", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_kb_transfer_limit": {Endpoint: "/rest/req_kb_transfer_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_kb_biz_transfer_limit": {Endpoint: "/rest/req_kb_biz_transfer_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_ibk_transfer_limit": {Endpoint: "/rest/req_ibk_transfer_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_ibk_biz_transfer_limit": {Endpoint: "/rest/req_ibk_biz_transfer_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hana_transfer_limit": {Endpoint: "/rest/req_hana_transfer_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hana_biz_transfer_limit": {Endpoint: "/rest/req_hana_biz_transfer_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nh_transfer_limit": {Endpoint: "/rest/req_nh_transfer_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_kb_passbook_copy": {Endpoint: "/rest/req_kb_passbook_copy", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_kb_biz_passbook_copy": {Endpoint: "/rest/req_kb_biz_passbook_copy", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_ibk_passbook_copy": {Endpoint: "/rest/req_ibk_passbook_copy", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_ibk_biz_passbook_copy": {Endpoint: "/rest/req_ibk_biz_passbook_copy", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hana_passbook_copy": {Endpoint: "/rest/req_hana_passbook_copy", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hana_biz_passbook_copy": {Endpoint: "/rest/req_hana_biz_passbook_copy", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nh_passbook_copy": {Endpoint: "/rest/req_nh_passbook_copy", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_kb_bank_bundle": {Endpoint: "/rest/req_kb_bank_bundle", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_kb_biz_bank_bundle": {Endpoint: "/rest/req_kb_biz_bank_bundle", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_ibk_bank_bundle": {Endpoint: "/rest/req_ibk_bank_bundle", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_ibk_biz_bank_bundle": {Endpoint: "/rest/req_ibk_biz_bank_bundle", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hana_bank_bundle": {Endpoint: "/rest/req_hana_bank_bundle", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hana_biz_bank_bundle": {Endpoint: "/rest/req_hana_biz_bank_bundle", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_shinhan_biz_account_list": {Endpoint: "/rest/req_shinhan_biz_account_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_shinhan_biz_transaction_history": {Endpoint: "/rest/req_shinhan_biz_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_shinhan_biz_account_detail": {Endpoint: "/rest/req_shinhan_biz_account_detail", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_shinhan_biz_passbook_copy": {Endpoint: "/rest/req_shinhan_biz_passbook_copy", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_shinhan_biz_bank_bundle": {Endpoint: "/rest/req_shinhan_biz_bank_bundle", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nh_bank_bundle": {Endpoint: "/rest/req_nh_bank_bundle", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_shinhan_biz_transfer_limit": {Endpoint: "/rest/req_shinhan_biz_transfer_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_woori_biz_transfer_limit": {Endpoint: "/rest/req_woori_biz_transfer_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nh_biz_transfer_limit": {Endpoint: "/rest/req_nh_biz_transfer_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_bccard_biz_card_limit": {Endpoint: "/rest/req_bccard_biz_card_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_shinhancard_biz_card_limit": {Endpoint: "/rest/req_shinhancard_biz_card_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hanacard_biz_card_limit": {Endpoint: "/rest/req_hanacard_biz_card_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hana_biz_card_limit": {Endpoint: "/rest/req_hana_biz_card_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_woori_biz_card_limit": {Endpoint: "/rest/req_woori_biz_card_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_shinhan_biz_card_limit": {Endpoint: "/rest/req_shinhan_biz_card_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_lottecard_biz_card_list": {Endpoint: "/rest/req_lottecard_biz_card_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_lottecard_biz_transaction_history": {Endpoint: "/rest/req_lottecard_biz_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_lottecard_biz_card_limit": {Endpoint: "/rest/req_lottecard_biz_card_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_wooricard_biz_card_list": {Endpoint: "/rest/req_wooricard_biz_card_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_wooricard_biz_transaction_history": {Endpoint: "/rest/req_wooricard_biz_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_wooricard_biz_card_limit": {Endpoint: "/rest/req_wooricard_biz_card_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nhcard_biz_card_list": {Endpoint: "/rest/req_nhcard_biz_card_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nhcard_biz_transaction_history": {Endpoint: "/rest/req_nhcard_biz_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nhcard_biz_card_limit": {Endpoint: "/rest/req_nhcard_biz_card_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_woori_biz_account_list": {Endpoint: "/rest/req_woori_biz_account_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_woori_biz_transaction_history": {Endpoint: "/rest/req_woori_biz_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_woori_biz_account_detail": {Endpoint: "/rest/req_woori_biz_account_detail", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nh_biz_account_list": {Endpoint: "/rest/req_nh_biz_account_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nh_biz_transaction_history": {Endpoint: "/rest/req_nh_biz_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_kbcard_biz_card_list": {Endpoint: "/rest/req_kbcard_biz_card_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_kbcard_biz_card_limit": {Endpoint: "/rest/req_kbcard_biz_card_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_kbcard_biz_card_detail": {Endpoint: "/rest/req_kbcard_biz_card_detail", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_kbcard_biz_transaction_history": {Endpoint: "/rest/req_kbcard_biz_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_kbcard_biz_transaction_detail": {Endpoint: "/rest/req_kbcard_biz_transaction_detail", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_kbcard_biz_statement": {Endpoint: "/rest/req_kbcard_biz_statement", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_kbcard_biz_next_payment": {Endpoint: "/rest/req_kbcard_biz_next_payment", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_kbcard_biz_overdue": {Endpoint: "/rest/req_kbcard_biz_overdue", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_kbcard_biz_monthly_usage": {Endpoint: "/rest/req_kbcard_biz_monthly_usage", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_kbcard_biz_slip_history": {Endpoint: "/rest/req_kbcard_biz_slip_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hanacard_biz_statement": {Endpoint: "/rest/req_hanacard_biz_statement", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hanacard_biz_next_payment": {Endpoint: "/rest/req_hanacard_biz_next_payment", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hanacard_biz_overdue": {Endpoint: "/rest/req_hanacard_biz_overdue", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hanacard_biz_monthly_usage": {Endpoint: "/rest/req_hanacard_biz_monthly_usage", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hanacard_biz_slip_history": {Endpoint: "/rest/req_hanacard_biz_slip_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_shinhancard_biz_statement": {Endpoint: "/rest/req_shinhancard_biz_statement", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_shinhancard_biz_next_payment": {Endpoint: "/rest/req_shinhancard_biz_next_payment", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_shinhancard_biz_overdue": {Endpoint: "/rest/req_shinhancard_biz_overdue", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_shinhancard_biz_monthly_usage": {Endpoint: "/rest/req_shinhancard_biz_monthly_usage", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_shinhancard_biz_slip_history": {Endpoint: "/rest/req_shinhancard_biz_slip_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_lottecard_biz_statement": {Endpoint: "/rest/req_lottecard_biz_statement", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_lottecard_biz_next_payment": {Endpoint: "/rest/req_lottecard_biz_next_payment", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_lottecard_biz_overdue": {Endpoint: "/rest/req_lottecard_biz_overdue", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_lottecard_biz_monthly_usage": {Endpoint: "/rest/req_lottecard_biz_monthly_usage", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_lottecard_biz_slip_history": {Endpoint: "/rest/req_lottecard_biz_slip_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_wooricard_biz_statement": {Endpoint: "/rest/req_wooricard_biz_statement", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_wooricard_biz_next_payment": {Endpoint: "/rest/req_wooricard_biz_next_payment", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_wooricard_biz_overdue": {Endpoint: "/rest/req_wooricard_biz_overdue", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_wooricard_biz_monthly_usage": {Endpoint: "/rest/req_wooricard_biz_monthly_usage", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_wooricard_biz_slip_history": {Endpoint: "/rest/req_wooricard_biz_slip_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nhcard_biz_statement": {Endpoint: "/rest/req_nhcard_biz_statement", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nhcard_biz_next_payment": {Endpoint: "/rest/req_nhcard_biz_next_payment", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nhcard_biz_overdue": {Endpoint: "/rest/req_nhcard_biz_overdue", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nhcard_biz_monthly_usage": {Endpoint: "/rest/req_nhcard_biz_monthly_usage", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nhcard_biz_slip_history": {Endpoint: "/rest/req_nhcard_biz_slip_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hanacard_biz_transaction_detail": {Endpoint: "/rest/req_hanacard_biz_transaction_detail", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_shinhancard_biz_transaction_detail": {Endpoint: "/rest/req_shinhancard_biz_transaction_detail", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_lottecard_biz_transaction_detail": {Endpoint: "/rest/req_lottecard_biz_transaction_detail", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_wooricard_biz_transaction_detail": {Endpoint: "/rest/req_wooricard_biz_transaction_detail", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nhcard_biz_transaction_detail": {Endpoint: "/rest/req_nhcard_biz_transaction_detail", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_bccard_biz_transaction_detail": {Endpoint: "/rest/req_bccard_biz_transaction_detail", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_wetax_history": {Endpoint: "/rest/req_wetax_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nh_biz_account_detail": {Endpoint: "/rest/req_nh_biz_account_detail", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nh_biz_passbook_copy": {Endpoint: "/rest/req_nh_biz_passbook_copy", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_woori_biz_passbook_copy": {Endpoint: "/rest/req_woori_biz_passbook_copy", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nh_biz_foreign_account_list": {Endpoint: "/rest/req_nh_biz_foreign_account_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nh_biz_loan_account_list": {Endpoint: "/rest/req_nh_biz_loan_account_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_woori_biz_foreign_account_list": {Endpoint: "/rest/req_woori_biz_foreign_account_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_woori_biz_loan_account_list": {Endpoint: "/rest/req_woori_biz_loan_account_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_nh_biz_bank_bundle": {Endpoint: "/rest/req_nh_biz_bank_bundle", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_woori_biz_bank_bundle": {Endpoint: "/rest/req_woori_biz_bank_bundle", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_bccard_biz_card_list": {Endpoint: "/rest/req_bccard_biz_card_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_bccard_biz_transaction_history": {Endpoint: "/rest/req_bccard_biz_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_shinhancard_biz_card_list": {Endpoint: "/rest/req_shinhancard_biz_card_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_shinhancard_biz_transaction_history": {Endpoint: "/rest/req_shinhancard_biz_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_pkg_corporate_loan_check": {Endpoint: "/rest/req_pkg_corporate_loan_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_pkg_phone_sale_check": {Endpoint: "/rest/req_pkg_phone_sale_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_pkg_phone_recycle_check": {Endpoint: "/rest/req_pkg_phone_recycle_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_pkg_rental_customer_check": {Endpoint: "/rest/req_pkg_rental_customer_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_pkg_rental_install_check": {Endpoint: "/rest/req_pkg_rental_install_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_pkg_seller_onboarding_check": {Endpoint: "/rest/req_pkg_seller_onboarding_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"request_pkg_rental_biz_check": {Endpoint: "/rest/req_pkg_rental_biz_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
+	"scourt_case": {Endpoint: "/rest/scourt_case", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 65},
+	"request_hana_biz_card_list": {Endpoint: "/rest/req_hana_biz_card_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hana_biz_card_transaction_history": {Endpoint: "/rest/req_hana_biz_card_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hanacard_biz_card_list": {Endpoint: "/rest/req_hanacard_biz_card_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hanacard_biz_transaction_history": {Endpoint: "/rest/req_hanacard_biz_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_shinhan_biz_card_list": {Endpoint: "/rest/req_shinhan_biz_card_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_shinhan_biz_card_transaction_history": {Endpoint: "/rest/req_shinhan_biz_card_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_woori_biz_card_list": {Endpoint: "/rest/req_woori_biz_card_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_ibk_biz_card_list": {Endpoint: "/rest/req_ibk_biz_card_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_ibk_biz_card_limit": {Endpoint: "/rest/req_ibk_biz_card_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_ibk_biz_card_transaction_history": {Endpoint: "/rest/req_ibk_biz_card_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_ibk_biz_card_transaction_detail": {Endpoint: "/rest/req_ibk_biz_card_transaction_detail", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_ibk_biz_monthly_usage": {Endpoint: "/rest/req_ibk_biz_monthly_usage", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_ibk_biz_next_payment": {Endpoint: "/rest/req_ibk_biz_next_payment", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_ibk_biz_statement": {Endpoint: "/rest/req_ibk_biz_statement", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_ibk_biz_overdue": {Endpoint: "/rest/req_ibk_biz_overdue", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_ibk_biz_slip_history": {Endpoint: "/rest/req_ibk_biz_slip_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_ibk_biz_transit_history": {Endpoint: "/rest/req_ibk_biz_transit_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_local_tax_payment": {Endpoint: "/rest/req_local_tax_payment", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_police_penalty": {Endpoint: "/rest/req_police_penalty", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_mortgage_loan": {Endpoint: "/rest/req_mortgage_loan", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_housing_refund_balance": {Endpoint: "/rest/req_housing_refund_balance", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_housing_pension_balance": {Endpoint: "/rest/req_housing_pension_balance", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_housing_loan_stage": {Endpoint: "/rest/req_housing_loan_stage", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_mortgage_application": {Endpoint: "/rest/req_mortgage_application", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_parking_fine_target": {Endpoint: "/rest/req_parking_fine_target", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_confirm_verify": {Endpoint: "/rest/req_confirm_verify", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_power_bill": {Endpoint: "/rest/req_power_bill", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_military_service_cert": {Endpoint: "/rest/req_military_service_cert", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_driver_career_cert": {Endpoint: "/rest/req_driver_career_cert", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_local_tax_clearance_cert": {Endpoint: "/rest/req_local_tax_clearance_cert", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_building_register_cho": {Endpoint: "/rest/req_building_register_cho", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_land_register": {Endpoint: "/rest/req_land_register", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_cadastral_map": {Endpoint: "/rest/req_cadastral_map", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_forest_map": {Endpoint: "/rest/req_forest_map", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_tax_return_pdf": {Endpoint: "/rest/req_tax_return_pdf", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_business_sales": {Endpoint: "/rest/req_business_sales", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_business_purchase": {Endpoint: "/rest/req_business_purchase", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_etax_sales_list": {Endpoint: "/rest/req_etax_sales_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_etax_purchase_list": {Endpoint: "/rest/req_etax_purchase_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_etax_sales_summary": {Endpoint: "/rest/req_etax_sales_summary", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_etax_purchase_summary": {Endpoint: "/rest/req_etax_purchase_summary", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_etax_stats": {Endpoint: "/rest/req_etax_stats", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_etax_client_list": {Endpoint: "/rest/req_etax_client_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_etax_item_list": {Endpoint: "/rest/req_etax_item_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_etax_issue": {Endpoint: "/rest/req_etax_issue", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_etax_amend": {Endpoint: "/rest/req_etax_amend", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_etax_status": {Endpoint: "/rest/req_etax_status", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_vehicle_history": {Endpoint: "/rest/req_vehicle_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_income_bundle": {Endpoint: "/rest/req_income_bundle", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_tax_bundle": {Endpoint: "/rest/req_tax_bundle", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_housing_bundle": {Endpoint: "/rest/req_housing_bundle", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_license_bundle": {Endpoint: "/rest/req_license_bundle", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"kras_report_jobs_create": {Endpoint: "/rest/kras_report_jobs", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"kras_report_jobs_status": {Endpoint: "/rest/kras_report_jobs/status", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"kras_report_jobs_pdf": {Endpoint: "/rest/kras_report_jobs/pdf", Method: "POST", JSON: false, Binary: false, Auto: true, TimeoutSeconds: 35},
+	"iros_monitor_register": {Endpoint: "/rest/iros_monitor", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 65},
+	"iros_monitor_status": {Endpoint: "/rest/iros_monitor/status", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"iros_monitor_changed": {Endpoint: "/rest/iros_monitor/changed", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"iros_monitor_list": {Endpoint: "/rest/iros_monitor/list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"biz_search": {Endpoint: "/rest/biz_search", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"reverse_ip": {Endpoint: "/rest/reverse_ip", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
+	"ip_history": {Endpoint: "/rest/ip_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
+	"url_html": {Endpoint: "/rest/url_html", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 80},
+	"url_similarity": {Endpoint: "/rest/url_similarity", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 80},
+	"google_lens_search": {Endpoint: "/rest/google_lens_search", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
+	"url_to_markdown": {Endpoint: "/rest/url_to_markdown", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 90},
+	"web_capture_extract": {Endpoint: "/rest/web_capture_extract", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 90},
+	"stt": {Endpoint: "/rest/stt", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 605},
+	"voice_change": {Endpoint: "/rest/voice_change", Method: "POST", JSON: false, Binary: false, Auto: true, TimeoutSeconds: 35},
+	"face_blur": {Endpoint: "/rest/face_blur", Method: "POST", JSON: false, Binary: false, Auto: true, TimeoutSeconds: 40},
+	"pdf_to_docx": {Endpoint: "/rest/pdf_to_docx", Method: "POST", JSON: false, Binary: false, Auto: true, TimeoutSeconds: 65},
+	"pdf_to_image": {Endpoint: "/rest/pdf_to_image", Method: "POST", JSON: false, Binary: false, Auto: true, TimeoutSeconds: 65},
+	"pdf_merge": {Endpoint: "/rest/pdf_merge", Method: "POST", JSON: false, Binary: false, Auto: true, TimeoutSeconds: 65},
+	"docx_to_pdf": {Endpoint: "/rest/docx_to_pdf", Method: "POST", JSON: false, Binary: false, Auto: true, TimeoutSeconds: 125},
+	"file_convert": {Endpoint: "/rest/file_convert", Method: "POST", JSON: false, Binary: false, Auto: true, TimeoutSeconds: 125},
+	"hwp_to_pdf": {Endpoint: "/rest/hwp_to_pdf", Method: "POST", JSON: false, Binary: false, Auto: true, TimeoutSeconds: 125},
+	"file_to_markdown": {Endpoint: "/rest/file_to_markdown", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 125},
+	"file_convert_formats": {Endpoint: "/rest/file_convert/formats", Method: "GET", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"base64_to_image": {Endpoint: "/rest/base64_to_image", Method: "POST", JSON: false, Binary: false, Auto: true, TimeoutSeconds: 35},
+	"set_watermark": {Endpoint: "/rest/set_watermark", Method: "POST", JSON: false, Binary: false, Auto: true, TimeoutSeconds: 35},
+	"get_watermark": {Endpoint: "/rest/get_watermark", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"draw_watermark_pdf": {Endpoint: "/rest/draw_watermark_pdf", Method: "POST", JSON: false, Binary: false, Auto: true, TimeoutSeconds: 35},
+	"draw_watermark_image": {Endpoint: "/rest/draw_watermark_image", Method: "POST", JSON: false, Binary: false, Auto: true, TimeoutSeconds: 35},
+	"remove_watermark_image": {Endpoint: "/rest/remove_watermark_image", Method: "POST", JSON: false, Binary: false, Auto: true, TimeoutSeconds: 75},
+	"remove_watermark_pdf": {Endpoint: "/rest/remove_watermark_pdf", Method: "POST", JSON: false, Binary: false, Auto: true, TimeoutSeconds: 135},
+	"remove_watermark_video": {Endpoint: "/rest/remove_watermark_video", Method: "POST", JSON: false, Binary: false, Auto: true, TimeoutSeconds: 315},
+	"nsfw_detection": {Endpoint: "/rest/nsfw_detection", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
+	"image_similarity": {Endpoint: "/rest/image_similarity", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
+	"video_to_mp3": {Endpoint: "/rest/video_to_mp3", Method: "POST", JSON: false, Binary: false, Auto: true, TimeoutSeconds: 65},
+	"extract_video_thumbnail": {Endpoint: "/rest/extract_video_thumbnail", Method: "POST", JSON: false, Binary: false, Auto: true, TimeoutSeconds: 65},
+	"word_cloud": {Endpoint: "/rest/word_cloud", Method: "POST", JSON: false, Binary: false, Auto: true, TimeoutSeconds: 80},
+	"face_detection": {Endpoint: "/rest/face_detection", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
+	"kyc_verify": {Endpoint: "/rest/kyc_verify", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 95},
+	"llm_models": {Endpoint: "/rest/llm/models", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"llm_chat": {Endpoint: "/rest/llm/chat", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 620},
+	"llm_sessions": {Endpoint: "/rest/llm/sessions/create", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"text_pronunciation": {Endpoint: "/rest/llm/text_pronunciation", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 140},
 }
 
 // BusinessDetails 은(는) POST /rest/biz_detail 를 호출한다.
@@ -1309,4 +1820,2559 @@ func (c *Client) JinaReaderPost(ctx context.Context, params Params, opts ...Call
 // JinaDeepSearch 은(는) POST /rest/deepsearch/v1/chat/completions 를 호출한다.
 func (c *Client) JinaDeepSearch(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
 	return c.Call(ctx, "jina_deep_search", params, opts...)
+}
+
+// CourtAuctionAppraisal 은(는) POST /rest/court_auction_appraisal 를 호출한다.
+func (c *Client) CourtAuctionAppraisal(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_appraisal", params, opts...)
+}
+
+// CourtAuctionAppraisalStatus 은(는) POST /rest/court_auction_appraisal/status 를 호출한다.
+func (c *Client) CourtAuctionAppraisalStatus(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_appraisal_status", params, opts...)
+}
+
+// RegistryPdfParse 은(는) POST /rest/registry_pdf_parse 를 호출한다.
+func (c *Client) RegistryPdfParse(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "registry_pdf_parse", params, opts...)
+}
+
+// BuildingUseCheck 은(는) POST /rest/building_use_check 를 호출한다.
+func (c *Client) BuildingUseCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "building_use_check", params, opts...)
+}
+
+// RegistryOwnerMatch 은(는) POST /rest/registry_owner_match 를 호출한다.
+func (c *Client) RegistryOwnerMatch(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "registry_owner_match", params, opts...)
+}
+
+// RegistrySecuredRights 은(는) POST /rest/registry_secured_rights 를 호출한다.
+func (c *Client) RegistrySecuredRights(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "registry_secured_rights", params, opts...)
+}
+
+// RegistryRestrictions 은(는) POST /rest/registry_restrictions 를 호출한다.
+func (c *Client) RegistryRestrictions(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "registry_restrictions", params, opts...)
+}
+
+// JeonseRegistryCheck 은(는) POST /rest/pkg_jeonse_registry_check 를 호출한다.
+func (c *Client) JeonseRegistryCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "jeonse_registry_check", params, opts...)
+}
+
+// DebarredCheck 은(는) POST /rest/debarred_check 를 호출한다.
+func (c *Client) DebarredCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "debarred_check", params, opts...)
+}
+
+// VehicleFloodCheck 은(는) POST /rest/vehicle_flood_check 를 호출한다.
+func (c *Client) VehicleFloodCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "vehicle_flood_check", params, opts...)
+}
+
+// VehicleRecallCheck 은(는) POST /rest/vehicle_recall_check 를 호출한다.
+func (c *Client) VehicleRecallCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "vehicle_recall_check", params, opts...)
+}
+
+// UsedCarCheck 은(는) POST /rest/pkg_used_car_check 를 호출한다.
+func (c *Client) UsedCarCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "used_car_check", params, opts...)
+}
+
+// RegistryTrustCheck 은(는) POST /rest/registry_trust_check 를 호출한다.
+func (c *Client) RegistryTrustCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "registry_trust_check", params, opts...)
+}
+
+// RegistrySharedOwnership 은(는) POST /rest/registry_shared_ownership 를 호출한다.
+func (c *Client) RegistrySharedOwnership(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "registry_shared_ownership", params, opts...)
+}
+
+// BuildingAgeCheck 은(는) POST /rest/building_age_check 를 호출한다.
+func (c *Client) BuildingAgeCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "building_age_check", params, opts...)
+}
+
+// BizActiveCheck 은(는) POST /rest/biz_active_check 를 호출한다.
+func (c *Client) BizActiveCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_active_check", params, opts...)
+}
+
+// BizCeoMatch 은(는) POST /rest/biz_ceo_match 를 호출한다.
+func (c *Client) BizCeoMatch(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_ceo_match", params, opts...)
+}
+
+// PartnerOnboardingCheck 은(는) POST /rest/pkg_partner_onboarding 를 호출한다.
+func (c *Client) PartnerOnboardingCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "partner_onboarding_check", params, opts...)
+}
+
+// SaleRegistryCheck 은(는) POST /rest/pkg_sale_registry_check 를 호출한다.
+func (c *Client) SaleRegistryCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "sale_registry_check", params, opts...)
+}
+
+// RequestDrivingLicenseValid 은(는) POST /rest/req_driving_license_valid 를 호출한다.
+func (c *Client) RequestDrivingLicenseValid(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_driving_license_valid", params, opts...)
+}
+
+// PublicPrice 은(는) POST /rest/public_price 를 호출한다.
+func (c *Client) PublicPrice(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "public_price", params, opts...)
+}
+
+// CourtAuctionAddress 은(는) POST /rest/court_auction_address 를 호출한다.
+func (c *Client) CourtAuctionAddress(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_address", params, opts...)
+}
+
+// CourtAuctionEstimate 은(는) POST /rest/court_auction_estimate 를 호출한다.
+func (c *Client) CourtAuctionEstimate(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_estimate", params, opts...)
+}
+
+// CourtAuctionStats 은(는) POST /rest/court_auction_stats 를 호출한다.
+func (c *Client) CourtAuctionStats(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_stats", params, opts...)
+}
+
+// CourtAuctionMarket 은(는) POST /rest/court_auction_market 를 호출한다.
+func (c *Client) CourtAuctionMarket(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_market", params, opts...)
+}
+
+// CourtAuctionRights 은(는) POST /rest/court_auction_rights 를 호출한다.
+func (c *Client) CourtAuctionRights(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_rights", params, opts...)
+}
+
+// CourtAuctionReport 은(는) POST /rest/court_auction_report 를 호출한다.
+func (c *Client) CourtAuctionReport(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_report", params, opts...)
+}
+
+// CourtAuctionAi 은(는) POST /rest/court_auction_ai 를 호출한다.
+func (c *Client) CourtAuctionAi(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_ai", params, opts...)
+}
+
+// CourtAuctionBidCalc 은(는) POST /rest/court_auction_bid_calc 를 호출한다.
+func (c *Client) CourtAuctionBidCalc(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_bid_calc", params, opts...)
+}
+
+// CourtAuctionBatch 은(는) POST /rest/court_auction_batch 를 호출한다.
+func (c *Client) CourtAuctionBatch(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_batch", params, opts...)
+}
+
+// CourtAuctionBrief 은(는) POST /rest/court_auction_brief 를 호출한다.
+func (c *Client) CourtAuctionBrief(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_brief", params, opts...)
+}
+
+// CourtAuctionRecommend 은(는) POST /rest/court_auction_recommend 를 호출한다.
+func (c *Client) CourtAuctionRecommend(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_recommend", params, opts...)
+}
+
+// CourtAuctionCompare 은(는) POST /rest/court_auction_compare 를 호출한다.
+func (c *Client) CourtAuctionCompare(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_compare", params, opts...)
+}
+
+// CourtAuctionInvestment 은(는) POST /rest/court_auction_investment 를 호출한다.
+func (c *Client) CourtAuctionInvestment(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_investment", params, opts...)
+}
+
+// CourtAuctionMarketReport 은(는) POST /rest/court_auction_market_report 를 호출한다.
+func (c *Client) CourtAuctionMarketReport(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_market_report", params, opts...)
+}
+
+// Geocode 은(는) POST /rest/geocode 를 호출한다.
+func (c *Client) Geocode(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "geocode", params, opts...)
+}
+
+// BizSearchMarketing 은(는) POST /rest/biz_search_marketing 를 호출한다.
+func (c *Client) BizSearchMarketing(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_marketing", params, opts...)
+}
+
+// BizSearchMobile 은(는) POST /rest/biz_search_mobile 를 호출한다.
+func (c *Client) BizSearchMobile(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_mobile", params, opts...)
+}
+
+// BizSearchEmail 은(는) POST /rest/biz_search_email 를 호출한다.
+func (c *Client) BizSearchEmail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_email", params, opts...)
+}
+
+// BizSearchSeller 은(는) POST /rest/biz_search_seller 를 호출한다.
+func (c *Client) BizSearchSeller(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_seller", params, opts...)
+}
+
+// BizSearchFresh 은(는) POST /rest/biz_search_fresh 를 호출한다.
+func (c *Client) BizSearchFresh(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_fresh", params, opts...)
+}
+
+// BizSearchClosed 은(는) POST /rest/biz_search_closed 를 호출한다.
+func (c *Client) BizSearchClosed(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_closed", params, opts...)
+}
+
+// BizSearchFood 은(는) POST /rest/biz_search_food 를 호출한다.
+func (c *Client) BizSearchFood(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_food", params, opts...)
+}
+
+// BizSearchCafe 은(는) POST /rest/biz_search_cafe 를 호출한다.
+func (c *Client) BizSearchCafe(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_cafe", params, opts...)
+}
+
+// BizSearchMedical 은(는) POST /rest/biz_search_medical 를 호출한다.
+func (c *Client) BizSearchMedical(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_medical", params, opts...)
+}
+
+// BizSearchBeauty 은(는) POST /rest/biz_search_beauty 를 호출한다.
+func (c *Client) BizSearchBeauty(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_beauty", params, opts...)
+}
+
+// BizSearchAcademy 은(는) POST /rest/biz_search_academy 를 호출한다.
+func (c *Client) BizSearchAcademy(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_academy", params, opts...)
+}
+
+// BizSearchFactory 은(는) POST /rest/biz_search_factory 를 호출한다.
+func (c *Client) BizSearchFactory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_factory", params, opts...)
+}
+
+// BizSearchIt 은(는) POST /rest/biz_search_it 를 호출한다.
+func (c *Client) BizSearchIt(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_it", params, opts...)
+}
+
+// BizSearchConstruction 은(는) POST /rest/biz_search_construction 를 호출한다.
+func (c *Client) BizSearchConstruction(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_construction", params, opts...)
+}
+
+// BizSearchRealty 은(는) POST /rest/biz_search_realty 를 호출한다.
+func (c *Client) BizSearchRealty(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_realty", params, opts...)
+}
+
+// BizSearchRegion 은(는) POST /rest/biz_search_region 를 호출한다.
+func (c *Client) BizSearchRegion(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_region", params, opts...)
+}
+
+// BizSearchNearby 은(는) POST /rest/biz_search_nearby 를 호출한다.
+func (c *Client) BizSearchNearby(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_nearby", params, opts...)
+}
+
+// BizSearchScale 은(는) POST /rest/biz_search_scale 를 호출한다.
+func (c *Client) BizSearchScale(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_scale", params, opts...)
+}
+
+// BizSearchFinance 은(는) POST /rest/biz_search_finance 를 호출한다.
+func (c *Client) BizSearchFinance(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_finance", params, opts...)
+}
+
+// BizSearchVenture 은(는) POST /rest/biz_search_venture 를 호출한다.
+func (c *Client) BizSearchVenture(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_venture", params, opts...)
+}
+
+// BizSearchProcurement 은(는) POST /rest/biz_search_procurement 를 호출한다.
+func (c *Client) BizSearchProcurement(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_procurement", params, opts...)
+}
+
+// BizSearchStats 은(는) POST /rest/biz_search_stats 를 호출한다.
+func (c *Client) BizSearchStats(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_stats", params, opts...)
+}
+
+// BizPackageLead 은(는) POST /rest/biz_package_lead 를 호출한다.
+func (c *Client) BizPackageLead(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_package_lead", params, opts...)
+}
+
+// BizPackageCompany 은(는) POST /rest/biz_package_company 를 호출한다.
+func (c *Client) BizPackageCompany(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_package_company", params, opts...)
+}
+
+// BizPackageRegion 은(는) POST /rest/biz_package_region 를 호출한다.
+func (c *Client) BizPackageRegion(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_package_region", params, opts...)
+}
+
+// BizBulkMatch 은(는) POST /rest/biz_bulk_match 를 호출한다.
+func (c *Client) BizBulkMatch(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_bulk_match", params, opts...)
+}
+
+// BizAddressHistory 은(는) POST /rest/biz_address_history 를 호출한다.
+func (c *Client) BizAddressHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_address_history", params, opts...)
+}
+
+// BizWorkforce 은(는) POST /rest/biz_workforce 를 호출한다.
+func (c *Client) BizWorkforce(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_workforce", params, opts...)
+}
+
+// BizBidProfile 은(는) POST /rest/biz_bid_profile 를 호출한다.
+func (c *Client) BizBidProfile(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_bid_profile", params, opts...)
+}
+
+// BizChangeFeed 은(는) POST /rest/biz_change_feed 를 호출한다.
+func (c *Client) BizChangeFeed(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_change_feed", params, opts...)
+}
+
+// BizDataFile 은(는) POST /rest/biz_data_file 를 호출한다.
+func (c *Client) BizDataFile(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_data_file", params, opts...)
+}
+
+// VehicleVin 은(는) POST /rest/vehicle_vin 를 호출한다.
+func (c *Client) VehicleVin(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "vehicle_vin", params, opts...)
+}
+
+// VehicleMaintenanceKit 은(는) POST /rest/vehicle_maintenance_kit 를 호출한다.
+func (c *Client) VehicleMaintenanceKit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "vehicle_maintenance_kit", params, opts...)
+}
+
+// IpIntel 은(는) POST /rest/ip_intel 를 호출한다.
+func (c *Client) IpIntel(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_intel", params, opts...)
+}
+
+// RequestFamilyCertBasic 은(는) POST /rest/req_family_cert_basic 를 호출한다.
+func (c *Client) RequestFamilyCertBasic(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_family_cert_basic", params, opts...)
+}
+
+// RequestFamilyCertFamily 은(는) POST /rest/req_family_cert_family 를 호출한다.
+func (c *Client) RequestFamilyCertFamily(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_family_cert_family", params, opts...)
+}
+
+// RequestFamilyCertMarriage 은(는) POST /rest/req_family_cert_marriage 를 호출한다.
+func (c *Client) RequestFamilyCertMarriage(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_family_cert_marriage", params, opts...)
+}
+
+// RequestFamilyCertBasicDetail 은(는) POST /rest/req_family_cert_basic_detail 를 호출한다.
+func (c *Client) RequestFamilyCertBasicDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_family_cert_basic_detail", params, opts...)
+}
+
+// RequestFamilyCertFamilyDetail 은(는) POST /rest/req_family_cert_family_detail 를 호출한다.
+func (c *Client) RequestFamilyCertFamilyDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_family_cert_family_detail", params, opts...)
+}
+
+// RequestFamilyCertMarriageDetail 은(는) POST /rest/req_family_cert_marriage_detail 를 호출한다.
+func (c *Client) RequestFamilyCertMarriageDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_family_cert_marriage_detail", params, opts...)
+}
+
+// RequestFamilyCertAdoption 은(는) POST /rest/req_family_cert_adoption 를 호출한다.
+func (c *Client) RequestFamilyCertAdoption(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_family_cert_adoption", params, opts...)
+}
+
+// RequestFamilyCertAdoptionDetail 은(는) POST /rest/req_family_cert_adoption_detail 를 호출한다.
+func (c *Client) RequestFamilyCertAdoptionDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_family_cert_adoption_detail", params, opts...)
+}
+
+// RequestFamilyCertFullAdoption 은(는) POST /rest/req_family_cert_full_adoption 를 호출한다.
+func (c *Client) RequestFamilyCertFullAdoption(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_family_cert_full_adoption", params, opts...)
+}
+
+// RequestFamilyCertFullAdoptionDetail 은(는) POST /rest/req_family_cert_full_adoption_detail 를 호출한다.
+func (c *Client) RequestFamilyCertFullAdoptionDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_family_cert_full_adoption_detail", params, opts...)
+}
+
+// RequestNhisPaymentCertificate 은(는) POST /rest/req_nhis_payment_certificate 를 호출한다.
+func (c *Client) RequestNhisPaymentCertificate(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nhis_payment_certificate", params, opts...)
+}
+
+// RequestWithholdingSubmitHistory 은(는) POST /rest/req_withholding_submit_history 를 호출한다.
+func (c *Client) RequestWithholdingSubmitHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_withholding_submit_history", params, opts...)
+}
+
+// RequestWageIncomeStatement 은(는) POST /rest/req_wage_income_statement 를 호출한다.
+func (c *Client) RequestWageIncomeStatement(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_wage_income_statement", params, opts...)
+}
+
+// RequestVehicleOwnerVerify 은(는) POST /rest/req_vehicle_owner_verify 를 호출한다.
+func (c *Client) RequestVehicleOwnerVerify(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_vehicle_owner_verify", params, opts...)
+}
+
+// RequestImmigrationFactCert 은(는) POST /rest/req_immigration_fact_cert 를 호출한다.
+func (c *Client) RequestImmigrationFactCert(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_immigration_fact_cert", params, opts...)
+}
+
+// RequestNhisBundle 은(는) POST /rest/req_nhis_bundle 를 호출한다.
+func (c *Client) RequestNhisBundle(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nhis_bundle", params, opts...)
+}
+
+// RequestFamilyCertBundle 은(는) POST /rest/req_family_cert_bundle 를 호출한다.
+func (c *Client) RequestFamilyCertBundle(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_family_cert_bundle", params, opts...)
+}
+
+// RequestNpsCertBundle 은(는) POST /rest/req_nps_cert_bundle 를 호출한다.
+func (c *Client) RequestNpsCertBundle(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nps_cert_bundle", params, opts...)
+}
+
+// RequestNpsInsolvencyBundle 은(는) POST /rest/req_nps_insolvency_bundle 를 호출한다.
+func (c *Client) RequestNpsInsolvencyBundle(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nps_insolvency_bundle", params, opts...)
+}
+
+// RequestPkgDriverHiringCheck 은(는) POST /rest/req_pkg_driver_hiring_check 를 호출한다.
+func (c *Client) RequestPkgDriverHiringCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_pkg_driver_hiring_check", params, opts...)
+}
+
+// RequestPkgCareerVerification 은(는) POST /rest/req_pkg_career_verification 를 호출한다.
+func (c *Client) RequestPkgCareerVerification(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_pkg_career_verification", params, opts...)
+}
+
+// RequestPkgYearEndTaxCheck 은(는) POST /rest/req_pkg_year_end_tax_check 를 호출한다.
+func (c *Client) RequestPkgYearEndTaxCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_pkg_year_end_tax_check", params, opts...)
+}
+
+// RequestPkgPersonalRehabilitationCheck 은(는) POST /rest/req_pkg_personal_rehabilitation_check 를 호출한다.
+func (c *Client) RequestPkgPersonalRehabilitationCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_pkg_personal_rehabilitation_check", params, opts...)
+}
+
+// RequestPkgBusinessLoanCheck 은(는) POST /rest/req_pkg_business_loan_check 를 호출한다.
+func (c *Client) RequestPkgBusinessLoanCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_pkg_business_loan_check", params, opts...)
+}
+
+// RequestPkgBusinessClosureCheck 은(는) POST /rest/req_pkg_business_closure_check 를 호출한다.
+func (c *Client) RequestPkgBusinessClosureCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_pkg_business_closure_check", params, opts...)
+}
+
+// RequestPkgRentalEligibilityCheck 은(는) POST /rest/req_pkg_rental_eligibility_check 를 호출한다.
+func (c *Client) RequestPkgRentalEligibilityCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_pkg_rental_eligibility_check", params, opts...)
+}
+
+// RequestPkgTrafficAccidentCheck 은(는) POST /rest/req_pkg_traffic_accident_check 를 호출한다.
+func (c *Client) RequestPkgTrafficAccidentCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_pkg_traffic_accident_check", params, opts...)
+}
+
+// RequestPkgHealthcareCheck 은(는) POST /rest/req_pkg_healthcare_check 를 호출한다.
+func (c *Client) RequestPkgHealthcareCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_pkg_healthcare_check", params, opts...)
+}
+
+// RequestPkgVatFilingCheck 은(는) POST /rest/req_pkg_vat_filing_check 를 호출한다.
+func (c *Client) RequestPkgVatFilingCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_pkg_vat_filing_check", params, opts...)
+}
+
+// RequestPkgFranchiseSalesCheck 은(는) POST /rest/req_pkg_franchise_sales_check 를 호출한다.
+func (c *Client) RequestPkgFranchiseSalesCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_pkg_franchise_sales_check", params, opts...)
+}
+
+// RequestPkgCounterpartyDocsCheck 은(는) POST /rest/req_pkg_counterparty_docs_check 를 호출한다.
+func (c *Client) RequestPkgCounterpartyDocsCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_pkg_counterparty_docs_check", params, opts...)
+}
+
+// VehicleTotalCheck 은(는) POST /rest/pkg_vehicle_total_check 를 호출한다.
+func (c *Client) VehicleTotalCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "vehicle_total_check", params, opts...)
+}
+
+// RealestateTotalCheck 은(는) POST /rest/pkg_realestate_total_check 를 호출한다.
+func (c *Client) RealestateTotalCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "realestate_total_check", params, opts...)
+}
+
+// ThreatIpCheck 은(는) POST /rest/threat_ip_check 를 호출한다.
+func (c *Client) ThreatIpCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "threat_ip_check", params, opts...)
+}
+
+// ThreatWalletCheck 은(는) POST /rest/threat_wallet_check 를 호출한다.
+func (c *Client) ThreatWalletCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "threat_wallet_check", params, opts...)
+}
+
+// ThreatPhoneCheck 은(는) POST /rest/threat_phone_check 를 호출한다.
+func (c *Client) ThreatPhoneCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "threat_phone_check", params, opts...)
+}
+
+// ThreatIpList 은(는) POST /rest/threat_ip_list 를 호출한다.
+func (c *Client) ThreatIpList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "threat_ip_list", params, opts...)
+}
+
+// IpThreat 은(는) POST /rest/ip_threat 를 호출한다.
+func (c *Client) IpThreat(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_threat", params, opts...)
+}
+
+// IpThreatBulk 은(는) POST /rest/ip_threat/bulk 를 호출한다.
+func (c *Client) IpThreatBulk(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_threat_bulk", params, opts...)
+}
+
+// IpThreatFeed 은(는) POST /rest/ip_threat/feed 를 호출한다.
+func (c *Client) IpThreatFeed(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_threat_feed", params, opts...)
+}
+
+// RegistryAiAnalysis 은(는) POST /rest/registry_ai_analysis 를 호출한다.
+func (c *Client) RegistryAiAnalysis(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "registry_ai_analysis", params, opts...)
+}
+
+// RegistryRealestateAi 은(는) POST /rest/registry_realestate_ai 를 호출한다.
+func (c *Client) RegistryRealestateAi(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "registry_realestate_ai", params, opts...)
+}
+
+// CourtAuctionRightsAiRequest 은(는) POST /rest/court_auction_rights_ai/request 를 호출한다.
+func (c *Client) CourtAuctionRightsAiRequest(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_rights_ai_request", params, opts...)
+}
+
+// CourtAuctionRightsAiResult 은(는) POST /rest/court_auction_rights_ai/result 를 호출한다.
+func (c *Client) CourtAuctionRightsAiResult(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_rights_ai_result", params, opts...)
+}
+
+// CourtAuctionRightsAi 은(는) POST /rest/court_auction_rights_ai 를 호출한다.
+func (c *Client) CourtAuctionRightsAi(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_rights_ai", params, opts...)
+}
+
+// CourtAuctionTotalAiRequest 은(는) POST /rest/court_auction_total_ai/request 를 호출한다.
+func (c *Client) CourtAuctionTotalAiRequest(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_total_ai_request", params, opts...)
+}
+
+// CourtAuctionTotalAiResult 은(는) POST /rest/court_auction_total_ai/result 를 호출한다.
+func (c *Client) CourtAuctionTotalAiResult(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_total_ai_result", params, opts...)
+}
+
+// CourtAuctionTotalAi 은(는) POST /rest/court_auction_total_ai 를 호출한다.
+func (c *Client) CourtAuctionTotalAi(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_total_ai", params, opts...)
+}
+
+// DartFinancialTrend 은(는) POST /rest/dart_financial_trend 를 호출한다.
+func (c *Client) DartFinancialTrend(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "dart_financial_trend", params, opts...)
+}
+
+// DartOwnership 은(는) POST /rest/dart_ownership 를 호출한다.
+func (c *Client) DartOwnership(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "dart_ownership", params, opts...)
+}
+
+// DartCompanyReport 은(는) POST /rest/dart_company_report 를 호출한다.
+func (c *Client) DartCompanyReport(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "dart_company_report", params, opts...)
+}
+
+// RegistryRisk 은(는) POST /rest/registry_risk 를 호출한다.
+func (c *Client) RegistryRisk(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "registry_risk", params, opts...)
+}
+
+// LeaseSafetyCheck 은(는) POST /rest/lease_safety_check 를 호출한다.
+func (c *Client) LeaseSafetyCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "lease_safety_check", params, opts...)
+}
+
+// CounterpartyComplianceReport 은(는) POST /rest/counterparty_compliance_report 를 호출한다.
+func (c *Client) CounterpartyComplianceReport(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "counterparty_compliance_report", params, opts...)
+}
+
+// NaverRank 은(는) POST /rest/naver_rank 를 호출한다.
+func (c *Client) NaverRank(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "naver_rank", params, opts...)
+}
+
+// JobPostings 은(는) POST /rest/job_postings 를 호출한다.
+func (c *Client) JobPostings(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "job_postings", params, opts...)
+}
+
+// HiringSignal 은(는) POST /rest/hiring_signal 를 호출한다.
+func (c *Client) HiringSignal(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "hiring_signal", params, opts...)
+}
+
+// UsedCarPrice 은(는) POST /rest/used_car_price 를 호출한다.
+func (c *Client) UsedCarPrice(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "used_car_price", params, opts...)
+}
+
+// CarMarketTrend 은(는) POST /rest/car_market_trend 를 호출한다.
+func (c *Client) CarMarketTrend(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "car_market_trend", params, opts...)
+}
+
+// AptSchool 은(는) POST /rest/apt_school 를 호출한다.
+func (c *Client) AptSchool(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "apt_school", params, opts...)
+}
+
+// CommercialZone 은(는) POST /rest/commercial_zone 를 호출한다.
+func (c *Client) CommercialZone(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "commercial_zone", params, opts...)
+}
+
+// AuctionInsight 은(는) POST /rest/auction_insight 를 호출한다.
+func (c *Client) AuctionInsight(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "auction_insight", params, opts...)
+}
+
+// RequestNhisPremiumArrearsCheck 은(는) POST /rest/req_nhis_premium_arrears_check 를 호출한다.
+func (c *Client) RequestNhisPremiumArrearsCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nhis_premium_arrears_check", params, opts...)
+}
+
+// RequestVehicleStatusCheck 은(는) POST /rest/req_vehicle_status_check 를 호출한다.
+func (c *Client) RequestVehicleStatusCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_vehicle_status_check", params, opts...)
+}
+
+// RequestVehicleCommercialCheck 은(는) POST /rest/req_vehicle_commercial_check 를 호출한다.
+func (c *Client) RequestVehicleCommercialCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_vehicle_commercial_check", params, opts...)
+}
+
+// RequestVehicleVinMatch 은(는) POST /rest/req_vehicle_vin_match 를 호출한다.
+func (c *Client) RequestVehicleVinMatch(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_vehicle_vin_match", params, opts...)
+}
+
+// RequestVehicleInspectionDue 은(는) POST /rest/req_vehicle_inspection_due 를 호출한다.
+func (c *Client) RequestVehicleInspectionDue(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_vehicle_inspection_due", params, opts...)
+}
+
+// RequestVehicleLienCheck 은(는) POST /rest/req_vehicle_lien_check 를 호출한다.
+func (c *Client) RequestVehicleLienCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_vehicle_lien_check", params, opts...)
+}
+
+// RequestVehicleTaxCheck 은(는) POST /rest/req_vehicle_tax_check 를 호출한다.
+func (c *Client) RequestVehicleTaxCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_vehicle_tax_check", params, opts...)
+}
+
+// RequestVehicleInsuranceCheck 은(는) POST /rest/req_vehicle_insurance_check 를 호출한다.
+func (c *Client) RequestVehicleInsuranceCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_vehicle_insurance_check", params, opts...)
+}
+
+// RequestVehicleTuningCheck 은(는) POST /rest/req_vehicle_tuning_check 를 호출한다.
+func (c *Client) RequestVehicleTuningCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_vehicle_tuning_check", params, opts...)
+}
+
+// RequestVehicleTotalLossCheck 은(는) POST /rest/req_vehicle_total_loss_check 를 호출한다.
+func (c *Client) RequestVehicleTotalLossCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_vehicle_total_loss_check", params, opts...)
+}
+
+// RequestLocalTaxArrearsCheck 은(는) POST /rest/req_local_tax_arrears_check 를 호출한다.
+func (c *Client) RequestLocalTaxArrearsCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_local_tax_arrears_check", params, opts...)
+}
+
+// RequestLandlordTaxArrearsCheck 은(는) POST /rest/req_landlord_tax_arrears_check 를 호출한다.
+func (c *Client) RequestLandlordTaxArrearsCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_landlord_tax_arrears_check", params, opts...)
+}
+
+// RequestBuildingOwnerMatch 은(는) POST /rest/req_building_owner_match 를 호출한다.
+func (c *Client) RequestBuildingOwnerMatch(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_building_owner_match", params, opts...)
+}
+
+// RegistryCaseStatus 은(는) POST /rest/registry_case_status 를 호출한다.
+func (c *Client) RegistryCaseStatus(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "registry_case_status", params, opts...)
+}
+
+// SanctionsScreening 은(는) POST /rest/sanctions_screening 를 호출한다.
+func (c *Client) SanctionsScreening(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "sanctions_screening", params, opts...)
+}
+
+// GeoIntelPopulation 은(는) POST /rest/geo_intel_population 를 호출한다.
+func (c *Client) GeoIntelPopulation(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "geo_intel_population", params, opts...)
+}
+
+// GeoIntelHousehold 은(는) POST /rest/geo_intel_household 를 호출한다.
+func (c *Client) GeoIntelHousehold(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "geo_intel_household", params, opts...)
+}
+
+// GeoIntelCompany 은(는) POST /rest/geo_intel_company 를 호출한다.
+func (c *Client) GeoIntelCompany(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "geo_intel_company", params, opts...)
+}
+
+// GeoIntelBoundary 은(는) POST /rest/geo_intel_boundary 를 호출한다.
+func (c *Client) GeoIntelBoundary(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "geo_intel_boundary", params, opts...)
+}
+
+// GeoIntelTranscoord 은(는) POST /rest/geo_intel_transcoord 를 호출한다.
+func (c *Client) GeoIntelTranscoord(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "geo_intel_transcoord", params, opts...)
+}
+
+// GeoIntelReverse 은(는) POST /rest/geo_intel_reverse 를 호출한다.
+func (c *Client) GeoIntelReverse(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "geo_intel_reverse", params, opts...)
+}
+
+// GeoIntelLivingPop 은(는) POST /rest/geo_intel_living_pop 를 호출한다.
+func (c *Client) GeoIntelLivingPop(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "geo_intel_living_pop", params, opts...)
+}
+
+// GeoIntelLivingPopDistrict 은(는) POST /rest/geo_intel_living_pop_district 를 호출한다.
+func (c *Client) GeoIntelLivingPopDistrict(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "geo_intel_living_pop_district", params, opts...)
+}
+
+// GeoIntelEstSales 은(는) POST /rest/geo_intel_est_sales 를 호출한다.
+func (c *Client) GeoIntelEstSales(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "geo_intel_est_sales", params, opts...)
+}
+
+// GeoIntelSubwayFlow 은(는) POST /rest/geo_intel_subway_flow 를 호출한다.
+func (c *Client) GeoIntelSubwayFlow(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "geo_intel_subway_flow", params, opts...)
+}
+
+// BizDensity 은(는) POST /rest/biz_density 를 호출한다.
+func (c *Client) BizDensity(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_density", params, opts...)
+}
+
+// BizIndustryMix 은(는) POST /rest/biz_industry_mix 를 호출한다.
+func (c *Client) BizIndustryMix(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_industry_mix", params, opts...)
+}
+
+// BizOpenClose 은(는) POST /rest/biz_open_close 를 호출한다.
+func (c *Client) BizOpenClose(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_open_close", params, opts...)
+}
+
+// BizCompetitors 은(는) POST /rest/biz_competitors 를 호출한다.
+func (c *Client) BizCompetitors(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_competitors", params, opts...)
+}
+
+// BizVacancyScan 은(는) POST /rest/biz_vacancy_scan 를 호출한다.
+func (c *Client) BizVacancyScan(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_vacancy_scan", params, opts...)
+}
+
+// BizStatusLookup 은(는) POST /rest/biz_status_lookup 를 호출한다.
+func (c *Client) BizStatusLookup(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_status_lookup", params, opts...)
+}
+
+// BizSurvivalStats 은(는) POST /rest/biz_survival_stats 를 호출한다.
+func (c *Client) BizSurvivalStats(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_survival_stats", params, opts...)
+}
+
+// BizCompare 은(는) POST /rest/biz_compare 를 호출한다.
+func (c *Client) BizCompare(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_compare", params, opts...)
+}
+
+// BizHeatGrid 은(는) POST /rest/biz_heat_grid 를 호출한다.
+func (c *Client) BizHeatGrid(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_heat_grid", params, opts...)
+}
+
+// BizNewStores 은(는) POST /rest/biz_new_stores 를 호출한다.
+func (c *Client) BizNewStores(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_new_stores", params, opts...)
+}
+
+// AuctionLocationBrief 은(는) POST /rest/auction_location_brief 를 호출한다.
+func (c *Client) AuctionLocationBrief(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "auction_location_brief", params, opts...)
+}
+
+// BuildingAreaCheck 은(는) POST /rest/building_area_check 를 호출한다.
+func (c *Client) BuildingAreaCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "building_area_check", params, opts...)
+}
+
+// LandZoningCheck 은(는) POST /rest/land_zoning_check 를 호출한다.
+func (c *Client) LandZoningCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "land_zoning_check", params, opts...)
+}
+
+// BuildingSeismicCheck 은(는) POST /rest/building_seismic_check 를 호출한다.
+func (c *Client) BuildingSeismicCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "building_seismic_check", params, opts...)
+}
+
+// BuildingParkingElevatorCheck 은(는) POST /rest/building_parking_elevator_check 를 호출한다.
+func (c *Client) BuildingParkingElevatorCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "building_parking_elevator_check", params, opts...)
+}
+
+// AccountHolderMatch 은(는) POST /rest/account_holder_match 를 호출한다.
+func (c *Client) AccountHolderMatch(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "account_holder_match", params, opts...)
+}
+
+// BuildingProfileAutofill 은(는) POST /rest/building_profile_autofill 를 호출한다.
+func (c *Client) BuildingProfileAutofill(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "building_profile_autofill", params, opts...)
+}
+
+// BizInvoiceReady 은(는) POST /rest/biz_invoice_ready 를 호출한다.
+func (c *Client) BizInvoiceReady(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_invoice_ready", params, opts...)
+}
+
+// BizRegistrySummary 은(는) POST /rest/biz_registry_summary 를 호출한다.
+func (c *Client) BizRegistrySummary(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_registry_summary", params, opts...)
+}
+
+// BizMonthlySalesEstimate 은(는) POST /rest/biz_monthly_sales_estimate 를 호출한다.
+func (c *Client) BizMonthlySalesEstimate(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_monthly_sales_estimate", params, opts...)
+}
+
+// WebPageDiffCheck 은(는) POST /rest/web_page_diff_check 를 호출한다.
+func (c *Client) WebPageDiffCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "web_page_diff_check", params, opts...)
+}
+
+// JeonseRatioCheck 은(는) POST /rest/jeonse_ratio_check 를 호출한다.
+func (c *Client) JeonseRatioCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "jeonse_ratio_check", params, opts...)
+}
+
+// BizDensityCheck 은(는) POST /rest/biz_density_check 를 호출한다.
+func (c *Client) BizDensityCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_density_check", params, opts...)
+}
+
+// VinDecodeCheck 은(는) POST /rest/vin_decode_check 를 호출한다.
+func (c *Client) VinDecodeCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "vin_decode_check", params, opts...)
+}
+
+// TireSizeMatch 은(는) POST /rest/tire_size_match 를 호출한다.
+func (c *Client) TireSizeMatch(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "tire_size_match", params, opts...)
+}
+
+// WebhookSignatureVerify 은(는) POST /rest/webhook_signature_verify 를 호출한다.
+func (c *Client) WebhookSignatureVerify(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "webhook_signature_verify", params, opts...)
+}
+
+// BusinessDocValid 은(는) POST /rest/business_doc_valid 를 호출한다.
+func (c *Client) BusinessDocValid(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "business_doc_valid", params, opts...)
+}
+
+// DocStructReady 은(는) POST /rest/doc_struct_ready 를 호출한다.
+func (c *Client) DocStructReady(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "doc_struct_ready", params, opts...)
+}
+
+// DocSchemaExtract 은(는) POST /rest/doc_schema_extract 를 호출한다.
+func (c *Client) DocSchemaExtract(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "doc_schema_extract", params, opts...)
+}
+
+// ContractClauseExtract 은(는) POST /rest/contract_clause_extract 를 호출한다.
+func (c *Client) ContractClauseExtract(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "contract_clause_extract", params, opts...)
+}
+
+// TextTranslate 은(는) POST /rest/text_translate 를 호출한다.
+func (c *Client) TextTranslate(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "text_translate", params, opts...)
+}
+
+// TextEmbedding 은(는) POST /rest/text_embedding 를 호출한다.
+func (c *Client) TextEmbedding(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "text_embedding", params, opts...)
+}
+
+// AptPriceTrend 은(는) POST /rest/apt_price_trend 를 호출한다.
+func (c *Client) AptPriceTrend(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "apt_price_trend", params, opts...)
+}
+
+// SeoulPoptimeReport 은(는) POST /rest/seoul_poptime_report 를 호출한다.
+func (c *Client) SeoulPoptimeReport(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "seoul_poptime_report", params, opts...)
+}
+
+// SeoulPopCompare 은(는) POST /rest/seoul_pop_compare 를 호출한다.
+func (c *Client) SeoulPopCompare(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "seoul_pop_compare", params, opts...)
+}
+
+// SeoulPopTrend 은(는) POST /rest/seoul_pop_trend 를 호출한다.
+func (c *Client) SeoulPopTrend(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "seoul_pop_trend", params, opts...)
+}
+
+// GeoAgeStructure 은(는) POST /rest/geo_age_structure 를 호출한다.
+func (c *Client) GeoAgeStructure(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "geo_age_structure", params, opts...)
+}
+
+// GeoExtinctionIndex 은(는) POST /rest/geo_extinction_index 를 호출한다.
+func (c *Client) GeoExtinctionIndex(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "geo_extinction_index", params, opts...)
+}
+
+// SeoulSubwayCrowdCheck 은(는) POST /rest/seoul_subway_crowd_check 를 호출한다.
+func (c *Client) SeoulSubwayCrowdCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "seoul_subway_crowd_check", params, opts...)
+}
+
+// SeoulPopEveningCheck 은(는) POST /rest/seoul_pop_evening_check 를 호출한다.
+func (c *Client) SeoulPopEveningCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "seoul_pop_evening_check", params, opts...)
+}
+
+// BizOpenCloseCheck 은(는) POST /rest/biz_open_close_check 를 호출한다.
+func (c *Client) BizOpenCloseCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_open_close_check", params, opts...)
+}
+
+// BizSurvivalCheck 은(는) POST /rest/biz_survival_check 를 호출한다.
+func (c *Client) BizSurvivalCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_survival_check", params, opts...)
+}
+
+// BizVacancyCheck 은(는) POST /rest/biz_vacancy_check 를 호출한다.
+func (c *Client) BizVacancyCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_vacancy_check", params, opts...)
+}
+
+// BizStatusCheck 은(는) POST /rest/biz_status_check 를 호출한다.
+func (c *Client) BizStatusCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_status_check", params, opts...)
+}
+
+// BizAreaCompare 은(는) POST /rest/biz_area_compare 를 호출한다.
+func (c *Client) BizAreaCompare(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_area_compare", params, opts...)
+}
+
+// BizNewStoresCheck 은(는) POST /rest/biz_new_stores_check 를 호출한다.
+func (c *Client) BizNewStoresCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_new_stores_check", params, opts...)
+}
+
+// TollFare 은(는) POST /rest/toll_fare 를 호출한다.
+func (c *Client) TollFare(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "toll_fare", params, opts...)
+}
+
+// ChargingStation 은(는) POST /rest/charging_station 를 호출한다.
+func (c *Client) ChargingStation(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "charging_station", params, opts...)
+}
+
+// FuelPrice 은(는) POST /rest/fuel_price 를 호출한다.
+func (c *Client) FuelPrice(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "fuel_price", params, opts...)
+}
+
+// CorpOutlineLookup 은(는) POST /rest/corp_outline_lookup 를 호출한다.
+func (c *Client) CorpOutlineLookup(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "corp_outline_lookup", params, opts...)
+}
+
+// BizLicenseLookup 은(는) POST /rest/biz_license_lookup 를 호출한다.
+func (c *Client) BizLicenseLookup(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_license_lookup", params, opts...)
+}
+
+// BidContractLookup 은(는) POST /rest/bid_contract_lookup 를 호출한다.
+func (c *Client) BidContractLookup(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "bid_contract_lookup", params, opts...)
+}
+
+// IpGeoBasic 은(는) POST /rest/ip_geo_basic 를 호출한다.
+func (c *Client) IpGeoBasic(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_geo_basic", params, opts...)
+}
+
+// IpGeoDetail 은(는) POST /rest/ip_geo_detail 를 호출한다.
+func (c *Client) IpGeoDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_geo_detail", params, opts...)
+}
+
+// IpAsn 은(는) POST /rest/ip_asn 를 호출한다.
+func (c *Client) IpAsn(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_asn", params, opts...)
+}
+
+// IpIsp 은(는) POST /rest/ip_isp 를 호출한다.
+func (c *Client) IpIsp(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_isp", params, opts...)
+}
+
+// IpDomain 은(는) POST /rest/ip_domain 를 호출한다.
+func (c *Client) IpDomain(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_domain", params, opts...)
+}
+
+// IpConnectionType 은(는) POST /rest/ip_connection_type 를 호출한다.
+func (c *Client) IpConnectionType(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_connection_type", params, opts...)
+}
+
+// IpNetwork 은(는) POST /rest/ip_network 를 호출한다.
+func (c *Client) IpNetwork(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_network", params, opts...)
+}
+
+// IpGeoConfidence 은(는) POST /rest/ip_geo_confidence 를 호출한다.
+func (c *Client) IpGeoConfidence(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_geo_confidence", params, opts...)
+}
+
+// IpEuCheck 은(는) POST /rest/ip_eu_check 를 호출한다.
+func (c *Client) IpEuCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_eu_check", params, opts...)
+}
+
+// IpCompany 은(는) POST /rest/ip_company 를 호출한다.
+func (c *Client) IpCompany(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_company", params, opts...)
+}
+
+// IpVpnCheck 은(는) POST /rest/ip_vpn_check 를 호출한다.
+func (c *Client) IpVpnCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_vpn_check", params, opts...)
+}
+
+// IpProxyCheck 은(는) POST /rest/ip_proxy_check 를 호출한다.
+func (c *Client) IpProxyCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_proxy_check", params, opts...)
+}
+
+// IpHostingCheck 은(는) POST /rest/ip_hosting_check 를 호출한다.
+func (c *Client) IpHostingCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_hosting_check", params, opts...)
+}
+
+// IpTorCheck 은(는) POST /rest/ip_tor_check 를 호출한다.
+func (c *Client) IpTorCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_tor_check", params, opts...)
+}
+
+// IpAnonymous 은(는) POST /rest/ip_anonymous 를 호출한다.
+func (c *Client) IpAnonymous(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_anonymous", params, opts...)
+}
+
+// IpRiskScore 은(는) POST /rest/ip_risk_score 를 호출한다.
+func (c *Client) IpRiskScore(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_risk_score", params, opts...)
+}
+
+// IpRegionPolicy 은(는) POST /rest/ip_region_policy 를 호출한다.
+func (c *Client) IpRegionPolicy(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_region_policy", params, opts...)
+}
+
+// IpBotLikelihood 은(는) POST /rest/ip_bot_likelihood 를 호출한다.
+func (c *Client) IpBotLikelihood(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_bot_likelihood", params, opts...)
+}
+
+// IpGeoBatch 은(는) POST /rest/ip_geo_batch 를 호출한다.
+func (c *Client) IpGeoBatch(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_geo_batch", params, opts...)
+}
+
+// ImageQuote 은(는) POST /rest/image-generation/quote 를 호출한다.
+func (c *Client) ImageQuote(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "image_quote", params, opts...)
+}
+
+// DocStruct 은(는) POST /rest/doc_struct 를 호출한다.
+func (c *Client) DocStruct(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "doc_struct", params, opts...)
+}
+
+// Transfer1won 은(는) POST /rest/transfer_1won 를 호출한다.
+func (c *Client) Transfer1won(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "transfer1won", params, opts...)
+}
+
+// AccountRealname 은(는) POST /rest/account_realname 를 호출한다.
+func (c *Client) AccountRealname(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "account_realname", params, opts...)
+}
+
+// BankCode 은(는) POST /rest/bank_code 를 호출한다.
+func (c *Client) BankCode(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "bank_code", params, opts...)
+}
+
+// CryptoMarket 은(는) POST /rest/crypto_market 를 호출한다.
+func (c *Client) CryptoMarket(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "crypto_market", params, opts...)
+}
+
+// LoanInterestRate 은(는) POST /rest/loan_interest_rate 를 호출한다.
+func (c *Client) LoanInterestRate(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "loan_interest_rate", params, opts...)
+}
+
+// IntlInterestRate 은(는) POST /rest/intl_interest_rate 를 호출한다.
+func (c *Client) IntlInterestRate(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "intl_interest_rate", params, opts...)
+}
+
+// IdentiCard1 은(는) POST /rest/identi_card/1 를 호출한다.
+func (c *Client) IdentiCard1(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "identi_card1", params, opts...)
+}
+
+// IdentiCard2 은(는) POST /rest/identi_card/2 를 호출한다.
+func (c *Client) IdentiCard2(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "identi_card2", params, opts...)
+}
+
+// IdentiCard3 은(는) POST /rest/identi_card/3 를 호출한다.
+func (c *Client) IdentiCard3(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "identi_card3", params, opts...)
+}
+
+// IdentiCard4 은(는) POST /rest/identi_card/4 를 호출한다.
+func (c *Client) IdentiCard4(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "identi_card4", params, opts...)
+}
+
+// IdentiCard5 은(는) POST /rest/identi_card/5 를 호출한다.
+func (c *Client) IdentiCard5(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "identi_card5", params, opts...)
+}
+
+// IdentiCardImage1 은(는) POST /rest/identi_card_image/1 를 호출한다.
+func (c *Client) IdentiCardImage1(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "identi_card_image1", params, opts...)
+}
+
+// IdentiCardImage2 은(는) POST /rest/identi_card_image/2 를 호출한다.
+func (c *Client) IdentiCardImage2(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "identi_card_image2", params, opts...)
+}
+
+// IdentiCardImage3 은(는) POST /rest/identi_card_image/3 를 호출한다.
+func (c *Client) IdentiCardImage3(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "identi_card_image3", params, opts...)
+}
+
+// IdentiCardImage4 은(는) POST /rest/identi_card_image/4 를 호출한다.
+func (c *Client) IdentiCardImage4(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "identi_card_image4", params, opts...)
+}
+
+// IdentiCardImage5 은(는) POST /rest/identi_card_image/5 를 호출한다.
+func (c *Client) IdentiCardImage5(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "identi_card_image5", params, opts...)
+}
+
+// NameRrnAuth 은(는) POST /rest/name_rrn_auth 를 호출한다.
+func (c *Client) NameRrnAuth(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "name_rrn_auth", params, opts...)
+}
+
+// PaymentCardOcr 은(는) POST /rest/payment_card_ocr 를 호출한다.
+func (c *Client) PaymentCardOcr(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "payment_card_ocr", params, opts...)
+}
+
+// OcrIdenti1 은(는) POST /rest/ocr_identi1 를 호출한다.
+func (c *Client) OcrIdenti1(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ocr_identi1", params, opts...)
+}
+
+// OcrIdenti2 은(는) POST /rest/ocr_identi2 를 호출한다.
+func (c *Client) OcrIdenti2(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ocr_identi2", params, opts...)
+}
+
+// OcrIdenti3 은(는) POST /rest/ocr_identi3 를 호출한다.
+func (c *Client) OcrIdenti3(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ocr_identi3", params, opts...)
+}
+
+// OcrIdenti4 은(는) POST /rest/ocr_identi4 를 호출한다.
+func (c *Client) OcrIdenti4(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ocr_identi4", params, opts...)
+}
+
+// OcrIdenti5 은(는) POST /rest/ocr_identi5 를 호출한다.
+func (c *Client) OcrIdenti5(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ocr_identi5", params, opts...)
+}
+
+// LandRtPrice 은(는) POST /rest/land_rt_price 를 호출한다.
+func (c *Client) LandRtPrice(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "land_rt_price", params, opts...)
+}
+
+// RequestPccc 은(는) POST /rest/req_pccc 를 호출한다.
+func (c *Client) RequestPccc(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_pccc", params, opts...)
+}
+
+// GetCarFlooding 은(는) POST /rest/get_car_flooding 를 호출한다.
+func (c *Client) GetCarFlooding(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "get_car_flooding", params, opts...)
+}
+
+// GetCarScrap 은(는) POST /rest/get_car_scrap 를 호출한다.
+func (c *Client) GetCarScrap(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "get_car_scrap", params, opts...)
+}
+
+// VehicleParts 은(는) POST /rest/vehicle_parts 를 호출한다.
+func (c *Client) VehicleParts(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "vehicle_parts", params, opts...)
+}
+
+// VehiclePart 은(는) POST /rest/vehicle_part 를 호출한다.
+func (c *Client) VehiclePart(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "vehicle_part", params, opts...)
+}
+
+// VehiclePartFit 은(는) POST /rest/vehicle_part_fit 를 호출한다.
+func (c *Client) VehiclePartFit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "vehicle_part_fit", params, opts...)
+}
+
+// EmailRiskBatch 은(는) POST /rest/email_risk_batch 를 호출한다.
+func (c *Client) EmailRiskBatch(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "email_risk_batch", params, opts...)
+}
+
+// CheckSpamNumber 은(는) POST /rest/check_spam_number 를 호출한다.
+func (c *Client) CheckSpamNumber(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "check_spam_number", params, opts...)
+}
+
+// Info 은(는) POST /rest/info 를 호출한다.
+func (c *Client) Info(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "info", params, opts...)
+}
+
+// DebarredCompany 은(는) POST /rest/debarred_company 를 호출한다.
+func (c *Client) DebarredCompany(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "debarred_company", params, opts...)
+}
+
+// LandInfo 은(는) POST /rest/land_info 를 호출한다.
+func (c *Client) LandInfo(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "land_info", params, opts...)
+}
+
+// TaxCertVerify 은(는) POST /rest/tax_cert_verify 를 호출한다.
+func (c *Client) TaxCertVerify(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "tax_cert_verify", params, opts...)
+}
+
+// TaxInvoiceThirdPartyCheck 은(는) POST /rest/tax_invoice_third_party_check 를 호출한다.
+func (c *Client) TaxInvoiceThirdPartyCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "tax_invoice_third_party_check", params, opts...)
+}
+
+// StdPriceCommercial 은(는) POST /rest/std_price_commercial 를 호출한다.
+func (c *Client) StdPriceCommercial(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "std_price_commercial", params, opts...)
+}
+
+// BuildingStdValue 은(는) POST /rest/building_std_value 를 호출한다.
+func (c *Client) BuildingStdValue(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "building_std_value", params, opts...)
+}
+
+// HouseMarketValue 은(는) POST /rest/house_market_value 를 호출한다.
+func (c *Client) HouseMarketValue(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "house_market_value", params, opts...)
+}
+
+// PropertyTradeCases 은(는) POST /rest/property_trade_cases 를 호출한다.
+func (c *Client) PropertyTradeCases(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "property_trade_cases", params, opts...)
+}
+
+// GeoSiteScore 은(는) POST /rest/geo_site_score 를 호출한다.
+func (c *Client) GeoSiteScore(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "geo_site_score", params, opts...)
+}
+
+// GeoAddressCleanup 은(는) POST /rest/geo_address_cleanup 를 호출한다.
+func (c *Client) GeoAddressCleanup(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "geo_address_cleanup", params, opts...)
+}
+
+// RequestBuildingRegister 은(는) POST /rest/req_building_register 를 호출한다.
+func (c *Client) RequestBuildingRegister(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_building_register", params, opts...)
+}
+
+// RequestCashReceiptIssue 은(는) POST /rest/req_cash_receipt_issue 를 호출한다.
+func (c *Client) RequestCashReceiptIssue(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_cash_receipt_issue", params, opts...)
+}
+
+// RequestCashReceiptCancel 은(는) POST /rest/req_cash_receipt_cancel 를 호출한다.
+func (c *Client) RequestCashReceiptCancel(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_cash_receipt_cancel", params, opts...)
+}
+
+// RequestCashReceiptAmend 은(는) POST /rest/req_cash_receipt_amend 를 호출한다.
+func (c *Client) RequestCashReceiptAmend(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_cash_receipt_amend", params, opts...)
+}
+
+// RequestCashReceiptList 은(는) POST /rest/req_cash_receipt_list 를 호출한다.
+func (c *Client) RequestCashReceiptList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_cash_receipt_list", params, opts...)
+}
+
+// RequestIncomeByPayer 은(는) POST /rest/req_income_by_payer 를 호출한다.
+func (c *Client) RequestIncomeByPayer(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_income_by_payer", params, opts...)
+}
+
+// RequestIncomeDataCheck 은(는) POST /rest/req_income_data_check 를 호출한다.
+func (c *Client) RequestIncomeDataCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_income_data_check", params, opts...)
+}
+
+// RequestTaxPaymentHistory 은(는) POST /rest/req_tax_payment_history 를 호출한다.
+func (c *Client) RequestTaxPaymentHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_tax_payment_history", params, opts...)
+}
+
+// RequestKbAccountList 은(는) POST /rest/req_kb_account_list 를 호출한다.
+func (c *Client) RequestKbAccountList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_kb_account_list", params, opts...)
+}
+
+// RequestKbTransactionHistory 은(는) POST /rest/req_kb_transaction_history 를 호출한다.
+func (c *Client) RequestKbTransactionHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_kb_transaction_history", params, opts...)
+}
+
+// RequestKbBizAccountList 은(는) POST /rest/req_kb_biz_account_list 를 호출한다.
+func (c *Client) RequestKbBizAccountList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_kb_biz_account_list", params, opts...)
+}
+
+// RequestKbBizTransactionHistory 은(는) POST /rest/req_kb_biz_transaction_history 를 호출한다.
+func (c *Client) RequestKbBizTransactionHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_kb_biz_transaction_history", params, opts...)
+}
+
+// RequestIbkAccountList 은(는) POST /rest/req_ibk_account_list 를 호출한다.
+func (c *Client) RequestIbkAccountList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_ibk_account_list", params, opts...)
+}
+
+// RequestIbkTransactionHistory 은(는) POST /rest/req_ibk_transaction_history 를 호출한다.
+func (c *Client) RequestIbkTransactionHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_ibk_transaction_history", params, opts...)
+}
+
+// RequestIbkBizAccountList 은(는) POST /rest/req_ibk_biz_account_list 를 호출한다.
+func (c *Client) RequestIbkBizAccountList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_ibk_biz_account_list", params, opts...)
+}
+
+// RequestIbkBizTransactionHistory 은(는) POST /rest/req_ibk_biz_transaction_history 를 호출한다.
+func (c *Client) RequestIbkBizTransactionHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_ibk_biz_transaction_history", params, opts...)
+}
+
+// RequestHanaAccountList 은(는) POST /rest/req_hana_account_list 를 호출한다.
+func (c *Client) RequestHanaAccountList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hana_account_list", params, opts...)
+}
+
+// RequestHanaTransactionHistory 은(는) POST /rest/req_hana_transaction_history 를 호출한다.
+func (c *Client) RequestHanaTransactionHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hana_transaction_history", params, opts...)
+}
+
+// RequestHanaBizAccountList 은(는) POST /rest/req_hana_biz_account_list 를 호출한다.
+func (c *Client) RequestHanaBizAccountList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hana_biz_account_list", params, opts...)
+}
+
+// RequestHanaBizTransactionHistory 은(는) POST /rest/req_hana_biz_transaction_history 를 호출한다.
+func (c *Client) RequestHanaBizTransactionHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hana_biz_transaction_history", params, opts...)
+}
+
+// RequestNhAccountList 은(는) POST /rest/req_nh_account_list 를 호출한다.
+func (c *Client) RequestNhAccountList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nh_account_list", params, opts...)
+}
+
+// RequestNhTransactionHistory 은(는) POST /rest/req_nh_transaction_history 를 호출한다.
+func (c *Client) RequestNhTransactionHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nh_transaction_history", params, opts...)
+}
+
+// RequestKbAccountDetail 은(는) POST /rest/req_kb_account_detail 를 호출한다.
+func (c *Client) RequestKbAccountDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_kb_account_detail", params, opts...)
+}
+
+// RequestKbBizAccountDetail 은(는) POST /rest/req_kb_biz_account_detail 를 호출한다.
+func (c *Client) RequestKbBizAccountDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_kb_biz_account_detail", params, opts...)
+}
+
+// RequestIbkAccountDetail 은(는) POST /rest/req_ibk_account_detail 를 호출한다.
+func (c *Client) RequestIbkAccountDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_ibk_account_detail", params, opts...)
+}
+
+// RequestIbkBizAccountDetail 은(는) POST /rest/req_ibk_biz_account_detail 를 호출한다.
+func (c *Client) RequestIbkBizAccountDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_ibk_biz_account_detail", params, opts...)
+}
+
+// RequestHanaAccountDetail 은(는) POST /rest/req_hana_account_detail 를 호출한다.
+func (c *Client) RequestHanaAccountDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hana_account_detail", params, opts...)
+}
+
+// RequestHanaBizAccountDetail 은(는) POST /rest/req_hana_biz_account_detail 를 호출한다.
+func (c *Client) RequestHanaBizAccountDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hana_biz_account_detail", params, opts...)
+}
+
+// RequestNhAccountDetail 은(는) POST /rest/req_nh_account_detail 를 호출한다.
+func (c *Client) RequestNhAccountDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nh_account_detail", params, opts...)
+}
+
+// RequestKbTransferLimit 은(는) POST /rest/req_kb_transfer_limit 를 호출한다.
+func (c *Client) RequestKbTransferLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_kb_transfer_limit", params, opts...)
+}
+
+// RequestKbBizTransferLimit 은(는) POST /rest/req_kb_biz_transfer_limit 를 호출한다.
+func (c *Client) RequestKbBizTransferLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_kb_biz_transfer_limit", params, opts...)
+}
+
+// RequestIbkTransferLimit 은(는) POST /rest/req_ibk_transfer_limit 를 호출한다.
+func (c *Client) RequestIbkTransferLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_ibk_transfer_limit", params, opts...)
+}
+
+// RequestIbkBizTransferLimit 은(는) POST /rest/req_ibk_biz_transfer_limit 를 호출한다.
+func (c *Client) RequestIbkBizTransferLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_ibk_biz_transfer_limit", params, opts...)
+}
+
+// RequestHanaTransferLimit 은(는) POST /rest/req_hana_transfer_limit 를 호출한다.
+func (c *Client) RequestHanaTransferLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hana_transfer_limit", params, opts...)
+}
+
+// RequestHanaBizTransferLimit 은(는) POST /rest/req_hana_biz_transfer_limit 를 호출한다.
+func (c *Client) RequestHanaBizTransferLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hana_biz_transfer_limit", params, opts...)
+}
+
+// RequestNhTransferLimit 은(는) POST /rest/req_nh_transfer_limit 를 호출한다.
+func (c *Client) RequestNhTransferLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nh_transfer_limit", params, opts...)
+}
+
+// RequestKbPassbookCopy 은(는) POST /rest/req_kb_passbook_copy 를 호출한다.
+func (c *Client) RequestKbPassbookCopy(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_kb_passbook_copy", params, opts...)
+}
+
+// RequestKbBizPassbookCopy 은(는) POST /rest/req_kb_biz_passbook_copy 를 호출한다.
+func (c *Client) RequestKbBizPassbookCopy(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_kb_biz_passbook_copy", params, opts...)
+}
+
+// RequestIbkPassbookCopy 은(는) POST /rest/req_ibk_passbook_copy 를 호출한다.
+func (c *Client) RequestIbkPassbookCopy(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_ibk_passbook_copy", params, opts...)
+}
+
+// RequestIbkBizPassbookCopy 은(는) POST /rest/req_ibk_biz_passbook_copy 를 호출한다.
+func (c *Client) RequestIbkBizPassbookCopy(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_ibk_biz_passbook_copy", params, opts...)
+}
+
+// RequestHanaPassbookCopy 은(는) POST /rest/req_hana_passbook_copy 를 호출한다.
+func (c *Client) RequestHanaPassbookCopy(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hana_passbook_copy", params, opts...)
+}
+
+// RequestHanaBizPassbookCopy 은(는) POST /rest/req_hana_biz_passbook_copy 를 호출한다.
+func (c *Client) RequestHanaBizPassbookCopy(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hana_biz_passbook_copy", params, opts...)
+}
+
+// RequestNhPassbookCopy 은(는) POST /rest/req_nh_passbook_copy 를 호출한다.
+func (c *Client) RequestNhPassbookCopy(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nh_passbook_copy", params, opts...)
+}
+
+// RequestKbBankBundle 은(는) POST /rest/req_kb_bank_bundle 를 호출한다.
+func (c *Client) RequestKbBankBundle(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_kb_bank_bundle", params, opts...)
+}
+
+// RequestKbBizBankBundle 은(는) POST /rest/req_kb_biz_bank_bundle 를 호출한다.
+func (c *Client) RequestKbBizBankBundle(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_kb_biz_bank_bundle", params, opts...)
+}
+
+// RequestIbkBankBundle 은(는) POST /rest/req_ibk_bank_bundle 를 호출한다.
+func (c *Client) RequestIbkBankBundle(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_ibk_bank_bundle", params, opts...)
+}
+
+// RequestIbkBizBankBundle 은(는) POST /rest/req_ibk_biz_bank_bundle 를 호출한다.
+func (c *Client) RequestIbkBizBankBundle(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_ibk_biz_bank_bundle", params, opts...)
+}
+
+// RequestHanaBankBundle 은(는) POST /rest/req_hana_bank_bundle 를 호출한다.
+func (c *Client) RequestHanaBankBundle(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hana_bank_bundle", params, opts...)
+}
+
+// RequestHanaBizBankBundle 은(는) POST /rest/req_hana_biz_bank_bundle 를 호출한다.
+func (c *Client) RequestHanaBizBankBundle(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hana_biz_bank_bundle", params, opts...)
+}
+
+// RequestShinhanBizAccountList 은(는) POST /rest/req_shinhan_biz_account_list 를 호출한다.
+func (c *Client) RequestShinhanBizAccountList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_shinhan_biz_account_list", params, opts...)
+}
+
+// RequestShinhanBizTransactionHistory 은(는) POST /rest/req_shinhan_biz_transaction_history 를 호출한다.
+func (c *Client) RequestShinhanBizTransactionHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_shinhan_biz_transaction_history", params, opts...)
+}
+
+// RequestShinhanBizAccountDetail 은(는) POST /rest/req_shinhan_biz_account_detail 를 호출한다.
+func (c *Client) RequestShinhanBizAccountDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_shinhan_biz_account_detail", params, opts...)
+}
+
+// RequestShinhanBizPassbookCopy 은(는) POST /rest/req_shinhan_biz_passbook_copy 를 호출한다.
+func (c *Client) RequestShinhanBizPassbookCopy(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_shinhan_biz_passbook_copy", params, opts...)
+}
+
+// RequestShinhanBizBankBundle 은(는) POST /rest/req_shinhan_biz_bank_bundle 를 호출한다.
+func (c *Client) RequestShinhanBizBankBundle(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_shinhan_biz_bank_bundle", params, opts...)
+}
+
+// RequestNhBankBundle 은(는) POST /rest/req_nh_bank_bundle 를 호출한다.
+func (c *Client) RequestNhBankBundle(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nh_bank_bundle", params, opts...)
+}
+
+// RequestShinhanBizTransferLimit 은(는) POST /rest/req_shinhan_biz_transfer_limit 를 호출한다.
+func (c *Client) RequestShinhanBizTransferLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_shinhan_biz_transfer_limit", params, opts...)
+}
+
+// RequestWooriBizTransferLimit 은(는) POST /rest/req_woori_biz_transfer_limit 를 호출한다.
+func (c *Client) RequestWooriBizTransferLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_woori_biz_transfer_limit", params, opts...)
+}
+
+// RequestNhBizTransferLimit 은(는) POST /rest/req_nh_biz_transfer_limit 를 호출한다.
+func (c *Client) RequestNhBizTransferLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nh_biz_transfer_limit", params, opts...)
+}
+
+// RequestBccardBizCardLimit 은(는) POST /rest/req_bccard_biz_card_limit 를 호출한다.
+func (c *Client) RequestBccardBizCardLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_bccard_biz_card_limit", params, opts...)
+}
+
+// RequestShinhancardBizCardLimit 은(는) POST /rest/req_shinhancard_biz_card_limit 를 호출한다.
+func (c *Client) RequestShinhancardBizCardLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_shinhancard_biz_card_limit", params, opts...)
+}
+
+// RequestHanacardBizCardLimit 은(는) POST /rest/req_hanacard_biz_card_limit 를 호출한다.
+func (c *Client) RequestHanacardBizCardLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hanacard_biz_card_limit", params, opts...)
+}
+
+// RequestHanaBizCardLimit 은(는) POST /rest/req_hana_biz_card_limit 를 호출한다.
+func (c *Client) RequestHanaBizCardLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hana_biz_card_limit", params, opts...)
+}
+
+// RequestWooriBizCardLimit 은(는) POST /rest/req_woori_biz_card_limit 를 호출한다.
+func (c *Client) RequestWooriBizCardLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_woori_biz_card_limit", params, opts...)
+}
+
+// RequestShinhanBizCardLimit 은(는) POST /rest/req_shinhan_biz_card_limit 를 호출한다.
+func (c *Client) RequestShinhanBizCardLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_shinhan_biz_card_limit", params, opts...)
+}
+
+// RequestLottecardBizCardList 은(는) POST /rest/req_lottecard_biz_card_list 를 호출한다.
+func (c *Client) RequestLottecardBizCardList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_lottecard_biz_card_list", params, opts...)
+}
+
+// RequestLottecardBizTransactionHistory 은(는) POST /rest/req_lottecard_biz_transaction_history 를 호출한다.
+func (c *Client) RequestLottecardBizTransactionHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_lottecard_biz_transaction_history", params, opts...)
+}
+
+// RequestLottecardBizCardLimit 은(는) POST /rest/req_lottecard_biz_card_limit 를 호출한다.
+func (c *Client) RequestLottecardBizCardLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_lottecard_biz_card_limit", params, opts...)
+}
+
+// RequestWooricardBizCardList 은(는) POST /rest/req_wooricard_biz_card_list 를 호출한다.
+func (c *Client) RequestWooricardBizCardList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_wooricard_biz_card_list", params, opts...)
+}
+
+// RequestWooricardBizTransactionHistory 은(는) POST /rest/req_wooricard_biz_transaction_history 를 호출한다.
+func (c *Client) RequestWooricardBizTransactionHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_wooricard_biz_transaction_history", params, opts...)
+}
+
+// RequestWooricardBizCardLimit 은(는) POST /rest/req_wooricard_biz_card_limit 를 호출한다.
+func (c *Client) RequestWooricardBizCardLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_wooricard_biz_card_limit", params, opts...)
+}
+
+// RequestNhcardBizCardList 은(는) POST /rest/req_nhcard_biz_card_list 를 호출한다.
+func (c *Client) RequestNhcardBizCardList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nhcard_biz_card_list", params, opts...)
+}
+
+// RequestNhcardBizTransactionHistory 은(는) POST /rest/req_nhcard_biz_transaction_history 를 호출한다.
+func (c *Client) RequestNhcardBizTransactionHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nhcard_biz_transaction_history", params, opts...)
+}
+
+// RequestNhcardBizCardLimit 은(는) POST /rest/req_nhcard_biz_card_limit 를 호출한다.
+func (c *Client) RequestNhcardBizCardLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nhcard_biz_card_limit", params, opts...)
+}
+
+// RequestWooriBizAccountList 은(는) POST /rest/req_woori_biz_account_list 를 호출한다.
+func (c *Client) RequestWooriBizAccountList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_woori_biz_account_list", params, opts...)
+}
+
+// RequestWooriBizTransactionHistory 은(는) POST /rest/req_woori_biz_transaction_history 를 호출한다.
+func (c *Client) RequestWooriBizTransactionHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_woori_biz_transaction_history", params, opts...)
+}
+
+// RequestWooriBizAccountDetail 은(는) POST /rest/req_woori_biz_account_detail 를 호출한다.
+func (c *Client) RequestWooriBizAccountDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_woori_biz_account_detail", params, opts...)
+}
+
+// RequestNhBizAccountList 은(는) POST /rest/req_nh_biz_account_list 를 호출한다.
+func (c *Client) RequestNhBizAccountList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nh_biz_account_list", params, opts...)
+}
+
+// RequestNhBizTransactionHistory 은(는) POST /rest/req_nh_biz_transaction_history 를 호출한다.
+func (c *Client) RequestNhBizTransactionHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nh_biz_transaction_history", params, opts...)
+}
+
+// RequestKbcardBizCardList 은(는) POST /rest/req_kbcard_biz_card_list 를 호출한다.
+func (c *Client) RequestKbcardBizCardList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_kbcard_biz_card_list", params, opts...)
+}
+
+// RequestKbcardBizCardLimit 은(는) POST /rest/req_kbcard_biz_card_limit 를 호출한다.
+func (c *Client) RequestKbcardBizCardLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_kbcard_biz_card_limit", params, opts...)
+}
+
+// RequestKbcardBizCardDetail 은(는) POST /rest/req_kbcard_biz_card_detail 를 호출한다.
+func (c *Client) RequestKbcardBizCardDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_kbcard_biz_card_detail", params, opts...)
+}
+
+// RequestKbcardBizTransactionHistory 은(는) POST /rest/req_kbcard_biz_transaction_history 를 호출한다.
+func (c *Client) RequestKbcardBizTransactionHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_kbcard_biz_transaction_history", params, opts...)
+}
+
+// RequestKbcardBizTransactionDetail 은(는) POST /rest/req_kbcard_biz_transaction_detail 를 호출한다.
+func (c *Client) RequestKbcardBizTransactionDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_kbcard_biz_transaction_detail", params, opts...)
+}
+
+// RequestKbcardBizStatement 은(는) POST /rest/req_kbcard_biz_statement 를 호출한다.
+func (c *Client) RequestKbcardBizStatement(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_kbcard_biz_statement", params, opts...)
+}
+
+// RequestKbcardBizNextPayment 은(는) POST /rest/req_kbcard_biz_next_payment 를 호출한다.
+func (c *Client) RequestKbcardBizNextPayment(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_kbcard_biz_next_payment", params, opts...)
+}
+
+// RequestKbcardBizOverdue 은(는) POST /rest/req_kbcard_biz_overdue 를 호출한다.
+func (c *Client) RequestKbcardBizOverdue(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_kbcard_biz_overdue", params, opts...)
+}
+
+// RequestKbcardBizMonthlyUsage 은(는) POST /rest/req_kbcard_biz_monthly_usage 를 호출한다.
+func (c *Client) RequestKbcardBizMonthlyUsage(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_kbcard_biz_monthly_usage", params, opts...)
+}
+
+// RequestKbcardBizSlipHistory 은(는) POST /rest/req_kbcard_biz_slip_history 를 호출한다.
+func (c *Client) RequestKbcardBizSlipHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_kbcard_biz_slip_history", params, opts...)
+}
+
+// RequestHanacardBizStatement 은(는) POST /rest/req_hanacard_biz_statement 를 호출한다.
+func (c *Client) RequestHanacardBizStatement(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hanacard_biz_statement", params, opts...)
+}
+
+// RequestHanacardBizNextPayment 은(는) POST /rest/req_hanacard_biz_next_payment 를 호출한다.
+func (c *Client) RequestHanacardBizNextPayment(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hanacard_biz_next_payment", params, opts...)
+}
+
+// RequestHanacardBizOverdue 은(는) POST /rest/req_hanacard_biz_overdue 를 호출한다.
+func (c *Client) RequestHanacardBizOverdue(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hanacard_biz_overdue", params, opts...)
+}
+
+// RequestHanacardBizMonthlyUsage 은(는) POST /rest/req_hanacard_biz_monthly_usage 를 호출한다.
+func (c *Client) RequestHanacardBizMonthlyUsage(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hanacard_biz_monthly_usage", params, opts...)
+}
+
+// RequestHanacardBizSlipHistory 은(는) POST /rest/req_hanacard_biz_slip_history 를 호출한다.
+func (c *Client) RequestHanacardBizSlipHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hanacard_biz_slip_history", params, opts...)
+}
+
+// RequestShinhancardBizStatement 은(는) POST /rest/req_shinhancard_biz_statement 를 호출한다.
+func (c *Client) RequestShinhancardBizStatement(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_shinhancard_biz_statement", params, opts...)
+}
+
+// RequestShinhancardBizNextPayment 은(는) POST /rest/req_shinhancard_biz_next_payment 를 호출한다.
+func (c *Client) RequestShinhancardBizNextPayment(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_shinhancard_biz_next_payment", params, opts...)
+}
+
+// RequestShinhancardBizOverdue 은(는) POST /rest/req_shinhancard_biz_overdue 를 호출한다.
+func (c *Client) RequestShinhancardBizOverdue(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_shinhancard_biz_overdue", params, opts...)
+}
+
+// RequestShinhancardBizMonthlyUsage 은(는) POST /rest/req_shinhancard_biz_monthly_usage 를 호출한다.
+func (c *Client) RequestShinhancardBizMonthlyUsage(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_shinhancard_biz_monthly_usage", params, opts...)
+}
+
+// RequestShinhancardBizSlipHistory 은(는) POST /rest/req_shinhancard_biz_slip_history 를 호출한다.
+func (c *Client) RequestShinhancardBizSlipHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_shinhancard_biz_slip_history", params, opts...)
+}
+
+// RequestLottecardBizStatement 은(는) POST /rest/req_lottecard_biz_statement 를 호출한다.
+func (c *Client) RequestLottecardBizStatement(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_lottecard_biz_statement", params, opts...)
+}
+
+// RequestLottecardBizNextPayment 은(는) POST /rest/req_lottecard_biz_next_payment 를 호출한다.
+func (c *Client) RequestLottecardBizNextPayment(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_lottecard_biz_next_payment", params, opts...)
+}
+
+// RequestLottecardBizOverdue 은(는) POST /rest/req_lottecard_biz_overdue 를 호출한다.
+func (c *Client) RequestLottecardBizOverdue(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_lottecard_biz_overdue", params, opts...)
+}
+
+// RequestLottecardBizMonthlyUsage 은(는) POST /rest/req_lottecard_biz_monthly_usage 를 호출한다.
+func (c *Client) RequestLottecardBizMonthlyUsage(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_lottecard_biz_monthly_usage", params, opts...)
+}
+
+// RequestLottecardBizSlipHistory 은(는) POST /rest/req_lottecard_biz_slip_history 를 호출한다.
+func (c *Client) RequestLottecardBizSlipHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_lottecard_biz_slip_history", params, opts...)
+}
+
+// RequestWooricardBizStatement 은(는) POST /rest/req_wooricard_biz_statement 를 호출한다.
+func (c *Client) RequestWooricardBizStatement(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_wooricard_biz_statement", params, opts...)
+}
+
+// RequestWooricardBizNextPayment 은(는) POST /rest/req_wooricard_biz_next_payment 를 호출한다.
+func (c *Client) RequestWooricardBizNextPayment(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_wooricard_biz_next_payment", params, opts...)
+}
+
+// RequestWooricardBizOverdue 은(는) POST /rest/req_wooricard_biz_overdue 를 호출한다.
+func (c *Client) RequestWooricardBizOverdue(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_wooricard_biz_overdue", params, opts...)
+}
+
+// RequestWooricardBizMonthlyUsage 은(는) POST /rest/req_wooricard_biz_monthly_usage 를 호출한다.
+func (c *Client) RequestWooricardBizMonthlyUsage(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_wooricard_biz_monthly_usage", params, opts...)
+}
+
+// RequestWooricardBizSlipHistory 은(는) POST /rest/req_wooricard_biz_slip_history 를 호출한다.
+func (c *Client) RequestWooricardBizSlipHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_wooricard_biz_slip_history", params, opts...)
+}
+
+// RequestNhcardBizStatement 은(는) POST /rest/req_nhcard_biz_statement 를 호출한다.
+func (c *Client) RequestNhcardBizStatement(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nhcard_biz_statement", params, opts...)
+}
+
+// RequestNhcardBizNextPayment 은(는) POST /rest/req_nhcard_biz_next_payment 를 호출한다.
+func (c *Client) RequestNhcardBizNextPayment(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nhcard_biz_next_payment", params, opts...)
+}
+
+// RequestNhcardBizOverdue 은(는) POST /rest/req_nhcard_biz_overdue 를 호출한다.
+func (c *Client) RequestNhcardBizOverdue(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nhcard_biz_overdue", params, opts...)
+}
+
+// RequestNhcardBizMonthlyUsage 은(는) POST /rest/req_nhcard_biz_monthly_usage 를 호출한다.
+func (c *Client) RequestNhcardBizMonthlyUsage(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nhcard_biz_monthly_usage", params, opts...)
+}
+
+// RequestNhcardBizSlipHistory 은(는) POST /rest/req_nhcard_biz_slip_history 를 호출한다.
+func (c *Client) RequestNhcardBizSlipHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nhcard_biz_slip_history", params, opts...)
+}
+
+// RequestHanacardBizTransactionDetail 은(는) POST /rest/req_hanacard_biz_transaction_detail 를 호출한다.
+func (c *Client) RequestHanacardBizTransactionDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hanacard_biz_transaction_detail", params, opts...)
+}
+
+// RequestShinhancardBizTransactionDetail 은(는) POST /rest/req_shinhancard_biz_transaction_detail 를 호출한다.
+func (c *Client) RequestShinhancardBizTransactionDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_shinhancard_biz_transaction_detail", params, opts...)
+}
+
+// RequestLottecardBizTransactionDetail 은(는) POST /rest/req_lottecard_biz_transaction_detail 를 호출한다.
+func (c *Client) RequestLottecardBizTransactionDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_lottecard_biz_transaction_detail", params, opts...)
+}
+
+// RequestWooricardBizTransactionDetail 은(는) POST /rest/req_wooricard_biz_transaction_detail 를 호출한다.
+func (c *Client) RequestWooricardBizTransactionDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_wooricard_biz_transaction_detail", params, opts...)
+}
+
+// RequestNhcardBizTransactionDetail 은(는) POST /rest/req_nhcard_biz_transaction_detail 를 호출한다.
+func (c *Client) RequestNhcardBizTransactionDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nhcard_biz_transaction_detail", params, opts...)
+}
+
+// RequestBccardBizTransactionDetail 은(는) POST /rest/req_bccard_biz_transaction_detail 를 호출한다.
+func (c *Client) RequestBccardBizTransactionDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_bccard_biz_transaction_detail", params, opts...)
+}
+
+// RequestWetaxHistory 은(는) POST /rest/req_wetax_history 를 호출한다.
+func (c *Client) RequestWetaxHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_wetax_history", params, opts...)
+}
+
+// RequestNhBizAccountDetail 은(는) POST /rest/req_nh_biz_account_detail 를 호출한다.
+func (c *Client) RequestNhBizAccountDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nh_biz_account_detail", params, opts...)
+}
+
+// RequestNhBizPassbookCopy 은(는) POST /rest/req_nh_biz_passbook_copy 를 호출한다.
+func (c *Client) RequestNhBizPassbookCopy(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nh_biz_passbook_copy", params, opts...)
+}
+
+// RequestWooriBizPassbookCopy 은(는) POST /rest/req_woori_biz_passbook_copy 를 호출한다.
+func (c *Client) RequestWooriBizPassbookCopy(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_woori_biz_passbook_copy", params, opts...)
+}
+
+// RequestNhBizForeignAccountList 은(는) POST /rest/req_nh_biz_foreign_account_list 를 호출한다.
+func (c *Client) RequestNhBizForeignAccountList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nh_biz_foreign_account_list", params, opts...)
+}
+
+// RequestNhBizLoanAccountList 은(는) POST /rest/req_nh_biz_loan_account_list 를 호출한다.
+func (c *Client) RequestNhBizLoanAccountList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nh_biz_loan_account_list", params, opts...)
+}
+
+// RequestWooriBizForeignAccountList 은(는) POST /rest/req_woori_biz_foreign_account_list 를 호출한다.
+func (c *Client) RequestWooriBizForeignAccountList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_woori_biz_foreign_account_list", params, opts...)
+}
+
+// RequestWooriBizLoanAccountList 은(는) POST /rest/req_woori_biz_loan_account_list 를 호출한다.
+func (c *Client) RequestWooriBizLoanAccountList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_woori_biz_loan_account_list", params, opts...)
+}
+
+// RequestNhBizBankBundle 은(는) POST /rest/req_nh_biz_bank_bundle 를 호출한다.
+func (c *Client) RequestNhBizBankBundle(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_nh_biz_bank_bundle", params, opts...)
+}
+
+// RequestWooriBizBankBundle 은(는) POST /rest/req_woori_biz_bank_bundle 를 호출한다.
+func (c *Client) RequestWooriBizBankBundle(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_woori_biz_bank_bundle", params, opts...)
+}
+
+// RequestBccardBizCardList 은(는) POST /rest/req_bccard_biz_card_list 를 호출한다.
+func (c *Client) RequestBccardBizCardList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_bccard_biz_card_list", params, opts...)
+}
+
+// RequestBccardBizTransactionHistory 은(는) POST /rest/req_bccard_biz_transaction_history 를 호출한다.
+func (c *Client) RequestBccardBizTransactionHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_bccard_biz_transaction_history", params, opts...)
+}
+
+// RequestShinhancardBizCardList 은(는) POST /rest/req_shinhancard_biz_card_list 를 호출한다.
+func (c *Client) RequestShinhancardBizCardList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_shinhancard_biz_card_list", params, opts...)
+}
+
+// RequestShinhancardBizTransactionHistory 은(는) POST /rest/req_shinhancard_biz_transaction_history 를 호출한다.
+func (c *Client) RequestShinhancardBizTransactionHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_shinhancard_biz_transaction_history", params, opts...)
+}
+
+// RequestPkgCorporateLoanCheck 은(는) POST /rest/req_pkg_corporate_loan_check 를 호출한다.
+func (c *Client) RequestPkgCorporateLoanCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_pkg_corporate_loan_check", params, opts...)
+}
+
+// RequestPkgPhoneSaleCheck 은(는) POST /rest/req_pkg_phone_sale_check 를 호출한다.
+func (c *Client) RequestPkgPhoneSaleCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_pkg_phone_sale_check", params, opts...)
+}
+
+// RequestPkgPhoneRecycleCheck 은(는) POST /rest/req_pkg_phone_recycle_check 를 호출한다.
+func (c *Client) RequestPkgPhoneRecycleCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_pkg_phone_recycle_check", params, opts...)
+}
+
+// RequestPkgRentalCustomerCheck 은(는) POST /rest/req_pkg_rental_customer_check 를 호출한다.
+func (c *Client) RequestPkgRentalCustomerCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_pkg_rental_customer_check", params, opts...)
+}
+
+// RequestPkgRentalInstallCheck 은(는) POST /rest/req_pkg_rental_install_check 를 호출한다.
+func (c *Client) RequestPkgRentalInstallCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_pkg_rental_install_check", params, opts...)
+}
+
+// RequestPkgSellerOnboardingCheck 은(는) POST /rest/req_pkg_seller_onboarding_check 를 호출한다.
+func (c *Client) RequestPkgSellerOnboardingCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_pkg_seller_onboarding_check", params, opts...)
+}
+
+// RequestPkgRentalBizCheck 은(는) POST /rest/req_pkg_rental_biz_check 를 호출한다.
+func (c *Client) RequestPkgRentalBizCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_pkg_rental_biz_check", params, opts...)
+}
+
+// ScourtCase 은(는) POST /rest/scourt_case 를 호출한다.
+func (c *Client) ScourtCase(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "scourt_case", params, opts...)
+}
+
+// RequestHanaBizCardList 은(는) POST /rest/req_hana_biz_card_list 를 호출한다.
+func (c *Client) RequestHanaBizCardList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hana_biz_card_list", params, opts...)
+}
+
+// RequestHanaBizCardTransactionHistory 은(는) POST /rest/req_hana_biz_card_transaction_history 를 호출한다.
+func (c *Client) RequestHanaBizCardTransactionHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hana_biz_card_transaction_history", params, opts...)
+}
+
+// RequestHanacardBizCardList 은(는) POST /rest/req_hanacard_biz_card_list 를 호출한다.
+func (c *Client) RequestHanacardBizCardList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hanacard_biz_card_list", params, opts...)
+}
+
+// RequestHanacardBizTransactionHistory 은(는) POST /rest/req_hanacard_biz_transaction_history 를 호출한다.
+func (c *Client) RequestHanacardBizTransactionHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hanacard_biz_transaction_history", params, opts...)
+}
+
+// RequestShinhanBizCardList 은(는) POST /rest/req_shinhan_biz_card_list 를 호출한다.
+func (c *Client) RequestShinhanBizCardList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_shinhan_biz_card_list", params, opts...)
+}
+
+// RequestShinhanBizCardTransactionHistory 은(는) POST /rest/req_shinhan_biz_card_transaction_history 를 호출한다.
+func (c *Client) RequestShinhanBizCardTransactionHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_shinhan_biz_card_transaction_history", params, opts...)
+}
+
+// RequestWooriBizCardList 은(는) POST /rest/req_woori_biz_card_list 를 호출한다.
+func (c *Client) RequestWooriBizCardList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_woori_biz_card_list", params, opts...)
+}
+
+// RequestIbkBizCardList 은(는) POST /rest/req_ibk_biz_card_list 를 호출한다.
+func (c *Client) RequestIbkBizCardList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_ibk_biz_card_list", params, opts...)
+}
+
+// RequestIbkBizCardLimit 은(는) POST /rest/req_ibk_biz_card_limit 를 호출한다.
+func (c *Client) RequestIbkBizCardLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_ibk_biz_card_limit", params, opts...)
+}
+
+// RequestIbkBizCardTransactionHistory 은(는) POST /rest/req_ibk_biz_card_transaction_history 를 호출한다.
+func (c *Client) RequestIbkBizCardTransactionHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_ibk_biz_card_transaction_history", params, opts...)
+}
+
+// RequestIbkBizCardTransactionDetail 은(는) POST /rest/req_ibk_biz_card_transaction_detail 를 호출한다.
+func (c *Client) RequestIbkBizCardTransactionDetail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_ibk_biz_card_transaction_detail", params, opts...)
+}
+
+// RequestIbkBizMonthlyUsage 은(는) POST /rest/req_ibk_biz_monthly_usage 를 호출한다.
+func (c *Client) RequestIbkBizMonthlyUsage(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_ibk_biz_monthly_usage", params, opts...)
+}
+
+// RequestIbkBizNextPayment 은(는) POST /rest/req_ibk_biz_next_payment 를 호출한다.
+func (c *Client) RequestIbkBizNextPayment(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_ibk_biz_next_payment", params, opts...)
+}
+
+// RequestIbkBizStatement 은(는) POST /rest/req_ibk_biz_statement 를 호출한다.
+func (c *Client) RequestIbkBizStatement(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_ibk_biz_statement", params, opts...)
+}
+
+// RequestIbkBizOverdue 은(는) POST /rest/req_ibk_biz_overdue 를 호출한다.
+func (c *Client) RequestIbkBizOverdue(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_ibk_biz_overdue", params, opts...)
+}
+
+// RequestIbkBizSlipHistory 은(는) POST /rest/req_ibk_biz_slip_history 를 호출한다.
+func (c *Client) RequestIbkBizSlipHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_ibk_biz_slip_history", params, opts...)
+}
+
+// RequestIbkBizTransitHistory 은(는) POST /rest/req_ibk_biz_transit_history 를 호출한다.
+func (c *Client) RequestIbkBizTransitHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_ibk_biz_transit_history", params, opts...)
+}
+
+// RequestLocalTaxPayment 은(는) POST /rest/req_local_tax_payment 를 호출한다.
+func (c *Client) RequestLocalTaxPayment(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_local_tax_payment", params, opts...)
+}
+
+// RequestPolicePenalty 은(는) POST /rest/req_police_penalty 를 호출한다.
+func (c *Client) RequestPolicePenalty(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_police_penalty", params, opts...)
+}
+
+// RequestMortgageLoan 은(는) POST /rest/req_mortgage_loan 를 호출한다.
+func (c *Client) RequestMortgageLoan(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_mortgage_loan", params, opts...)
+}
+
+// RequestHousingRefundBalance 은(는) POST /rest/req_housing_refund_balance 를 호출한다.
+func (c *Client) RequestHousingRefundBalance(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_housing_refund_balance", params, opts...)
+}
+
+// RequestHousingPensionBalance 은(는) POST /rest/req_housing_pension_balance 를 호출한다.
+func (c *Client) RequestHousingPensionBalance(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_housing_pension_balance", params, opts...)
+}
+
+// RequestHousingLoanStage 은(는) POST /rest/req_housing_loan_stage 를 호출한다.
+func (c *Client) RequestHousingLoanStage(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_housing_loan_stage", params, opts...)
+}
+
+// RequestMortgageApplication 은(는) POST /rest/req_mortgage_application 를 호출한다.
+func (c *Client) RequestMortgageApplication(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_mortgage_application", params, opts...)
+}
+
+// RequestParkingFineTarget 은(는) POST /rest/req_parking_fine_target 를 호출한다.
+func (c *Client) RequestParkingFineTarget(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_parking_fine_target", params, opts...)
+}
+
+// RequestConfirmVerify 은(는) POST /rest/req_confirm_verify 를 호출한다.
+func (c *Client) RequestConfirmVerify(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_confirm_verify", params, opts...)
+}
+
+// RequestPowerBill 은(는) POST /rest/req_power_bill 를 호출한다.
+func (c *Client) RequestPowerBill(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_power_bill", params, opts...)
+}
+
+// RequestMilitaryServiceCert 은(는) POST /rest/req_military_service_cert 를 호출한다.
+func (c *Client) RequestMilitaryServiceCert(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_military_service_cert", params, opts...)
+}
+
+// RequestDriverCareerCert 은(는) POST /rest/req_driver_career_cert 를 호출한다.
+func (c *Client) RequestDriverCareerCert(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_driver_career_cert", params, opts...)
+}
+
+// RequestLocalTaxClearanceCert 은(는) POST /rest/req_local_tax_clearance_cert 를 호출한다.
+func (c *Client) RequestLocalTaxClearanceCert(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_local_tax_clearance_cert", params, opts...)
+}
+
+// RequestBuildingRegisterCho 은(는) POST /rest/req_building_register_cho 를 호출한다.
+func (c *Client) RequestBuildingRegisterCho(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_building_register_cho", params, opts...)
+}
+
+// RequestLandRegister 은(는) POST /rest/req_land_register 를 호출한다.
+func (c *Client) RequestLandRegister(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_land_register", params, opts...)
+}
+
+// RequestCadastralMap 은(는) POST /rest/req_cadastral_map 를 호출한다.
+func (c *Client) RequestCadastralMap(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_cadastral_map", params, opts...)
+}
+
+// RequestForestMap 은(는) POST /rest/req_forest_map 를 호출한다.
+func (c *Client) RequestForestMap(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_forest_map", params, opts...)
+}
+
+// RequestTaxReturnPdf 은(는) POST /rest/req_tax_return_pdf 를 호출한다.
+func (c *Client) RequestTaxReturnPdf(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_tax_return_pdf", params, opts...)
+}
+
+// RequestBusinessSales 은(는) POST /rest/req_business_sales 를 호출한다.
+func (c *Client) RequestBusinessSales(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_business_sales", params, opts...)
+}
+
+// RequestBusinessPurchase 은(는) POST /rest/req_business_purchase 를 호출한다.
+func (c *Client) RequestBusinessPurchase(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_business_purchase", params, opts...)
+}
+
+// RequestEtaxSalesList 은(는) POST /rest/req_etax_sales_list 를 호출한다.
+func (c *Client) RequestEtaxSalesList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_etax_sales_list", params, opts...)
+}
+
+// RequestEtaxPurchaseList 은(는) POST /rest/req_etax_purchase_list 를 호출한다.
+func (c *Client) RequestEtaxPurchaseList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_etax_purchase_list", params, opts...)
+}
+
+// RequestEtaxSalesSummary 은(는) POST /rest/req_etax_sales_summary 를 호출한다.
+func (c *Client) RequestEtaxSalesSummary(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_etax_sales_summary", params, opts...)
+}
+
+// RequestEtaxPurchaseSummary 은(는) POST /rest/req_etax_purchase_summary 를 호출한다.
+func (c *Client) RequestEtaxPurchaseSummary(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_etax_purchase_summary", params, opts...)
+}
+
+// RequestEtaxStats 은(는) POST /rest/req_etax_stats 를 호출한다.
+func (c *Client) RequestEtaxStats(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_etax_stats", params, opts...)
+}
+
+// RequestEtaxClientList 은(는) POST /rest/req_etax_client_list 를 호출한다.
+func (c *Client) RequestEtaxClientList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_etax_client_list", params, opts...)
+}
+
+// RequestEtaxItemList 은(는) POST /rest/req_etax_item_list 를 호출한다.
+func (c *Client) RequestEtaxItemList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_etax_item_list", params, opts...)
+}
+
+// RequestEtaxIssue 은(는) POST /rest/req_etax_issue 를 호출한다.
+func (c *Client) RequestEtaxIssue(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_etax_issue", params, opts...)
+}
+
+// RequestEtaxAmend 은(는) POST /rest/req_etax_amend 를 호출한다.
+func (c *Client) RequestEtaxAmend(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_etax_amend", params, opts...)
+}
+
+// RequestEtaxStatus 은(는) POST /rest/req_etax_status 를 호출한다.
+func (c *Client) RequestEtaxStatus(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_etax_status", params, opts...)
+}
+
+// RequestVehicleHistory 은(는) POST /rest/req_vehicle_history 를 호출한다.
+func (c *Client) RequestVehicleHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_vehicle_history", params, opts...)
+}
+
+// RequestIncomeBundle 은(는) POST /rest/req_income_bundle 를 호출한다.
+func (c *Client) RequestIncomeBundle(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_income_bundle", params, opts...)
+}
+
+// RequestTaxBundle 은(는) POST /rest/req_tax_bundle 를 호출한다.
+func (c *Client) RequestTaxBundle(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_tax_bundle", params, opts...)
+}
+
+// RequestHousingBundle 은(는) POST /rest/req_housing_bundle 를 호출한다.
+func (c *Client) RequestHousingBundle(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_housing_bundle", params, opts...)
+}
+
+// RequestLicenseBundle 은(는) POST /rest/req_license_bundle 를 호출한다.
+func (c *Client) RequestLicenseBundle(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_license_bundle", params, opts...)
+}
+
+// KrasReportJobsCreate 은(는) POST /rest/kras_report_jobs 를 호출한다.
+func (c *Client) KrasReportJobsCreate(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "kras_report_jobs_create", params, opts...)
+}
+
+// KrasReportJobsStatus 은(는) POST /rest/kras_report_jobs/status 를 호출한다.
+func (c *Client) KrasReportJobsStatus(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "kras_report_jobs_status", params, opts...)
+}
+
+// KrasReportJobsPdf 은(는) POST /rest/kras_report_jobs/pdf 를 호출한다.
+func (c *Client) KrasReportJobsPdf(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "kras_report_jobs_pdf", params, opts...)
+}
+
+// IrosMonitorRegister 은(는) POST /rest/iros_monitor 를 호출한다.
+func (c *Client) IrosMonitorRegister(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "iros_monitor_register", params, opts...)
+}
+
+// IrosMonitorStatus 은(는) POST /rest/iros_monitor/status 를 호출한다.
+func (c *Client) IrosMonitorStatus(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "iros_monitor_status", params, opts...)
+}
+
+// IrosMonitorChanged 은(는) POST /rest/iros_monitor/changed 를 호출한다.
+func (c *Client) IrosMonitorChanged(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "iros_monitor_changed", params, opts...)
+}
+
+// IrosMonitorList 은(는) POST /rest/iros_monitor/list 를 호출한다.
+func (c *Client) IrosMonitorList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "iros_monitor_list", params, opts...)
+}
+
+// BizSearch 은(는) POST /rest/biz_search 를 호출한다.
+func (c *Client) BizSearch(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search", params, opts...)
+}
+
+// ReverseIp 은(는) POST /rest/reverse_ip 를 호출한다.
+func (c *Client) ReverseIp(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "reverse_ip", params, opts...)
+}
+
+// IpHistory 은(는) POST /rest/ip_history 를 호출한다.
+func (c *Client) IpHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "ip_history", params, opts...)
+}
+
+// UrlHtml 은(는) POST /rest/url_html 를 호출한다.
+func (c *Client) UrlHtml(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "url_html", params, opts...)
+}
+
+// UrlSimilarity 은(는) POST /rest/url_similarity 를 호출한다.
+func (c *Client) UrlSimilarity(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "url_similarity", params, opts...)
+}
+
+// GoogleLensSearch 은(는) POST /rest/google_lens_search 를 호출한다.
+func (c *Client) GoogleLensSearch(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "google_lens_search", params, opts...)
+}
+
+// UrlToMarkdown 은(는) POST /rest/url_to_markdown 를 호출한다.
+func (c *Client) UrlToMarkdown(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "url_to_markdown", params, opts...)
+}
+
+// WebCaptureExtract 은(는) POST /rest/web_capture_extract 를 호출한다.
+func (c *Client) WebCaptureExtract(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "web_capture_extract", params, opts...)
+}
+
+// Stt 은(는) POST /rest/stt 를 호출한다.
+func (c *Client) Stt(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "stt", params, opts...)
+}
+
+// VoiceChange 은(는) POST /rest/voice_change 를 호출한다.
+func (c *Client) VoiceChange(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "voice_change", params, opts...)
+}
+
+// FaceBlur 은(는) POST /rest/face_blur 를 호출한다.
+func (c *Client) FaceBlur(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "face_blur", params, opts...)
+}
+
+// PdfToDocx 은(는) POST /rest/pdf_to_docx 를 호출한다.
+func (c *Client) PdfToDocx(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "pdf_to_docx", params, opts...)
+}
+
+// PdfToImage 은(는) POST /rest/pdf_to_image 를 호출한다.
+func (c *Client) PdfToImage(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "pdf_to_image", params, opts...)
+}
+
+// PdfMerge 은(는) POST /rest/pdf_merge 를 호출한다.
+func (c *Client) PdfMerge(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "pdf_merge", params, opts...)
+}
+
+// DocxToPdf 은(는) POST /rest/docx_to_pdf 를 호출한다.
+func (c *Client) DocxToPdf(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "docx_to_pdf", params, opts...)
+}
+
+// FileConvert 은(는) POST /rest/file_convert 를 호출한다.
+func (c *Client) FileConvert(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "file_convert", params, opts...)
+}
+
+// HwpToPdf 은(는) POST /rest/hwp_to_pdf 를 호출한다.
+func (c *Client) HwpToPdf(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "hwp_to_pdf", params, opts...)
+}
+
+// FileToMarkdown 은(는) POST /rest/file_to_markdown 를 호출한다.
+func (c *Client) FileToMarkdown(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "file_to_markdown", params, opts...)
+}
+
+// FileConvertFormats 은(는) GET /rest/file_convert/formats 를 호출한다.
+func (c *Client) FileConvertFormats(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "file_convert_formats", params, opts...)
+}
+
+// Base64ToImage 은(는) POST /rest/base64_to_image 를 호출한다.
+func (c *Client) Base64ToImage(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "base64_to_image", params, opts...)
+}
+
+// SetWatermark 은(는) POST /rest/set_watermark 를 호출한다.
+func (c *Client) SetWatermark(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "set_watermark", params, opts...)
+}
+
+// GetWatermark 은(는) POST /rest/get_watermark 를 호출한다.
+func (c *Client) GetWatermark(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "get_watermark", params, opts...)
+}
+
+// DrawWatermarkPdf 은(는) POST /rest/draw_watermark_pdf 를 호출한다.
+func (c *Client) DrawWatermarkPdf(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "draw_watermark_pdf", params, opts...)
+}
+
+// DrawWatermarkImage 은(는) POST /rest/draw_watermark_image 를 호출한다.
+func (c *Client) DrawWatermarkImage(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "draw_watermark_image", params, opts...)
+}
+
+// RemoveWatermarkImage 은(는) POST /rest/remove_watermark_image 를 호출한다.
+func (c *Client) RemoveWatermarkImage(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "remove_watermark_image", params, opts...)
+}
+
+// RemoveWatermarkPdf 은(는) POST /rest/remove_watermark_pdf 를 호출한다.
+func (c *Client) RemoveWatermarkPdf(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "remove_watermark_pdf", params, opts...)
+}
+
+// RemoveWatermarkVideo 은(는) POST /rest/remove_watermark_video 를 호출한다.
+func (c *Client) RemoveWatermarkVideo(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "remove_watermark_video", params, opts...)
+}
+
+// NsfwDetection 은(는) POST /rest/nsfw_detection 를 호출한다.
+func (c *Client) NsfwDetection(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "nsfw_detection", params, opts...)
+}
+
+// ImageSimilarity 은(는) POST /rest/image_similarity 를 호출한다.
+func (c *Client) ImageSimilarity(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "image_similarity", params, opts...)
+}
+
+// VideoToMp3 은(는) POST /rest/video_to_mp3 를 호출한다.
+func (c *Client) VideoToMp3(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "video_to_mp3", params, opts...)
+}
+
+// ExtractVideoThumbnail 은(는) POST /rest/extract_video_thumbnail 를 호출한다.
+func (c *Client) ExtractVideoThumbnail(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "extract_video_thumbnail", params, opts...)
+}
+
+// WordCloud 은(는) POST /rest/word_cloud 를 호출한다.
+func (c *Client) WordCloud(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "word_cloud", params, opts...)
+}
+
+// FaceDetection 은(는) POST /rest/face_detection 를 호출한다.
+func (c *Client) FaceDetection(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "face_detection", params, opts...)
+}
+
+// KycVerify 은(는) POST /rest/kyc_verify 를 호출한다.
+func (c *Client) KycVerify(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "kyc_verify", params, opts...)
+}
+
+// LlmModels 은(는) POST /rest/llm/models 를 호출한다.
+func (c *Client) LlmModels(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "llm_models", params, opts...)
+}
+
+// LlmChat 은(는) POST /rest/llm/chat 를 호출한다.
+func (c *Client) LlmChat(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "llm_chat", params, opts...)
+}
+
+// LlmSessions 은(는) POST /rest/llm/sessions/create 를 호출한다.
+func (c *Client) LlmSessions(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "llm_sessions", params, opts...)
+}
+
+// TextPronunciation 은(는) POST /rest/llm/text_pronunciation 를 호출한다.
+func (c *Client) TextPronunciation(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "text_pronunciation", params, opts...)
 }
