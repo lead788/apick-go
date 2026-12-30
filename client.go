@@ -79,7 +79,7 @@ type Option func(*Client) error
 type CallOption func(*callConfig)
 
 type callConfig struct {
-	auto bool
+	auto           bool
 	idempotencyKey string
 	timeout        time.Duration
 }
