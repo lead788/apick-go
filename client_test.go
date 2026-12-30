@@ -156,7 +156,7 @@ func TestGetServiceUsesQueryString(t *testing.T) {
 	client := newTestClient(t, server.URL)
 	var name string
 	for key, def := range Services {
-		if def.Method == "GET" && !def.Binary && (name == "" || key < name) {
+		if def.Method == "GET" && !def.Binary && !strings.Contains(def.Endpoint, "{") && (name == "" || key < name) {
 			name = key
 		}
 	}

@@ -52,8 +52,8 @@ var Services = map[string]ServiceDef{
 	"court_auction_photos": {Endpoint: "/rest/court_auction_photos", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
 	"court_auction_docs": {Endpoint: "/rest/court_auction_docs", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
 	"court_auction_docs_status": {Endpoint: "/rest/court_auction_docs/status", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 20},
-	"court_auction_job": {Endpoint: "/rest/court_auction_jobs", Method: "GET", JSON: false, Binary: false, TimeoutSeconds: 20},
-	"court_auction_job_file": {Endpoint: "/rest/court_auction_jobs", Method: "GET", JSON: false, Binary: true, TimeoutSeconds: 120},
+	"court_auction_job": {Endpoint: "/rest/court_auction_jobs/{jobId}", Method: "GET", JSON: false, Binary: false, TimeoutSeconds: 20},
+	"court_auction_job_file": {Endpoint: "/rest/court_auction_jobs/{jobId}/file", Method: "GET", JSON: false, Binary: true, TimeoutSeconds: 120},
 	"bid_notice": {Endpoint: "/rest/bid_notice", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 45},
 	"bid_award": {Endpoint: "/rest/bid_award", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 45},
 	"dart_disclosure": {Endpoint: "/rest/dart_disclosure", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
@@ -735,6 +735,8 @@ var Services = map[string]ServiceDef{
 	"llm_chat": {Endpoint: "/rest/llm/chat", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 620},
 	"llm_sessions": {Endpoint: "/rest/llm/sessions/create", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"text_pronunciation": {Endpoint: "/rest/llm/text_pronunciation", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 140},
+	"image_batch_status": {Endpoint: "/rest/image-generation/jobs/{job_id}", Method: "GET", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"image_batch_result": {Endpoint: "/rest/image-generation/jobs/{job_id}/images/{index}", Method: "GET", JSON: false, Binary: false, Auto: true, TimeoutSeconds: 35},
 }
 
 // BusinessDetails 은(는) POST /rest/biz_detail 를 호출한다.
@@ -962,12 +964,12 @@ func (c *Client) CourtAuctionDocsStatus(ctx context.Context, params Params, opts
 	return c.Call(ctx, "court_auction_docs_status", params, opts...)
 }
 
-// CourtAuctionJob 은(는) GET /rest/court_auction_jobs 를 호출한다.
+// CourtAuctionJob 은(는) GET /rest/court_auction_jobs/{jobId} 를 호출한다.
 func (c *Client) CourtAuctionJob(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
 	return c.Call(ctx, "court_auction_job", params, opts...)
 }
 
-// CourtAuctionJobFile 은(는) GET /rest/court_auction_jobs 를 호출한다.
+// CourtAuctionJobFile 은(는) GET /rest/court_auction_jobs/{jobId}/file 를 호출한다.
 func (c *Client) CourtAuctionJobFile(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
 	return c.Call(ctx, "court_auction_job_file", params, opts...)
 }
@@ -4375,4 +4377,14 @@ func (c *Client) LlmSessions(ctx context.Context, params Params, opts ...CallOpt
 // TextPronunciation 은(는) POST /rest/llm/text_pronunciation 를 호출한다.
 func (c *Client) TextPronunciation(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
 	return c.Call(ctx, "text_pronunciation", params, opts...)
+}
+
+// ImageBatchStatus 은(는) GET /rest/image-generation/jobs/{job_id} 를 호출한다.
+func (c *Client) ImageBatchStatus(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "image_batch_status", params, opts...)
+}
+
+// ImageBatchResult 은(는) GET /rest/image-generation/jobs/{job_id}/images/{index} 를 호출한다.
+func (c *Client) ImageBatchResult(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "image_batch_result", params, opts...)
 }

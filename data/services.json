@@ -452,7 +452,7 @@
  {
   "name": "court_auction_job",
   "jsName": "courtAuctionJob",
-  "endpoint": "/rest/court_auction_jobs",
+  "endpoint": "/rest/court_auction_jobs/{jobId}",
   "method": "GET",
   "json": false,
   "output": "json",
@@ -462,7 +462,7 @@
  {
   "name": "court_auction_job_file",
   "jsName": "courtAuctionJobFile",
-  "endpoint": "/rest/court_auction_jobs",
+  "endpoint": "/rest/court_auction_jobs/{jobId}/file",
   "method": "GET",
   "json": false,
   "output": "binary",
@@ -7278,5 +7278,25 @@
   "output": "json",
   "timeoutMs": 140000,
   "filename": null
+ },
+ {
+  "name": "image_batch_status",
+  "jsName": "imageBatchStatus",
+  "endpoint": "/rest/image-generation/jobs/{job_id}",
+  "method": "GET",
+  "json": false,
+  "output": "json",
+  "timeoutMs": 35000,
+  "filename": null
+ },
+ {
+  "name": "image_batch_result",
+  "jsName": "imageBatchResult",
+  "endpoint": "/rest/image-generation/jobs/{job_id}/images/{index}",
+  "method": "GET",
+  "json": false,
+  "output": "auto",
+  "timeoutMs": 35000,
+  "filename": "image_batch_result"
  }
 ]

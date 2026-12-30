@@ -11,6 +11,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"net"
 	"net/http"
@@ -211,12 +212,43 @@ func (c *Client) redact(text string) string {
 	return bearerPattern.ReplaceAllString(out, "${1}***")
 }
 
+// fillPath 는 경로의 {이름} 자리를 params 값으로 채우고, 쓴 값은 params 에서 뺀다.
+func fillPath(endpoint string, params map[string]any) (string, map[string]any, error) {
+	if !strings.Contains(endpoint, "{") {
+		return endpoint, params, nil
+	}
+	rest := map[string]any{}
+	for key, value := range params {
+		rest[key] = value
+	}
+	for _, match := range placeholderPattern.FindAllStringSubmatch(endpoint, -1) {
+		id := ""
+		if value, found := rest[match[1]]; found && value != nil {
+			id = fmt.Sprint(value)
+		}
+		if !segmentPattern.MatchString(id) {
+			return "", nil, errors.New("apick: " + match[1] + " is required and must be a plain identifier")
+		}
+		delete(rest, match[1])
+		endpoint = strings.Replace(endpoint, match[0], id, 1)
+	}
+	return endpoint, rest, nil
+}
+
+var (
+	placeholderPattern = regexp.MustCompile(`\{([A-Za-z0-9_]+)\}`)
+	segmentPattern     = regexp.MustCompile(`^[A-Za-z0-9_-]{1,128}$`)
+)
+
 func (c *Client) execute(ctx context.Context, method, endpoint string, params Params, sendJSON, binary bool, cfg callConfig) (*Result, error) {
+	endpoint, payload, err := fillPath(endpoint, map[string]any(params))
+	if err != nil {
+		return nil, err
+	}
 	target := c.baseURL + endpoint
 	var body io.Reader
 	contentType := ""
 
-	payload := map[string]any(params)
 	switch {
 	case method == "GET":
 		fields, err := flatten(payload, endpoint)
