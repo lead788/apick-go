@@ -52,6 +52,8 @@ var Services = map[string]ServiceDef{
 	"court_auction_photos": {Endpoint: "/rest/court_auction_photos", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
 	"court_auction_docs": {Endpoint: "/rest/court_auction_docs", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
 	"court_auction_docs_status": {Endpoint: "/rest/court_auction_docs/status", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 20},
+	"court_auction_appraisal": {Endpoint: "/rest/court_auction_appraisal", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
+	"court_auction_appraisal_status": {Endpoint: "/rest/court_auction_appraisal/status", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 20},
 	"court_auction_job": {Endpoint: "/rest/court_auction_jobs/{jobId}", Method: "GET", JSON: false, Binary: false, TimeoutSeconds: 20},
 	"court_auction_job_file": {Endpoint: "/rest/court_auction_jobs/{jobId}/file", Method: "GET", JSON: false, Binary: true, TimeoutSeconds: 120},
 	"bid_notice": {Endpoint: "/rest/bid_notice", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 45},
@@ -62,6 +64,7 @@ var Services = map[string]ServiceDef{
 	"rtms_trade": {Endpoint: "/rest/rtms_trade", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 45},
 	"rtms_rent": {Endpoint: "/rest/rtms_rent", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 45},
 	"registry_doc_verify": {Endpoint: "/rest/registry_doc_verify", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
+	"registry_pdf_parse": {Endpoint: "/rest/registry_pdf_parse", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 65},
 	"corp_finance": {Endpoint: "/rest/corp_finance", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"building_register": {Endpoint: "/rest/bldrgst", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"app_reviews": {Endpoint: "/rest/app_reviews", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
@@ -69,6 +72,22 @@ var Services = map[string]ServiceDef{
 	"exchange_rate": {Endpoint: "/rest/exchange_rate", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 25},
 	"vehicle_recall": {Endpoint: "/rest/vehicle_recall", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 45},
 	"hipass_unpaid": {Endpoint: "/rest/hipass_unpaid", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
+	"building_use_check": {Endpoint: "/rest/building_use_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
+	"registry_owner_match": {Endpoint: "/rest/registry_owner_match", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
+	"registry_secured_rights": {Endpoint: "/rest/registry_secured_rights", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
+	"registry_restrictions": {Endpoint: "/rest/registry_restrictions", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
+	"jeonse_registry_check": {Endpoint: "/rest/pkg_jeonse_registry_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 45},
+	"debarred_check": {Endpoint: "/rest/debarred_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
+	"vehicle_flood_check": {Endpoint: "/rest/vehicle_flood_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 45},
+	"vehicle_recall_check": {Endpoint: "/rest/vehicle_recall_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 60},
+	"used_car_check": {Endpoint: "/rest/pkg_used_car_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 60},
+	"registry_trust_check": {Endpoint: "/rest/registry_trust_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
+	"registry_shared_ownership": {Endpoint: "/rest/registry_shared_ownership", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
+	"building_age_check": {Endpoint: "/rest/building_age_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
+	"biz_active_check": {Endpoint: "/rest/biz_active_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
+	"biz_ceo_match": {Endpoint: "/rest/biz_ceo_match", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
+	"partner_onboarding_check": {Endpoint: "/rest/pkg_partner_onboarding", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 45},
+	"sale_registry_check": {Endpoint: "/rest/pkg_sale_registry_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 45},
 	"vehicle_tax_calc": {Endpoint: "/rest/vehicle_tax_calc", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 15},
 	"geo_standardize": {Endpoint: "/rest/geo_standardize", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 30},
 	"geo_batch_geocode": {Endpoint: "/rest/geo_batch_geocode", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
@@ -151,6 +170,7 @@ var Services = map[string]ServiceDef{
 	"request_nps_paid_cert": {Endpoint: "/rest/req_nps_paid_cert", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"request_nps_contribution_unpaid_cert": {Endpoint: "/rest/req_nps_contribution_unpaid_cert", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"request_driving_license": {Endpoint: "/rest/req_driving_license", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_driving_license_valid": {Endpoint: "/rest/req_driving_license_valid", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"request_health_checkup": {Endpoint: "/rest/req_health_checkup", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"request_cash_receipt_deduction": {Endpoint: "/rest/req_cash_receipt_deduction", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"request_tax_return_history": {Endpoint: "/rest/req_tax_return_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
@@ -166,8 +186,11 @@ var Services = map[string]ServiceDef{
 	"request_closure_cert": {Endpoint: "/rest/req_closure_cert", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 60},
 	"request_resident_registration": {Endpoint: "/rest/req_resident_registration", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"request_resident_registration_cho": {Endpoint: "/rest/req_resident_registration_cho", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_gov24_bundle": {Endpoint: "/rest/req_gov24_bundle", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"request_vehicle_register_doc": {Endpoint: "/rest/req_vehicle_register_doc", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"request_nps_bundle": {Endpoint: "/rest/req_nps_bundle", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hometax_bundle": {Endpoint: "/rest/req_hometax_bundle", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 60},
+	"request_hometax_biz_bundle": {Endpoint: "/rest/req_hometax_biz_bundle", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 60},
 	"request_efine_license_info": {Endpoint: "/rest/req_efine_license_info", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"request_efine_penalty_points": {Endpoint: "/rest/req_efine_penalty_points", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"request_efine_license_suspension": {Endpoint: "/rest/req_efine_license_suspension", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
@@ -224,26 +247,6 @@ var Services = map[string]ServiceDef{
 	"firecrawl_deep_research": {Endpoint: "/rest/v2/deep-research", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 200},
 	"jina_reader_post": {Endpoint: "/rest/r", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 90},
 	"jina_deep_search": {Endpoint: "/rest/deepsearch/v1/chat/completions", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 200},
-	"court_auction_appraisal": {Endpoint: "/rest/court_auction_appraisal", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
-	"court_auction_appraisal_status": {Endpoint: "/rest/court_auction_appraisal/status", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 20},
-	"registry_pdf_parse": {Endpoint: "/rest/registry_pdf_parse", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 65},
-	"building_use_check": {Endpoint: "/rest/building_use_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
-	"registry_owner_match": {Endpoint: "/rest/registry_owner_match", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
-	"registry_secured_rights": {Endpoint: "/rest/registry_secured_rights", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
-	"registry_restrictions": {Endpoint: "/rest/registry_restrictions", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
-	"jeonse_registry_check": {Endpoint: "/rest/pkg_jeonse_registry_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 45},
-	"debarred_check": {Endpoint: "/rest/debarred_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
-	"vehicle_flood_check": {Endpoint: "/rest/vehicle_flood_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 45},
-	"vehicle_recall_check": {Endpoint: "/rest/vehicle_recall_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 60},
-	"used_car_check": {Endpoint: "/rest/pkg_used_car_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 60},
-	"registry_trust_check": {Endpoint: "/rest/registry_trust_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
-	"registry_shared_ownership": {Endpoint: "/rest/registry_shared_ownership", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 30},
-	"building_age_check": {Endpoint: "/rest/building_age_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
-	"biz_active_check": {Endpoint: "/rest/biz_active_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
-	"biz_ceo_match": {Endpoint: "/rest/biz_ceo_match", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
-	"partner_onboarding_check": {Endpoint: "/rest/pkg_partner_onboarding", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 45},
-	"sale_registry_check": {Endpoint: "/rest/pkg_sale_registry_check", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 45},
-	"request_driving_license_valid": {Endpoint: "/rest/req_driving_license_valid", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"public_price": {Endpoint: "/rest/public_price", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 63},
 	"court_auction_address": {Endpoint: "/rest/court_auction_address", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 30},
 	"court_auction_estimate": {Endpoint: "/rest/court_auction_estimate", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 30},
@@ -260,6 +263,7 @@ var Services = map[string]ServiceDef{
 	"court_auction_investment": {Endpoint: "/rest/court_auction_investment", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 30},
 	"court_auction_market_report": {Endpoint: "/rest/court_auction_market_report", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 85},
 	"geocode": {Endpoint: "/rest/geocode", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 55},
+	"biz_search_pro": {Endpoint: "/rest/biz_search_pro", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
 	"biz_search_marketing": {Endpoint: "/rest/biz_search_marketing", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
 	"biz_search_mobile": {Endpoint: "/rest/biz_search_mobile", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
 	"biz_search_email": {Endpoint: "/rest/biz_search_email", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 33},
@@ -356,6 +360,7 @@ var Services = map[string]ServiceDef{
 	"apt_school": {Endpoint: "/rest/apt_school", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 100},
 	"commercial_zone": {Endpoint: "/rest/commercial_zone", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 130},
 	"auction_insight": {Endpoint: "/rest/auction_insight", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 130},
+	"call_api": {Endpoint: "/rest/", Method: "POST", JSON: true, Binary: false, Auto: true, TimeoutSeconds: 120},
 	"request_nhis_premium_arrears_check": {Endpoint: "/rest/req_nhis_premium_arrears_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
 	"request_vehicle_status_check": {Endpoint: "/rest/req_vehicle_status_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
 	"request_vehicle_commercial_check": {Endpoint: "/rest/req_vehicle_commercial_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
@@ -429,7 +434,6 @@ var Services = map[string]ServiceDef{
 	"biz_new_stores_check": {Endpoint: "/rest/biz_new_stores_check", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
 	"toll_fare": {Endpoint: "/rest/toll_fare", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
 	"charging_station": {Endpoint: "/rest/charging_station", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
-	"fuel_price": {Endpoint: "/rest/fuel_price", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
 	"corp_outline_lookup": {Endpoint: "/rest/corp_outline_lookup", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
 	"biz_license_lookup": {Endpoint: "/rest/biz_license_lookup", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
 	"bid_contract_lookup": {Endpoint: "/rest/bid_contract_lookup", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 35},
@@ -457,7 +461,22 @@ var Services = map[string]ServiceDef{
 	"transfer1won": {Endpoint: "/rest/transfer_1won", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 65},
 	"account_realname": {Endpoint: "/rest/account_realname", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 65},
 	"bank_code": {Endpoint: "/rest/bank_code", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
-	"crypto_market": {Endpoint: "/rest/crypto_market", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"seomin_loan_products": {Endpoint: "/rest/seomin_loan_products", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 60},
+	"fund_products": {Endpoint: "/rest/fund_products", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 60},
+	"disclosure_info": {Endpoint: "/rest/disclosure_info", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 60},
+	"stock_issuance": {Endpoint: "/rest/stock_issuance", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 60},
+	"governance_disclosure": {Endpoint: "/rest/governance_disclosure", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 60},
+	"market_other_disclosure": {Endpoint: "/rest/market_other_disclosure", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 60},
+	"retirement_pension_products": {Endpoint: "/rest/retirement_pension_products", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 60},
+	"variable_insurance_products": {Endpoint: "/rest/variable_insurance_products", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 60},
+	"market_statistics": {Endpoint: "/rest/market_statistics", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 60},
+	"derivative_statistics": {Endpoint: "/rest/derivative_statistics", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 60},
+	"trade_fx_rate": {Endpoint: "/rest/trade_fx_rate", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 60},
+	"rent_loan_rate": {Endpoint: "/rest/rent_loan_rate", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 60},
+	"rent_loan_rate_by_segment": {Endpoint: "/rest/rent_loan_rate_by_segment", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 60},
+	"u_loan_rate": {Endpoint: "/rest/u_loan_rate", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 60},
+	"mortgage_sales_by_region": {Endpoint: "/rest/mortgage_sales_by_region", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 60},
+	"corp_financial_statements": {Endpoint: "/rest/corp_financial_statements", Method: "POST", JSON: true, Binary: false, TimeoutSeconds: 60},
 	"loan_interest_rate": {Endpoint: "/rest/loan_interest_rate", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"intl_interest_rate": {Endpoint: "/rest/intl_interest_rate", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"identi_card1": {Endpoint: "/rest/identi_card/1", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 55},
@@ -564,12 +583,18 @@ var Services = map[string]ServiceDef{
 	"request_lottecard_biz_card_list": {Endpoint: "/rest/req_lottecard_biz_card_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"request_lottecard_biz_transaction_history": {Endpoint: "/rest/req_lottecard_biz_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"request_lottecard_biz_card_limit": {Endpoint: "/rest/req_lottecard_biz_card_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_samsungcard_biz_card_list": {Endpoint: "/rest/req_samsungcard_biz_card_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_samsungcard_biz_transaction_history": {Endpoint: "/rest/req_samsungcard_biz_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_samsungcard_biz_card_limit": {Endpoint: "/rest/req_samsungcard_biz_card_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"request_wooricard_biz_card_list": {Endpoint: "/rest/req_wooricard_biz_card_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"request_wooricard_biz_transaction_history": {Endpoint: "/rest/req_wooricard_biz_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"request_wooricard_biz_card_limit": {Endpoint: "/rest/req_wooricard_biz_card_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"request_nhcard_biz_card_list": {Endpoint: "/rest/req_nhcard_biz_card_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"request_nhcard_biz_transaction_history": {Endpoint: "/rest/req_nhcard_biz_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"request_nhcard_biz_card_limit": {Endpoint: "/rest/req_nhcard_biz_card_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hyundaicard_biz_card_list": {Endpoint: "/rest/req_hyundaicard_biz_card_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hyundaicard_biz_transaction_history": {Endpoint: "/rest/req_hyundaicard_biz_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"request_hyundaicard_biz_card_limit": {Endpoint: "/rest/req_hyundaicard_biz_card_limit", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"request_woori_biz_account_list": {Endpoint: "/rest/req_woori_biz_account_list", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"request_woori_biz_transaction_history": {Endpoint: "/rest/req_woori_biz_transaction_history", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"request_woori_biz_account_detail": {Endpoint: "/rest/req_woori_biz_account_detail", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
@@ -703,6 +728,7 @@ var Services = map[string]ServiceDef{
 	"url_html": {Endpoint: "/rest/url_html", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 80},
 	"url_similarity": {Endpoint: "/rest/url_similarity", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 80},
 	"google_lens_search": {Endpoint: "/rest/google_lens_search", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 40},
+	"crawl_youtube": {Endpoint: "/rest/crawl_youtube", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 50},
 	"url_to_markdown": {Endpoint: "/rest/url_to_markdown", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 90},
 	"web_capture_extract": {Endpoint: "/rest/web_capture_extract", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 90},
 	"stt": {Endpoint: "/rest/stt", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 605},
@@ -733,10 +759,10 @@ var Services = map[string]ServiceDef{
 	"kyc_verify": {Endpoint: "/rest/kyc_verify", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 95},
 	"llm_models": {Endpoint: "/rest/llm/models", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"llm_chat": {Endpoint: "/rest/llm/chat", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 620},
-	"llm_sessions": {Endpoint: "/rest/llm/sessions/create", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
-	"text_pronunciation": {Endpoint: "/rest/llm/text_pronunciation", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 140},
 	"image_batch_status": {Endpoint: "/rest/image-generation/jobs/{job_id}", Method: "GET", JSON: false, Binary: false, TimeoutSeconds: 35},
 	"image_batch_result": {Endpoint: "/rest/image-generation/jobs/{job_id}/images/{index}", Method: "GET", JSON: false, Binary: false, Auto: true, TimeoutSeconds: 35},
+	"llm_sessions": {Endpoint: "/rest/llm/sessions/create", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 35},
+	"text_pronunciation": {Endpoint: "/rest/llm/text_pronunciation", Method: "POST", JSON: false, Binary: false, TimeoutSeconds: 140},
 }
 
 // BusinessDetails 은(는) POST /rest/biz_detail 를 호출한다.
@@ -964,6 +990,16 @@ func (c *Client) CourtAuctionDocsStatus(ctx context.Context, params Params, opts
 	return c.Call(ctx, "court_auction_docs_status", params, opts...)
 }
 
+// CourtAuctionAppraisal 은(는) POST /rest/court_auction_appraisal 를 호출한다.
+func (c *Client) CourtAuctionAppraisal(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_appraisal", params, opts...)
+}
+
+// CourtAuctionAppraisalStatus 은(는) POST /rest/court_auction_appraisal/status 를 호출한다.
+func (c *Client) CourtAuctionAppraisalStatus(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "court_auction_appraisal_status", params, opts...)
+}
+
 // CourtAuctionJob 은(는) GET /rest/court_auction_jobs/{jobId} 를 호출한다.
 func (c *Client) CourtAuctionJob(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
 	return c.Call(ctx, "court_auction_job", params, opts...)
@@ -1014,6 +1050,11 @@ func (c *Client) RegistryDocVerify(ctx context.Context, params Params, opts ...C
 	return c.Call(ctx, "registry_doc_verify", params, opts...)
 }
 
+// RegistryPdfParse 은(는) POST /rest/registry_pdf_parse 를 호출한다.
+func (c *Client) RegistryPdfParse(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "registry_pdf_parse", params, opts...)
+}
+
 // CorpFinance 은(는) POST /rest/corp_finance 를 호출한다.
 func (c *Client) CorpFinance(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
 	return c.Call(ctx, "corp_finance", params, opts...)
@@ -1047,6 +1088,86 @@ func (c *Client) VehicleRecall(ctx context.Context, params Params, opts ...CallO
 // HipassUnpaid 은(는) POST /rest/hipass_unpaid 를 호출한다.
 func (c *Client) HipassUnpaid(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
 	return c.Call(ctx, "hipass_unpaid", params, opts...)
+}
+
+// BuildingUseCheck 은(는) POST /rest/building_use_check 를 호출한다.
+func (c *Client) BuildingUseCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "building_use_check", params, opts...)
+}
+
+// RegistryOwnerMatch 은(는) POST /rest/registry_owner_match 를 호출한다.
+func (c *Client) RegistryOwnerMatch(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "registry_owner_match", params, opts...)
+}
+
+// RegistrySecuredRights 은(는) POST /rest/registry_secured_rights 를 호출한다.
+func (c *Client) RegistrySecuredRights(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "registry_secured_rights", params, opts...)
+}
+
+// RegistryRestrictions 은(는) POST /rest/registry_restrictions 를 호출한다.
+func (c *Client) RegistryRestrictions(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "registry_restrictions", params, opts...)
+}
+
+// JeonseRegistryCheck 은(는) POST /rest/pkg_jeonse_registry_check 를 호출한다.
+func (c *Client) JeonseRegistryCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "jeonse_registry_check", params, opts...)
+}
+
+// DebarredCheck 은(는) POST /rest/debarred_check 를 호출한다.
+func (c *Client) DebarredCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "debarred_check", params, opts...)
+}
+
+// VehicleFloodCheck 은(는) POST /rest/vehicle_flood_check 를 호출한다.
+func (c *Client) VehicleFloodCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "vehicle_flood_check", params, opts...)
+}
+
+// VehicleRecallCheck 은(는) POST /rest/vehicle_recall_check 를 호출한다.
+func (c *Client) VehicleRecallCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "vehicle_recall_check", params, opts...)
+}
+
+// UsedCarCheck 은(는) POST /rest/pkg_used_car_check 를 호출한다.
+func (c *Client) UsedCarCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "used_car_check", params, opts...)
+}
+
+// RegistryTrustCheck 은(는) POST /rest/registry_trust_check 를 호출한다.
+func (c *Client) RegistryTrustCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "registry_trust_check", params, opts...)
+}
+
+// RegistrySharedOwnership 은(는) POST /rest/registry_shared_ownership 를 호출한다.
+func (c *Client) RegistrySharedOwnership(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "registry_shared_ownership", params, opts...)
+}
+
+// BuildingAgeCheck 은(는) POST /rest/building_age_check 를 호출한다.
+func (c *Client) BuildingAgeCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "building_age_check", params, opts...)
+}
+
+// BizActiveCheck 은(는) POST /rest/biz_active_check 를 호출한다.
+func (c *Client) BizActiveCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_active_check", params, opts...)
+}
+
+// BizCeoMatch 은(는) POST /rest/biz_ceo_match 를 호출한다.
+func (c *Client) BizCeoMatch(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_ceo_match", params, opts...)
+}
+
+// PartnerOnboardingCheck 은(는) POST /rest/pkg_partner_onboarding 를 호출한다.
+func (c *Client) PartnerOnboardingCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "partner_onboarding_check", params, opts...)
+}
+
+// SaleRegistryCheck 은(는) POST /rest/pkg_sale_registry_check 를 호출한다.
+func (c *Client) SaleRegistryCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "sale_registry_check", params, opts...)
 }
 
 // VehicleTaxCalc 은(는) POST /rest/vehicle_tax_calc 를 호출한다.
@@ -1459,6 +1580,11 @@ func (c *Client) RequestDrivingLicense(ctx context.Context, params Params, opts 
 	return c.Call(ctx, "request_driving_license", params, opts...)
 }
 
+// RequestDrivingLicenseValid 은(는) POST /rest/req_driving_license_valid 를 호출한다.
+func (c *Client) RequestDrivingLicenseValid(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_driving_license_valid", params, opts...)
+}
+
 // RequestHealthCheckup 은(는) POST /rest/req_health_checkup 를 호출한다.
 func (c *Client) RequestHealthCheckup(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
 	return c.Call(ctx, "request_health_checkup", params, opts...)
@@ -1534,6 +1660,11 @@ func (c *Client) RequestResidentRegistrationCho(ctx context.Context, params Para
 	return c.Call(ctx, "request_resident_registration_cho", params, opts...)
 }
 
+// RequestGov24Bundle 은(는) POST /rest/req_gov24_bundle 를 호출한다.
+func (c *Client) RequestGov24Bundle(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_gov24_bundle", params, opts...)
+}
+
 // RequestVehicleRegisterDoc 은(는) POST /rest/req_vehicle_register_doc 를 호출한다.
 func (c *Client) RequestVehicleRegisterDoc(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
 	return c.Call(ctx, "request_vehicle_register_doc", params, opts...)
@@ -1542,6 +1673,16 @@ func (c *Client) RequestVehicleRegisterDoc(ctx context.Context, params Params, o
 // RequestNpsBundle 은(는) POST /rest/req_nps_bundle 를 호출한다.
 func (c *Client) RequestNpsBundle(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
 	return c.Call(ctx, "request_nps_bundle", params, opts...)
+}
+
+// RequestHometaxBundle 은(는) POST /rest/req_hometax_bundle 를 호출한다.
+func (c *Client) RequestHometaxBundle(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hometax_bundle", params, opts...)
+}
+
+// RequestHometaxBizBundle 은(는) POST /rest/req_hometax_biz_bundle 를 호출한다.
+func (c *Client) RequestHometaxBizBundle(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hometax_biz_bundle", params, opts...)
 }
 
 // RequestEfineLicenseInfo 은(는) POST /rest/req_efine_license_info 를 호출한다.
@@ -1824,106 +1965,6 @@ func (c *Client) JinaDeepSearch(ctx context.Context, params Params, opts ...Call
 	return c.Call(ctx, "jina_deep_search", params, opts...)
 }
 
-// CourtAuctionAppraisal 은(는) POST /rest/court_auction_appraisal 를 호출한다.
-func (c *Client) CourtAuctionAppraisal(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "court_auction_appraisal", params, opts...)
-}
-
-// CourtAuctionAppraisalStatus 은(는) POST /rest/court_auction_appraisal/status 를 호출한다.
-func (c *Client) CourtAuctionAppraisalStatus(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "court_auction_appraisal_status", params, opts...)
-}
-
-// RegistryPdfParse 은(는) POST /rest/registry_pdf_parse 를 호출한다.
-func (c *Client) RegistryPdfParse(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "registry_pdf_parse", params, opts...)
-}
-
-// BuildingUseCheck 은(는) POST /rest/building_use_check 를 호출한다.
-func (c *Client) BuildingUseCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "building_use_check", params, opts...)
-}
-
-// RegistryOwnerMatch 은(는) POST /rest/registry_owner_match 를 호출한다.
-func (c *Client) RegistryOwnerMatch(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "registry_owner_match", params, opts...)
-}
-
-// RegistrySecuredRights 은(는) POST /rest/registry_secured_rights 를 호출한다.
-func (c *Client) RegistrySecuredRights(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "registry_secured_rights", params, opts...)
-}
-
-// RegistryRestrictions 은(는) POST /rest/registry_restrictions 를 호출한다.
-func (c *Client) RegistryRestrictions(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "registry_restrictions", params, opts...)
-}
-
-// JeonseRegistryCheck 은(는) POST /rest/pkg_jeonse_registry_check 를 호출한다.
-func (c *Client) JeonseRegistryCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "jeonse_registry_check", params, opts...)
-}
-
-// DebarredCheck 은(는) POST /rest/debarred_check 를 호출한다.
-func (c *Client) DebarredCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "debarred_check", params, opts...)
-}
-
-// VehicleFloodCheck 은(는) POST /rest/vehicle_flood_check 를 호출한다.
-func (c *Client) VehicleFloodCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "vehicle_flood_check", params, opts...)
-}
-
-// VehicleRecallCheck 은(는) POST /rest/vehicle_recall_check 를 호출한다.
-func (c *Client) VehicleRecallCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "vehicle_recall_check", params, opts...)
-}
-
-// UsedCarCheck 은(는) POST /rest/pkg_used_car_check 를 호출한다.
-func (c *Client) UsedCarCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "used_car_check", params, opts...)
-}
-
-// RegistryTrustCheck 은(는) POST /rest/registry_trust_check 를 호출한다.
-func (c *Client) RegistryTrustCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "registry_trust_check", params, opts...)
-}
-
-// RegistrySharedOwnership 은(는) POST /rest/registry_shared_ownership 를 호출한다.
-func (c *Client) RegistrySharedOwnership(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "registry_shared_ownership", params, opts...)
-}
-
-// BuildingAgeCheck 은(는) POST /rest/building_age_check 를 호출한다.
-func (c *Client) BuildingAgeCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "building_age_check", params, opts...)
-}
-
-// BizActiveCheck 은(는) POST /rest/biz_active_check 를 호출한다.
-func (c *Client) BizActiveCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "biz_active_check", params, opts...)
-}
-
-// BizCeoMatch 은(는) POST /rest/biz_ceo_match 를 호출한다.
-func (c *Client) BizCeoMatch(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "biz_ceo_match", params, opts...)
-}
-
-// PartnerOnboardingCheck 은(는) POST /rest/pkg_partner_onboarding 를 호출한다.
-func (c *Client) PartnerOnboardingCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "partner_onboarding_check", params, opts...)
-}
-
-// SaleRegistryCheck 은(는) POST /rest/pkg_sale_registry_check 를 호출한다.
-func (c *Client) SaleRegistryCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "sale_registry_check", params, opts...)
-}
-
-// RequestDrivingLicenseValid 은(는) POST /rest/req_driving_license_valid 를 호출한다.
-func (c *Client) RequestDrivingLicenseValid(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "request_driving_license_valid", params, opts...)
-}
-
 // PublicPrice 은(는) POST /rest/public_price 를 호출한다.
 func (c *Client) PublicPrice(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
 	return c.Call(ctx, "public_price", params, opts...)
@@ -2002,6 +2043,11 @@ func (c *Client) CourtAuctionMarketReport(ctx context.Context, params Params, op
 // Geocode 은(는) POST /rest/geocode 를 호출한다.
 func (c *Client) Geocode(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
 	return c.Call(ctx, "geocode", params, opts...)
+}
+
+// BizSearchPro 은(는) POST /rest/biz_search_pro 를 호출한다.
+func (c *Client) BizSearchPro(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "biz_search_pro", params, opts...)
 }
 
 // BizSearchMarketing 은(는) POST /rest/biz_search_marketing 를 호출한다.
@@ -2484,6 +2530,11 @@ func (c *Client) AuctionInsight(ctx context.Context, params Params, opts ...Call
 	return c.Call(ctx, "auction_insight", params, opts...)
 }
 
+// CallApi 은(는) POST /rest/ 를 호출한다.
+func (c *Client) CallApi(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "call_api", params, opts...)
+}
+
 // RequestNhisPremiumArrearsCheck 은(는) POST /rest/req_nhis_premium_arrears_check 를 호출한다.
 func (c *Client) RequestNhisPremiumArrearsCheck(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
 	return c.Call(ctx, "request_nhis_premium_arrears_check", params, opts...)
@@ -2849,11 +2900,6 @@ func (c *Client) ChargingStation(ctx context.Context, params Params, opts ...Cal
 	return c.Call(ctx, "charging_station", params, opts...)
 }
 
-// FuelPrice 은(는) POST /rest/fuel_price 를 호출한다.
-func (c *Client) FuelPrice(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "fuel_price", params, opts...)
-}
-
 // CorpOutlineLookup 은(는) POST /rest/corp_outline_lookup 를 호출한다.
 func (c *Client) CorpOutlineLookup(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
 	return c.Call(ctx, "corp_outline_lookup", params, opts...)
@@ -2989,9 +3035,84 @@ func (c *Client) BankCode(ctx context.Context, params Params, opts ...CallOption
 	return c.Call(ctx, "bank_code", params, opts...)
 }
 
-// CryptoMarket 은(는) POST /rest/crypto_market 를 호출한다.
-func (c *Client) CryptoMarket(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "crypto_market", params, opts...)
+// SeominLoanProducts 은(는) POST /rest/seomin_loan_products 를 호출한다.
+func (c *Client) SeominLoanProducts(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "seomin_loan_products", params, opts...)
+}
+
+// FundProducts 은(는) POST /rest/fund_products 를 호출한다.
+func (c *Client) FundProducts(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "fund_products", params, opts...)
+}
+
+// DisclosureInfo 은(는) POST /rest/disclosure_info 를 호출한다.
+func (c *Client) DisclosureInfo(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "disclosure_info", params, opts...)
+}
+
+// StockIssuance 은(는) POST /rest/stock_issuance 를 호출한다.
+func (c *Client) StockIssuance(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "stock_issuance", params, opts...)
+}
+
+// GovernanceDisclosure 은(는) POST /rest/governance_disclosure 를 호출한다.
+func (c *Client) GovernanceDisclosure(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "governance_disclosure", params, opts...)
+}
+
+// MarketOtherDisclosure 은(는) POST /rest/market_other_disclosure 를 호출한다.
+func (c *Client) MarketOtherDisclosure(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "market_other_disclosure", params, opts...)
+}
+
+// RetirementPensionProducts 은(는) POST /rest/retirement_pension_products 를 호출한다.
+func (c *Client) RetirementPensionProducts(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "retirement_pension_products", params, opts...)
+}
+
+// VariableInsuranceProducts 은(는) POST /rest/variable_insurance_products 를 호출한다.
+func (c *Client) VariableInsuranceProducts(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "variable_insurance_products", params, opts...)
+}
+
+// MarketStatistics 은(는) POST /rest/market_statistics 를 호출한다.
+func (c *Client) MarketStatistics(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "market_statistics", params, opts...)
+}
+
+// DerivativeStatistics 은(는) POST /rest/derivative_statistics 를 호출한다.
+func (c *Client) DerivativeStatistics(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "derivative_statistics", params, opts...)
+}
+
+// TradeFxRate 은(는) POST /rest/trade_fx_rate 를 호출한다.
+func (c *Client) TradeFxRate(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "trade_fx_rate", params, opts...)
+}
+
+// RentLoanRate 은(는) POST /rest/rent_loan_rate 를 호출한다.
+func (c *Client) RentLoanRate(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "rent_loan_rate", params, opts...)
+}
+
+// RentLoanRateBySegment 은(는) POST /rest/rent_loan_rate_by_segment 를 호출한다.
+func (c *Client) RentLoanRateBySegment(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "rent_loan_rate_by_segment", params, opts...)
+}
+
+// ULoanRate 은(는) POST /rest/u_loan_rate 를 호출한다.
+func (c *Client) ULoanRate(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "u_loan_rate", params, opts...)
+}
+
+// MortgageSalesByRegion 은(는) POST /rest/mortgage_sales_by_region 를 호출한다.
+func (c *Client) MortgageSalesByRegion(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "mortgage_sales_by_region", params, opts...)
+}
+
+// CorpFinancialStatements 은(는) POST /rest/corp_financial_statements 를 호출한다.
+func (c *Client) CorpFinancialStatements(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "corp_financial_statements", params, opts...)
 }
 
 // LoanInterestRate 은(는) POST /rest/loan_interest_rate 를 호출한다.
@@ -3524,6 +3645,21 @@ func (c *Client) RequestLottecardBizCardLimit(ctx context.Context, params Params
 	return c.Call(ctx, "request_lottecard_biz_card_limit", params, opts...)
 }
 
+// RequestSamsungcardBizCardList 은(는) POST /rest/req_samsungcard_biz_card_list 를 호출한다.
+func (c *Client) RequestSamsungcardBizCardList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_samsungcard_biz_card_list", params, opts...)
+}
+
+// RequestSamsungcardBizTransactionHistory 은(는) POST /rest/req_samsungcard_biz_transaction_history 를 호출한다.
+func (c *Client) RequestSamsungcardBizTransactionHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_samsungcard_biz_transaction_history", params, opts...)
+}
+
+// RequestSamsungcardBizCardLimit 은(는) POST /rest/req_samsungcard_biz_card_limit 를 호출한다.
+func (c *Client) RequestSamsungcardBizCardLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_samsungcard_biz_card_limit", params, opts...)
+}
+
 // RequestWooricardBizCardList 은(는) POST /rest/req_wooricard_biz_card_list 를 호출한다.
 func (c *Client) RequestWooricardBizCardList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
 	return c.Call(ctx, "request_wooricard_biz_card_list", params, opts...)
@@ -3552,6 +3688,21 @@ func (c *Client) RequestNhcardBizTransactionHistory(ctx context.Context, params 
 // RequestNhcardBizCardLimit 은(는) POST /rest/req_nhcard_biz_card_limit 를 호출한다.
 func (c *Client) RequestNhcardBizCardLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
 	return c.Call(ctx, "request_nhcard_biz_card_limit", params, opts...)
+}
+
+// RequestHyundaicardBizCardList 은(는) POST /rest/req_hyundaicard_biz_card_list 를 호출한다.
+func (c *Client) RequestHyundaicardBizCardList(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hyundaicard_biz_card_list", params, opts...)
+}
+
+// RequestHyundaicardBizTransactionHistory 은(는) POST /rest/req_hyundaicard_biz_transaction_history 를 호출한다.
+func (c *Client) RequestHyundaicardBizTransactionHistory(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hyundaicard_biz_transaction_history", params, opts...)
+}
+
+// RequestHyundaicardBizCardLimit 은(는) POST /rest/req_hyundaicard_biz_card_limit 를 호출한다.
+func (c *Client) RequestHyundaicardBizCardLimit(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "request_hyundaicard_biz_card_limit", params, opts...)
 }
 
 // RequestWooriBizAccountList 은(는) POST /rest/req_woori_biz_account_list 를 호출한다.
@@ -4219,6 +4370,11 @@ func (c *Client) GoogleLensSearch(ctx context.Context, params Params, opts ...Ca
 	return c.Call(ctx, "google_lens_search", params, opts...)
 }
 
+// CrawlYoutube 은(는) POST /rest/crawl_youtube 를 호출한다.
+func (c *Client) CrawlYoutube(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "crawl_youtube", params, opts...)
+}
+
 // UrlToMarkdown 은(는) POST /rest/url_to_markdown 를 호출한다.
 func (c *Client) UrlToMarkdown(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
 	return c.Call(ctx, "url_to_markdown", params, opts...)
@@ -4369,16 +4525,6 @@ func (c *Client) LlmChat(ctx context.Context, params Params, opts ...CallOption)
 	return c.Call(ctx, "llm_chat", params, opts...)
 }
 
-// LlmSessions 은(는) POST /rest/llm/sessions/create 를 호출한다.
-func (c *Client) LlmSessions(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "llm_sessions", params, opts...)
-}
-
-// TextPronunciation 은(는) POST /rest/llm/text_pronunciation 를 호출한다.
-func (c *Client) TextPronunciation(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
-	return c.Call(ctx, "text_pronunciation", params, opts...)
-}
-
 // ImageBatchStatus 은(는) GET /rest/image-generation/jobs/{job_id} 를 호출한다.
 func (c *Client) ImageBatchStatus(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
 	return c.Call(ctx, "image_batch_status", params, opts...)
@@ -4387,4 +4533,14 @@ func (c *Client) ImageBatchStatus(ctx context.Context, params Params, opts ...Ca
 // ImageBatchResult 은(는) GET /rest/image-generation/jobs/{job_id}/images/{index} 를 호출한다.
 func (c *Client) ImageBatchResult(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
 	return c.Call(ctx, "image_batch_result", params, opts...)
+}
+
+// LlmSessions 은(는) POST /rest/llm/sessions/create 를 호출한다.
+func (c *Client) LlmSessions(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "llm_sessions", params, opts...)
+}
+
+// TextPronunciation 은(는) POST /rest/llm/text_pronunciation 를 호출한다.
+func (c *Client) TextPronunciation(ctx context.Context, params Params, opts ...CallOption) (*Result, error) {
+	return c.Call(ctx, "text_pronunciation", params, opts...)
 }

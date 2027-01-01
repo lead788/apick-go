@@ -50,6 +50,8 @@ Generated file. See the [APICK developer guide](https://apick.app/dev_guide) for
 | `CourtAuctionPhotos` | POST | `/rest/court_auction_photos` | JSON |
 | `CourtAuctionDocs` | POST | `/rest/court_auction_docs` | JSON |
 | `CourtAuctionDocsStatus` | POST | `/rest/court_auction_docs/status` | JSON |
+| `CourtAuctionAppraisal` | POST | `/rest/court_auction_appraisal` | JSON |
+| `CourtAuctionAppraisalStatus` | POST | `/rest/court_auction_appraisal/status` | JSON |
 | `CourtAuctionJob` | GET | `/rest/court_auction_jobs/{jobId}` | JSON |
 | `CourtAuctionJobFile` | GET | `/rest/court_auction_jobs/{jobId}/file` | 파일 / file |
 | `BidNotice` | POST | `/rest/bid_notice` | JSON |
@@ -60,6 +62,7 @@ Generated file. See the [APICK developer guide](https://apick.app/dev_guide) for
 | `RtmsTrade` | POST | `/rest/rtms_trade` | JSON |
 | `RtmsRent` | POST | `/rest/rtms_rent` | JSON |
 | `RegistryDocVerify` | POST | `/rest/registry_doc_verify` | JSON |
+| `RegistryPdfParse` | POST | `/rest/registry_pdf_parse` | JSON |
 | `CorpFinance` | POST | `/rest/corp_finance` | JSON |
 | `BuildingRegister` | POST | `/rest/bldrgst` | JSON |
 | `AppReviews` | POST | `/rest/app_reviews` | JSON |
@@ -67,6 +70,22 @@ Generated file. See the [APICK developer guide](https://apick.app/dev_guide) for
 | `ExchangeRate` | POST | `/rest/exchange_rate` | JSON |
 | `VehicleRecall` | POST | `/rest/vehicle_recall` | JSON |
 | `HipassUnpaid` | POST | `/rest/hipass_unpaid` | JSON |
+| `BuildingUseCheck` | POST | `/rest/building_use_check` | JSON |
+| `RegistryOwnerMatch` | POST | `/rest/registry_owner_match` | JSON |
+| `RegistrySecuredRights` | POST | `/rest/registry_secured_rights` | JSON |
+| `RegistryRestrictions` | POST | `/rest/registry_restrictions` | JSON |
+| `JeonseRegistryCheck` | POST | `/rest/pkg_jeonse_registry_check` | JSON |
+| `DebarredCheck` | POST | `/rest/debarred_check` | JSON |
+| `VehicleFloodCheck` | POST | `/rest/vehicle_flood_check` | JSON |
+| `VehicleRecallCheck` | POST | `/rest/vehicle_recall_check` | JSON |
+| `UsedCarCheck` | POST | `/rest/pkg_used_car_check` | JSON |
+| `RegistryTrustCheck` | POST | `/rest/registry_trust_check` | JSON |
+| `RegistrySharedOwnership` | POST | `/rest/registry_shared_ownership` | JSON |
+| `BuildingAgeCheck` | POST | `/rest/building_age_check` | JSON |
+| `BizActiveCheck` | POST | `/rest/biz_active_check` | JSON |
+| `BizCeoMatch` | POST | `/rest/biz_ceo_match` | JSON |
+| `PartnerOnboardingCheck` | POST | `/rest/pkg_partner_onboarding` | JSON |
+| `SaleRegistryCheck` | POST | `/rest/pkg_sale_registry_check` | JSON |
 | `VehicleTaxCalc` | POST | `/rest/vehicle_tax_calc` | JSON |
 | `GeoStandardize` | POST (JSON) | `/rest/geo_standardize` | JSON |
 | `GeoBatchGeocode` | POST (JSON) | `/rest/geo_batch_geocode` | JSON |
@@ -149,6 +168,7 @@ Generated file. See the [APICK developer guide](https://apick.app/dev_guide) for
 | `RequestNpsPaidCert` | POST | `/rest/req_nps_paid_cert` | JSON |
 | `RequestNpsContributionUnpaidCert` | POST | `/rest/req_nps_contribution_unpaid_cert` | JSON |
 | `RequestDrivingLicense` | POST | `/rest/req_driving_license` | JSON |
+| `RequestDrivingLicenseValid` | POST | `/rest/req_driving_license_valid` | JSON |
 | `RequestHealthCheckup` | POST | `/rest/req_health_checkup` | JSON |
 | `RequestCashReceiptDeduction` | POST | `/rest/req_cash_receipt_deduction` | JSON |
 | `RequestTaxReturnHistory` | POST | `/rest/req_tax_return_history` | JSON |
@@ -164,8 +184,11 @@ Generated file. See the [APICK developer guide](https://apick.app/dev_guide) for
 | `RequestClosureCert` | POST | `/rest/req_closure_cert` | JSON |
 | `RequestResidentRegistration` | POST | `/rest/req_resident_registration` | JSON |
 | `RequestResidentRegistrationCho` | POST | `/rest/req_resident_registration_cho` | JSON |
+| `RequestGov24Bundle` | POST | `/rest/req_gov24_bundle` | JSON |
 | `RequestVehicleRegisterDoc` | POST | `/rest/req_vehicle_register_doc` | JSON |
 | `RequestNpsBundle` | POST | `/rest/req_nps_bundle` | JSON |
+| `RequestHometaxBundle` | POST | `/rest/req_hometax_bundle` | JSON |
+| `RequestHometaxBizBundle` | POST | `/rest/req_hometax_biz_bundle` | JSON |
 | `RequestEfineLicenseInfo` | POST | `/rest/req_efine_license_info` | JSON |
 | `RequestEfinePenaltyPoints` | POST | `/rest/req_efine_penalty_points` | JSON |
 | `RequestEfineLicenseSuspension` | POST | `/rest/req_efine_license_suspension` | JSON |
@@ -222,26 +245,6 @@ Generated file. See the [APICK developer guide](https://apick.app/dev_guide) for
 | `FirecrawlDeepResearch` | POST (JSON) | `/rest/v2/deep-research` | JSON |
 | `JinaReaderPost` | POST (JSON) | `/rest/r` | JSON |
 | `JinaDeepSearch` | POST (JSON) | `/rest/deepsearch/v1/chat/completions` | JSON |
-| `CourtAuctionAppraisal` | POST | `/rest/court_auction_appraisal` | JSON |
-| `CourtAuctionAppraisalStatus` | POST | `/rest/court_auction_appraisal/status` | JSON |
-| `RegistryPdfParse` | POST | `/rest/registry_pdf_parse` | JSON |
-| `BuildingUseCheck` | POST | `/rest/building_use_check` | JSON |
-| `RegistryOwnerMatch` | POST | `/rest/registry_owner_match` | JSON |
-| `RegistrySecuredRights` | POST | `/rest/registry_secured_rights` | JSON |
-| `RegistryRestrictions` | POST | `/rest/registry_restrictions` | JSON |
-| `JeonseRegistryCheck` | POST | `/rest/pkg_jeonse_registry_check` | JSON |
-| `DebarredCheck` | POST | `/rest/debarred_check` | JSON |
-| `VehicleFloodCheck` | POST | `/rest/vehicle_flood_check` | JSON |
-| `VehicleRecallCheck` | POST | `/rest/vehicle_recall_check` | JSON |
-| `UsedCarCheck` | POST | `/rest/pkg_used_car_check` | JSON |
-| `RegistryTrustCheck` | POST | `/rest/registry_trust_check` | JSON |
-| `RegistrySharedOwnership` | POST | `/rest/registry_shared_ownership` | JSON |
-| `BuildingAgeCheck` | POST | `/rest/building_age_check` | JSON |
-| `BizActiveCheck` | POST | `/rest/biz_active_check` | JSON |
-| `BizCeoMatch` | POST | `/rest/biz_ceo_match` | JSON |
-| `PartnerOnboardingCheck` | POST | `/rest/pkg_partner_onboarding` | JSON |
-| `SaleRegistryCheck` | POST | `/rest/pkg_sale_registry_check` | JSON |
-| `RequestDrivingLicenseValid` | POST | `/rest/req_driving_license_valid` | JSON |
 | `PublicPrice` | POST (JSON) | `/rest/public_price` | JSON |
 | `CourtAuctionAddress` | POST (JSON) | `/rest/court_auction_address` | JSON |
 | `CourtAuctionEstimate` | POST (JSON) | `/rest/court_auction_estimate` | JSON |
@@ -258,6 +261,7 @@ Generated file. See the [APICK developer guide](https://apick.app/dev_guide) for
 | `CourtAuctionInvestment` | POST (JSON) | `/rest/court_auction_investment` | JSON |
 | `CourtAuctionMarketReport` | POST (JSON) | `/rest/court_auction_market_report` | JSON |
 | `Geocode` | POST (JSON) | `/rest/geocode` | JSON |
+| `BizSearchPro` | POST (JSON) | `/rest/biz_search_pro` | JSON |
 | `BizSearchMarketing` | POST (JSON) | `/rest/biz_search_marketing` | JSON |
 | `BizSearchMobile` | POST (JSON) | `/rest/biz_search_mobile` | JSON |
 | `BizSearchEmail` | POST (JSON) | `/rest/biz_search_email` | JSON |
@@ -354,6 +358,7 @@ Generated file. See the [APICK developer guide](https://apick.app/dev_guide) for
 | `AptSchool` | POST (JSON) | `/rest/apt_school` | JSON |
 | `CommercialZone` | POST (JSON) | `/rest/commercial_zone` | JSON |
 | `AuctionInsight` | POST (JSON) | `/rest/auction_insight` | JSON |
+| `CallApi` | POST (JSON) | `/rest/` | JSON 또는 파일 / JSON or file |
 | `RequestNhisPremiumArrearsCheck` | POST (JSON) | `/rest/req_nhis_premium_arrears_check` | JSON |
 | `RequestVehicleStatusCheck` | POST (JSON) | `/rest/req_vehicle_status_check` | JSON |
 | `RequestVehicleCommercialCheck` | POST (JSON) | `/rest/req_vehicle_commercial_check` | JSON |
@@ -427,7 +432,6 @@ Generated file. See the [APICK developer guide](https://apick.app/dev_guide) for
 | `BizNewStoresCheck` | POST (JSON) | `/rest/biz_new_stores_check` | JSON |
 | `TollFare` | POST (JSON) | `/rest/toll_fare` | JSON |
 | `ChargingStation` | POST (JSON) | `/rest/charging_station` | JSON |
-| `FuelPrice` | POST (JSON) | `/rest/fuel_price` | JSON |
 | `CorpOutlineLookup` | POST (JSON) | `/rest/corp_outline_lookup` | JSON |
 | `BizLicenseLookup` | POST (JSON) | `/rest/biz_license_lookup` | JSON |
 | `BidContractLookup` | POST (JSON) | `/rest/bid_contract_lookup` | JSON |
@@ -455,7 +459,22 @@ Generated file. See the [APICK developer guide](https://apick.app/dev_guide) for
 | `Transfer1won` | POST | `/rest/transfer_1won` | JSON |
 | `AccountRealname` | POST | `/rest/account_realname` | JSON |
 | `BankCode` | POST | `/rest/bank_code` | JSON |
-| `CryptoMarket` | POST | `/rest/crypto_market` | JSON |
+| `SeominLoanProducts` | POST (JSON) | `/rest/seomin_loan_products` | JSON |
+| `FundProducts` | POST (JSON) | `/rest/fund_products` | JSON |
+| `DisclosureInfo` | POST (JSON) | `/rest/disclosure_info` | JSON |
+| `StockIssuance` | POST (JSON) | `/rest/stock_issuance` | JSON |
+| `GovernanceDisclosure` | POST (JSON) | `/rest/governance_disclosure` | JSON |
+| `MarketOtherDisclosure` | POST (JSON) | `/rest/market_other_disclosure` | JSON |
+| `RetirementPensionProducts` | POST (JSON) | `/rest/retirement_pension_products` | JSON |
+| `VariableInsuranceProducts` | POST (JSON) | `/rest/variable_insurance_products` | JSON |
+| `MarketStatistics` | POST (JSON) | `/rest/market_statistics` | JSON |
+| `DerivativeStatistics` | POST (JSON) | `/rest/derivative_statistics` | JSON |
+| `TradeFxRate` | POST (JSON) | `/rest/trade_fx_rate` | JSON |
+| `RentLoanRate` | POST (JSON) | `/rest/rent_loan_rate` | JSON |
+| `RentLoanRateBySegment` | POST (JSON) | `/rest/rent_loan_rate_by_segment` | JSON |
+| `ULoanRate` | POST (JSON) | `/rest/u_loan_rate` | JSON |
+| `MortgageSalesByRegion` | POST (JSON) | `/rest/mortgage_sales_by_region` | JSON |
+| `CorpFinancialStatements` | POST (JSON) | `/rest/corp_financial_statements` | JSON |
 | `LoanInterestRate` | POST | `/rest/loan_interest_rate` | JSON |
 | `IntlInterestRate` | POST | `/rest/intl_interest_rate` | JSON |
 | `IdentiCard1` | POST | `/rest/identi_card/1` | JSON |
@@ -562,12 +581,18 @@ Generated file. See the [APICK developer guide](https://apick.app/dev_guide) for
 | `RequestLottecardBizCardList` | POST | `/rest/req_lottecard_biz_card_list` | JSON |
 | `RequestLottecardBizTransactionHistory` | POST | `/rest/req_lottecard_biz_transaction_history` | JSON |
 | `RequestLottecardBizCardLimit` | POST | `/rest/req_lottecard_biz_card_limit` | JSON |
+| `RequestSamsungcardBizCardList` | POST | `/rest/req_samsungcard_biz_card_list` | JSON |
+| `RequestSamsungcardBizTransactionHistory` | POST | `/rest/req_samsungcard_biz_transaction_history` | JSON |
+| `RequestSamsungcardBizCardLimit` | POST | `/rest/req_samsungcard_biz_card_limit` | JSON |
 | `RequestWooricardBizCardList` | POST | `/rest/req_wooricard_biz_card_list` | JSON |
 | `RequestWooricardBizTransactionHistory` | POST | `/rest/req_wooricard_biz_transaction_history` | JSON |
 | `RequestWooricardBizCardLimit` | POST | `/rest/req_wooricard_biz_card_limit` | JSON |
 | `RequestNhcardBizCardList` | POST | `/rest/req_nhcard_biz_card_list` | JSON |
 | `RequestNhcardBizTransactionHistory` | POST | `/rest/req_nhcard_biz_transaction_history` | JSON |
 | `RequestNhcardBizCardLimit` | POST | `/rest/req_nhcard_biz_card_limit` | JSON |
+| `RequestHyundaicardBizCardList` | POST | `/rest/req_hyundaicard_biz_card_list` | JSON |
+| `RequestHyundaicardBizTransactionHistory` | POST | `/rest/req_hyundaicard_biz_transaction_history` | JSON |
+| `RequestHyundaicardBizCardLimit` | POST | `/rest/req_hyundaicard_biz_card_limit` | JSON |
 | `RequestWooriBizAccountList` | POST | `/rest/req_woori_biz_account_list` | JSON |
 | `RequestWooriBizTransactionHistory` | POST | `/rest/req_woori_biz_transaction_history` | JSON |
 | `RequestWooriBizAccountDetail` | POST | `/rest/req_woori_biz_account_detail` | JSON |
@@ -701,6 +726,7 @@ Generated file. See the [APICK developer guide](https://apick.app/dev_guide) for
 | `UrlHtml` | POST | `/rest/url_html` | JSON |
 | `UrlSimilarity` | POST | `/rest/url_similarity` | JSON |
 | `GoogleLensSearch` | POST | `/rest/google_lens_search` | JSON |
+| `CrawlYoutube` | POST | `/rest/crawl_youtube` | JSON |
 | `UrlToMarkdown` | POST | `/rest/url_to_markdown` | JSON |
 | `WebCaptureExtract` | POST | `/rest/web_capture_extract` | JSON |
 | `Stt` | POST | `/rest/stt` | JSON |
@@ -731,7 +757,7 @@ Generated file. See the [APICK developer guide](https://apick.app/dev_guide) for
 | `KycVerify` | POST | `/rest/kyc_verify` | JSON |
 | `LlmModels` | POST | `/rest/llm/models` | JSON |
 | `LlmChat` | POST | `/rest/llm/chat` | JSON |
-| `LlmSessions` | POST | `/rest/llm/sessions/create` | JSON |
-| `TextPronunciation` | POST | `/rest/llm/text_pronunciation` | JSON |
 | `ImageBatchStatus` | GET | `/rest/image-generation/jobs/{job_id}` | JSON |
 | `ImageBatchResult` | GET | `/rest/image-generation/jobs/{job_id}/images/{index}` | JSON 또는 파일 / JSON or file |
+| `LlmSessions` | POST | `/rest/llm/sessions/create` | JSON |
+| `TextPronunciation` | POST | `/rest/llm/text_pronunciation` | JSON |
